@@ -574,7 +574,7 @@
   }
   function videoHero(before) {
     const V = CONFIG.video; if (!V || !V.enabled || !V.desktop || $('.mdk-video')) return;
-    const mq = window.matchMedia('(max-width: 767px)');
+    const mq = window.matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
     const pick = () => mq.matches && V.mobile ? [V.mobile, V.posterMobile || V.posterDesktop] : [V.desktop, V.posterDesktop];
     const [src, poster] = pick();
     const sec = el(`<section class="mdk-video" aria-label="مدّ يدك وكن النور لغيرك"><div class="mdk-video__frame">
