@@ -841,3 +841,8 @@ body.mdk-has-video .site-header__bar-inner{background:rgba(255,255,255,.78)!impo
   .mdk-leaders .mdk-loop__track>*{flex-basis:230px}
   .mdk-word__photo{max-width:260px;margin-inline:auto}
 }
+/* v8.2 */
+.mdk-bank__logo img[src*="Albilad"]{width:132px;height:44px;max-width:none;max-height:none;object-fit:cover;object-position:center 50%}
+.mdk-vmv__item,.mdk-scope{background:#fff!important;border:1px solid var(--mdk-line)!important}
+.mdk-vmv__item::before,.mdk-vmv__item::after,.mdk-scope::before{display:none!important}
+.mdk-supervision__logo{width:92px;height:74px}
