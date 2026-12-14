@@ -596,7 +596,7 @@
       ${AURORA}<div class="mdk-hero__pattern"></div>${lanterns}
       <div class="mdk-hero__content">
         <span class="mdk-hero__badge"><b>تبرّع سريع</b> خلال أقل من دقيقة</span>
-        <h2 class="mdk-hero__title">اختر المشروع… <span class="mdk-hl">وادفع بأمان</span></h2>
+        <h2 class="mdk-hero__title">تبرّعك يصل <span class="mdk-hl">بأمان وسهولة</span></h2>
         <p class="mdk-hero__sub">${CONFIG.hero.sub}</p>
         <div class="mdk-hero__trust"><span>${ICON.check} جمعية مرخّصة بإشراف رسمي</span><span>${ICON.check} Apple Pay ومدى والبطاقات</span><span>${ICON.check} تأكيد فوري لتبرعك</span><span>${ICON.check} تبرّع باسم من تحب</span></div>
       </div>
