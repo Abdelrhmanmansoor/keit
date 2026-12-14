@@ -259,6 +259,7 @@
     </svg></div>`;
   }
   const crescent = '<svg class="mdk-crescent" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 6a26 26 0 1 0 20 42A22 22 0 1 1 38 6z" fill="#F3D27A"/><path d="m50 14 1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.8-.5z" fill="#F3D27A"/></svg>';
+  const AURORA = '<div class="mdk-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
   const loops = '<svg class="mdk-leader__loops" viewBox="0 0 340 300" fill="none" aria-hidden="true"><path d="M60 150c0-70 60-130 130-120s120 60 110 130-70 120-140 110S60 220 60 150z" stroke="#138A4A" stroke-width="1.5"/><path d="M40 170c10-80 90-140 160-120s110 90 90 150-100 90-160 60S30 230 40 170z" stroke="#EE7B52" stroke-width="1.5"/></svg>';
 
   /* ======================= 3) الدفع المباشر ======================= */
@@ -423,7 +424,7 @@
     drawer = el(`<div class="mdk-drawer" role="dialog" aria-modal="true" aria-label="تبرّع الآن" aria-hidden="true">
       <div class="mdk-drawer__overlay" data-close></div>
       <div class="mdk-drawer__panel">
-        <div class="mdk-drawer__head"><b>${ICON.heart} تبرّع الآن</b><button type="button" class="mdk-drawer__close" data-close aria-label="إغلاق">✕</button></div>
+        <div class="mdk-drawer__head">${AURORA}<b>${ICON.heart} تبرّع الآن</b><button type="button" class="mdk-drawer__close" data-close aria-label="إغلاق">✕</button></div>
         <div class="mdk-drawer__body">${qdHTML({ title: 'تبرعك يصنع الأثر' })}
           <div class="mdk-drawer__banks"><b>أو بالتحويل البنكي (اضغط للنسخ)</b>${CONFIG.banks.map((b) => `<button type="button" data-copy="${b.iban}"><span>${b.name}</span><bdi dir="ltr">${b.iban}</bdi>${ICON.copy}</button>`).join('')}</div>
         </div>
@@ -465,8 +466,28 @@
     menu.appendChild(el(`<nav class="mdk-nav" aria-label="القائمة الرئيسية">${items.map((i, n) => `<a href="${i[1]}"${n === 0 && isHome ? ' class="is-active"' : ''}>${i[0]}</a>`).join('')}</nav>`));
     menu.classList.add('mdk-has-nav');
   }
+  function headerFX() {
+    if ($('.mdk-scrollbar')) return;
+    const bar = body.appendChild(el('<div class="mdk-scrollbar" aria-hidden="true"><i></i></div>')).firstElementChild;
+    const onScroll = () => {
+      const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, h.scrollTop / max) : 0})`;
+      body.classList.toggle('mdk-scrolled', h.scrollTop > 80);
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true }); onScroll();
+    // الشريحة المتحركة خلف روابط القائمة
+    const nav = $('.mdk-nav'); if (!nav) return;
+    const pill = nav.insertBefore(el('<span class="mdk-nav__pill" aria-hidden="true"></span>'), nav.firstChild);
+    const moveTo = (a) => { if (!a) { pill.classList.remove('is-on'); return; } pill.style.width = a.offsetWidth + 'px'; pill.style.left = a.offsetLeft + 'px'; pill.classList.add('is-on'); };
+    const active = () => $('a.is-active', nav);
+    $$('a', nav).forEach((a) => a.addEventListener('mouseenter', () => moveTo(a)));
+    nav.addEventListener('mouseleave', () => moveTo(active()));
+    $$('a[href*="#"]', nav).forEach((a) => a.addEventListener('click', () => { $$('a', nav).forEach((x) => x.classList.toggle('is-active', x === a)); moveTo(a); }));
+    requestAnimationFrame(() => moveTo(active()));
+    window.addEventListener('resize', () => moveTo(active()));
+  }
   function headerCTA() {
-    headerNav();
+    headerNav(); headerFX();
     const actions = $('.site-header__actions'); if (!actions || $('.mdk-header-cta')) return;
     actions.appendChild(el(`<button type="button" class="mdk-header-cta" data-mdk-donate>تبرّع الآن ${ICON.arrow}</button>`));
   }
@@ -526,6 +547,14 @@
     });
   }
 
+  function floatChips() {
+    const p = projById(275917098) || CONFIG.projects.find((x) => !ended.has(String(x.id))) || CONFIG.projects[0];
+    return `<div class="mdk-float" aria-hidden="false">
+      <span class="mdk-chip"><b style="background:var(--mdk-green)">${ICON.shield.replace(/24/g, '16')}</b><span><small>بإشراف رسمي</small>جمعية مرخّصة</span></span>
+      <span class="mdk-chip"><b style="background:var(--mdk-coral)">${ICON.lock.replace(/24/g, '16')}</b><span><small>Apple Pay · مدى</small>دفع آمن ومباشر</span></span>
+      ${p ? `<button type="button" class="mdk-chip mdk-chip--card" data-mdk-donate="${p.id}"><img src="${bigImg(p.img, 200)}" alt=""><span><small>ادعم الآن</small>${esc(p.name)}</span><span class="mdk-ico">${ICON.arrow}</span></button>` : ''}
+    </div>`;
+  }
   function videoHero(before) {
     const V = CONFIG.video; if (!V || !V.enabled || !V.desktop || $('.mdk-video')) return;
     const mq = window.matchMedia('(max-width: 767px)');
@@ -540,6 +569,7 @@
         <p class="mdk-video__sub">${V.sub}</p>
         <div class="mdk-video__ctas"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن <span class="mdk-ico">${ICON.arrow}</span></button><a href="#mdk-about" class="mdk-btn mdk-btn--glass">تعرّف علينا</a></div>
       </div>
+      ${floatChips()}
       <button type="button" class="mdk-video__toggle" aria-label="إيقاف الفيديو مؤقتًا"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
     </div></div></section>`);
     before.before(sec);
@@ -561,7 +591,7 @@
     const main = $('#main-content'); if (!main) return;
     const lanterns = CONFIG.ramadan.enabled && CONFIG.ramadan.lanterns ? `<div class="mdk-lanterns">${lantern(46, 40)}${lantern(38, 80)}${lantern(30, 20)}</div>${crescent}` : '';
     const hero = el(`<section class="mdk-hero" aria-label="تبرّع لمُدرك"><div class="container"><div class="mdk-hero__card">
-      <div class="mdk-hero__pattern"></div>${blob('#8DC63F', 'mdk-blob--1')}${blob('#EE7B52', 'mdk-blob--2')}${lanterns}
+      ${AURORA}<div class="mdk-hero__pattern"></div>${blob('#8DC63F', 'mdk-blob--1')}${blob('#EE7B52', 'mdk-blob--2')}${lanterns}
       <div class="mdk-hero__content">
         <span class="mdk-hero__badge">${CONFIG.hero.badge}</span>
         <h2 class="mdk-hero__title">${CONFIG.hero.title}</h2>
@@ -812,11 +842,7 @@
     main.appendChild(el(`<section id="mdk-faq" class="mdk-section mdk-section--tight"><div class="container mdk-faq">
       <div class="mdk-reveal"><span class="mdk-eyebrow">الأسئلة الشائعة</span><h2 class="mdk-h2">كل ما تحتاج معرفته <em>قبل أن تتبرع</em></h2><p class="mdk-lead" style="margin-top:14px">لم تجد إجابتك؟ راسلنا وسنرد عليك بكل سرور.</p><a class="mdk-btn mdk-btn--outline" style="margin-top:18px" href="${waLink}" target="_blank" rel="noopener">راسلنا على واتساب</a></div>
       <div class="mdk-faq__list mdk-reveal">${qa}</div></div></section>`));
-    main.appendChild(el(`<section class="mdk-section mdk-section--tight"><div class="container"><div class="mdk-cta mdk-reveal">
-      <div><h2>${CONFIG.cta.title}</h2><p>${CONFIG.cta.sub}</p></div>
-      <div class="mdk-cta__btns"><button type="button" class="mdk-btn mdk-btn--dark" data-mdk-donate>تبرّع الآن <span class="mdk-ico">${ICON.arrow}</span></button><button type="button" class="mdk-btn mdk-btn--outline mdk-share-site">شارك الأجر</button></div>
-    </div></div></section>`));
-    $('.mdk-share-site').addEventListener('click', () => share(document.title, location.origin));
+
     injectLD({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: CONFIG.faq.map((q) => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) });
   }
 
@@ -834,7 +860,23 @@
       <div>${ICON.pin}${CONFIG.hq}</div></div>`));
     const brand = $('.store-footer__brand', footer);
     if (brand) { const desc = $('.store-footer__desc', brand); const soc = el(`<div class="mdk-fsocial" aria-label="حسابات التواصل">${socialHTML()}</div>`); if (desc) desc.after(soc); else brand.appendChild(soc); }
+    const inner = $('.store-footer__inner', footer);
+    if (inner && !$('.mdk-fcta')) {
+      const fcta = el(`<div class="mdk-fcta">${AURORA}<span class="mdk-fcta__word" aria-hidden="true">مُدرك</span>
+        <span class="mdk-eyebrow">كن جزءًا من الأثر</span>
+        <h2>${CONFIG.cta.title.replace('حماية جيل', '<em>حماية جيل</em>')}</h2>
+        <p>${CONFIG.cta.sub}</p>
+        <div class="mdk-fcta__btns"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن <span class="mdk-ico">${ICON.arrow}</span></button><button type="button" class="mdk-btn mdk-btn--outline mdk-share-site">شارك الأجر</button></div>
+      </div>`);
+      inner.before(fcta);
+      $('.mdk-share-site', fcta).addEventListener('click', () => share(document.title, location.origin));
+    }
     const bottom = $('.store-footer__bottom', footer);
+    if (bottom && !$('.mdk-totop')) {
+      const top = el('<button type="button" class="mdk-totop" aria-label="العودة للأعلى"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg> للأعلى</button>');
+      top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      bottom.appendChild(top);
+    }
     if (bottom && !$('.mdk-footer-extra')) bottom.parentElement.insertBefore(el(`<div class="mdk-footer-extra container">
       <div>${ICON.shield}<span><b>جهة الإشراف</b>المركز الوطني لتنمية القطاع غير الربحي (إداريًا وماليًا) ووزارة الداخلية (فنيًا)</span></div>
       <div>${ICON.pin}<span><b>مقر الجمعية</b>${CONFIG.hq}</span></div>

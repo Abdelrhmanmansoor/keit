@@ -626,3 +626,84 @@ html[data-color-scheme="dark"] .s-product-card-content-title a,html[data-color-s
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .mdk-reveal{opacity:1;transform:none}
 }
+
+/* =====================================================================
+   v6 — Aurora gradients · Header chips · Footer CTA · Floating glass
+   ===================================================================== */
+/* ---- Aurora (تدرّج حيّ بألوان الهوية) ---- */
+.mdk-aurora{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#F3FAF1}
+.mdk-aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:mdkAurora 18s ease-in-out infinite alternate;will-change:transform}
+.mdk-aurora i:nth-child(1){width:55%;height:80%;top:-25%;right:-10%;background:#BFE7C9;animation-duration:20s}
+.mdk-aurora i:nth-child(2){width:45%;height:70%;bottom:-30%;left:-8%;background:#FFD9B8;animation-duration:24s;animation-delay:-6s}
+.mdk-aurora i:nth-child(3){width:38%;height:60%;top:10%;left:28%;background:#DDF0B5;animation-duration:22s;animation-delay:-10s}
+.mdk-aurora i:nth-child(4){width:30%;height:50%;bottom:-20%;right:22%;background:#FFE7A8;opacity:.55;animation-duration:26s;animation-delay:-3s}
+.mdk-aurora::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.08;mix-blend-mode:multiply}
+@keyframes mdkAurora{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,8%) scale(1.12)}100%{transform:translate(-8%,-4%) scale(.95)}}
+.mdk-hero__card{background:transparent!important}
+.mdk-hero__card .mdk-hero__pattern{opacity:.05}
+
+/* ---- نص متدرّج في العناوين ---- */
+.mdk-h2 em,.mdk-hero__title .mdk-hl{background:linear-gradient(100deg,var(--mdk-green) 0%,#2FA35B 45%,#E9894F 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.mdk-h2 em::after{opacity:.22}
+
+/* ---- أزرار بلمعة متدرّجة ---- */
+.mdk-btn--green,.mdk-btn--dark,.mdk-header-cta{background:linear-gradient(110deg,#0F7A40 0%,var(--mdk-green) 45%,#3BAA55 100%)!important;background-size:200% 100%!important;position:relative;overflow:hidden;isolation:isolate}
+.mdk-btn--green::before,.mdk-btn--dark::before,.mdk-header-cta::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s var(--mdk-ease);z-index:-1}
+.mdk-btn--green:hover::before,.mdk-btn--dark:hover::before,.mdk-header-cta:hover::before{left:120%}
+.mdk-btn--green:hover,.mdk-btn--dark:hover,.mdk-header-cta:hover{background-position:100% 0!important}
+
+/* ---- بطاقات بحدّ متدرّج عند المرور ---- */
+.s-product-card-entry,.mdk-service,.mdk-member,.mdk-bank__card{position:relative}
+.s-product-card-entry::after,.mdk-service::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(130deg,var(--mdk-lime),var(--mdk-green),var(--mdk-coral));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.s-product-card-entry:hover::after,.mdk-service:hover::after{opacity:1}
+
+/* ---- الهيدر: شريط تقدّم + شريحة متحركة + تصغير عند التمرير ---- */
+.mdk-scrollbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none}
+.mdk-scrollbar i{display:block;height:100%;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--mdk-coral),var(--mdk-sun),var(--mdk-lime),var(--mdk-green))}
+.mdk-nav{position:relative;padding:5px;border-radius:var(--mdk-r-pill);background:rgba(231,243,234,.55);border:1px solid rgba(19,138,74,.08)}
+.mdk-nav a{position:relative;z-index:1;background:transparent!important}
+.mdk-nav a.is-active,.mdk-nav a:hover{color:var(--mdk-green)!important}
+.mdk-nav__pill{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:var(--mdk-r-pill);background:#fff;box-shadow:0 4px 14px -4px rgba(7,58,34,.18);transition:all .45s var(--mdk-ease);opacity:0}
+.mdk-nav__pill.is-on{opacity:1}
+.site-header__bar-inner{transition:min-height .35s var(--mdk-ease),box-shadow .35s,background .35s}
+body.mdk-scrolled .site-header__bar-inner{min-height:58px;background:rgba(255,255,255,.92)}
+body.mdk-scrolled .site-header__brand img{height:46px!important}
+.site-header__actions .mdk-actions-group{display:flex;align-items:center;gap:4px;padding:4px;border-radius:var(--mdk-r-pill);background:rgba(231,243,234,.55);border:1px solid rgba(19,138,74,.08)}
+
+/* ---- شرائح زجاجية عائمة فوق الفيديو ---- */
+.mdk-float{position:absolute;z-index:2;display:flex;flex-direction:column;gap:12px;inset-inline-end:28px;bottom:28px;align-items:flex-start}
+.mdk-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:var(--mdk-r-pill);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px -14px rgba(0,0,0,.35);font-size:13px;font-weight:700;color:var(--mdk-ink);animation:mdkBob 5s ease-in-out infinite}
+.mdk-chip:nth-child(2){animation-delay:-1.6s;margin-inline-start:34px}
+.mdk-chip:nth-child(3){animation-delay:-3.2s}
+.mdk-chip b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.mdk-chip small{display:block;font-size:10.5px;font-weight:600;color:var(--mdk-muted);letter-spacing:.3px}
+.mdk-chip--card{padding:10px;border-radius:20px;gap:12px;cursor:pointer;border:0;text-align:start;font-family:inherit}
+.mdk-chip--card img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.mdk-chip--card .mdk-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mdk-green);color:#fff;margin-inline-start:6px}
+@keyframes mdkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:1023px){.mdk-float{display:none}}
+
+/* ---- الفوتر: دعوة متدرّجة + إطار ---- */
+.store-footer{background:var(--mdk-bg)!important;box-shadow:none!important;border-top:0!important;border-radius:0!important;padding-inline:16px}
+.store-footer::before,.store-footer::after{display:none!important}
+.mdk-fcta{position:relative;isolation:isolate;overflow:hidden;max-width:1240px;margin:0 auto;border-radius:40px 40px 0 0;padding:80px 24px 120px;text-align:center;border:1px solid rgba(19,138,74,.12);border-bottom:0}
+.mdk-fcta__word{position:absolute;inset-inline:0;bottom:-.28em;z-index:-1;font-size:clamp(120px,22vw,300px);font-weight:700;line-height:1;letter-spacing:-6px;background:linear-gradient(180deg,rgba(19,138,74,.16),rgba(19,138,74,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none}
+.mdk-fcta h2{font-size:clamp(28px,4vw,52px);line-height:1.25;font-weight:700;margin:16px auto 12px;max-width:760px;color:var(--mdk-ink)}
+.mdk-fcta h2 em{font-style:normal;background:linear-gradient(100deg,var(--mdk-green),#2FA35B 45%,#E9894F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mdk-fcta p{font-size:17px;color:var(--mdk-muted);margin:0 auto 28px;max-width:560px;line-height:1.9}
+.mdk-fcta__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.mdk-fcta .mdk-eyebrow{background:rgba(255,255,255,.75)}
+.store-footer .store-footer__inner{max-width:1240px;margin:0 auto!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(19,138,74,.12)!important;border-top:0!important;border-radius:0!important;position:relative;z-index:2;margin-top:-64px!important;border-radius:32px 32px 0 0!important;box-shadow:0 -24px 50px -30px rgba(7,58,34,.25)}
+.store-footer .mdk-footer-extra,.store-footer .store-footer__bottom{max-width:1240px;margin:0 auto;background:rgba(255,255,255,.88);border:1px solid rgba(19,138,74,.12);border-top:1px solid var(--mdk-line);padding-inline:24px!important}
+.store-footer .mdk-footer-extra{border-bottom:0}
+.store-footer .store-footer__bottom{border-radius:0 0 32px 32px;margin-bottom:28px}
+.mdk-totop{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--mdk-r-pill);border:1px solid var(--mdk-line);background:#fff;color:var(--mdk-ink);font-weight:700;font-size:13px;cursor:pointer;transition:all .3s}
+.mdk-totop:hover{background:var(--mdk-green);color:#fff;border-color:var(--mdk-green)}
+.mdk-totop svg{transition:transform .3s}
+.mdk-totop:hover svg{transform:translateY(-3px)}
+@media(max-width:767px){.mdk-fcta{padding:56px 18px 96px;border-radius:28px 28px 0 0}.mdk-fcta__btns .mdk-btn{flex:1}.store-footer .store-footer__inner{border-radius:24px 24px 0 0!important}.store-footer .store-footer__bottom{border-radius:0 0 24px 24px}}
+
+/* ---- نافذة التبرع: رأس متدرّج ---- */
+.mdk-drawer__head{background:transparent!important;isolation:isolate;overflow:hidden}
+.mdk-drawer__head .mdk-aurora{opacity:.9}
+html[data-color-scheme="dark"] .mdk-aurora{opacity:.18}
