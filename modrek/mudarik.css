@@ -301,7 +301,6 @@ h1.mdk-video__title{font-size:clamp(30px,4.2vw,58px);line-height:1.2;font-weight
 .s-product-card-donation .s-product-card-image>a>div{height:100%!important;aspect-ratio:auto!important}
 .s-product-card-donation .s-product-card-image img{width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:auto!important}
 .s-block--fixed-products .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
-@media(max-width:1023px){.s-block--fixed-products .s-products-list-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 .s-block--fixed-products .s-product-card-donation .s-product-card-image{padding-bottom:100%!important}
 .s-products-list-wrapper:not(.s-block--fixed-products *) .s-product-card-donation .s-product-card-image,
 salla-products-slider .s-product-card-donation .s-product-card-image{padding-bottom:40%!important}
@@ -728,4 +727,118 @@ html[data-color-scheme="dark"] .mdk-aurora{opacity:.18}
   .mdk-leaders .mdk-loop{-webkit-mask-image:none;mask-image:none;overflow:visible;padding:0}
   .mdk-leaders .mdk-loop__track{animation:none!important;width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
   .mdk-leaders .mdk-loop__track>[aria-hidden="true"]{display:none}
+}
+
+/* =====================================================================
+   v8 — عناوين موحّدة بخطين جانبيين، أقسام هادئة بلا خلفيات،
+   فيديو مدمج مع الهيدر، شعارات رسمية، شريط طرق الدفع، تابلت
+   ===================================================================== */
+:root{--mdk-gap-sec:96px}
+@media(max-width:1023px){:root{--mdk-gap-sec:72px}}
+@media(max-width:767px){:root{--mdk-gap-sec:60px}}
+
+/* مسافات ثابتة بين كل الأقسام (لا التصاق) */
+.mdk-section,.mdk-section--tight,.mdk-hero,.mdk-video+.mdk-hero{padding:var(--mdk-gap-sec) 0 0!important}
+.s-block--fixed-products,.s-block--store-features{padding-top:var(--mdk-gap-sec)!important;margin-top:0!important}
+#mdk-faq{padding-bottom:var(--mdk-gap-sec)!important}
+
+/* ---- العنوان الموحّد ---- */
+.mdk-head{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;margin:0 auto 40px;max-width:760px}
+.mdk-head>div{display:contents}
+.mdk-head .mdk-eyebrow{border:0;background:transparent;padding:0;font-size:13.5px;letter-spacing:.3px;color:var(--mdk-green)}
+.mdk-head .mdk-eyebrow::before,.mdk-head .mdk-eyebrow::after{display:none}
+.mdk-head .mdk-h2{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;margin:10px 0 0;font-size:clamp(24px,3vw,38px)}
+.mdk-head .mdk-h2>span{flex:0 1 auto}
+.mdk-head .mdk-h2::before,.mdk-head .mdk-h2::after{content:"";flex:1 1 40px;max-width:90px;min-width:24px;height:2px;border-radius:2px}
+.mdk-head .mdk-h2::before{background:linear-gradient(90deg,var(--mdk-green),rgba(19,138,74,0))}
+.mdk-head .mdk-h2::after{background:linear-gradient(270deg,var(--mdk-green),rgba(19,138,74,0))}
+.mdk-head .mdk-h2 em::after{display:none}
+.mdk-head .mdk-lead{margin:14px auto 0!important;max-width:620px;text-align:center}
+@media(max-width:767px){.mdk-head{margin-bottom:28px}.mdk-head .mdk-h2{gap:12px}.mdk-head .mdk-h2::before,.mdk-head .mdk-h2::after{max-width:44px;min-width:18px}}
+/* إخفاء عناوين الثيم المكرّرة داخل كتل سلة المعدّلة */
+.s-block--fixed-products .s-slider-block__title,.s-block--fixed-products>.container>.s-block__title,.s-block--store-features .s-block__title{display:none!important}
+
+/* ---- أقسام بلا خلفيات أو زخارف ---- */
+.mdk-services-wrap{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.mdk-services-wrap::before,.mdk-zakat__intro::before,.mdk-bank__card::before{display:none!important}
+.mdk-hero__card{background:#fff!important;border:1px solid var(--mdk-line)!important;box-shadow:var(--mdk-shadow-sm)}
+.mdk-hero__card .mdk-aurora,.mdk-hero__pattern,.mdk-blob{display:none!important}
+.mdk-zakat__intro{background:#fff!important;border:1px solid var(--mdk-line)!important}
+.mdk-zakat__intro h3{font-size:20px;font-weight:700;margin:0;color:var(--mdk-ink)}
+.mdk-leader{background:#fff!important}
+.mdk-leader__loops{display:none}
+.mdk-word__body{margin-top:0!important}
+
+/* ---- صور القيادة: إطار واحد مطابق تمامًا للجميع ---- */
+.mdk-leader__media{height:200px!important;align-items:flex-end;overflow:hidden}
+.mdk-leader__photo{width:228px!important;height:200px!important;max-width:100%;object-fit:contain;object-position:center bottom}
+@media(max-width:767px){.mdk-leader__media{height:170px!important}.mdk-leader__photo{width:194px!important;height:170px!important}}
+.mdk-member__photo img{width:100%!important;height:100%!important;object-fit:cover;object-position:center 20%}
+
+/* ---- شعارات جهات الإشراف ---- */
+.mdk-supervision div{gap:16px}
+.mdk-supervision__logo{flex:none;width:76px;height:64px;display:grid;place-items:center;background:#fff;border-radius:12px;border:1px solid var(--mdk-line);padding:6px}
+.mdk-supervision__logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+
+/* ---- البطاقات البنكية بالشعار ---- */
+.mdk-bank__top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mdk-bank__name{flex-direction:column;align-items:flex-start!important;gap:4px}
+.mdk-bank__logo{flex:none;height:56px;width:110px;display:grid;place-items:center}
+.mdk-bank__logo img{max-height:56px;max-width:110px;object-fit:contain}
+.mdk-bank__card::after{height:3px}
+
+/* ---- شريط طرق الدفع المتحرك ---- */
+.mdk-pay{overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mdk-pay__track{display:flex;width:max-content;animation:mdkMarquee 36s linear infinite}
+.mdk-pay:hover .mdk-pay__track{animation-play-state:paused}
+.mdk-pay__dup{display:contents}
+.mdk-pay__item{flex:none;display:inline-flex;align-items:center;gap:12px;height:72px;padding:0 24px;margin-inline-end:14px;background:#fff;border:1px solid var(--mdk-line);border-radius:18px}
+.mdk-pay__item img{height:40px;width:auto;max-width:76px;object-fit:contain}
+.mdk-pay__item b{font-size:14px;font-weight:600;color:var(--mdk-ink);white-space:nowrap}
+@media(max-width:767px){.mdk-pay__item{height:60px;padding:0 16px}.mdk-pay__item img{height:32px}}
+@media(prefers-reduced-motion:reduce){.mdk-pay__track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.mdk-pay__dup{display:none}}
+
+/* ---- الأسئلة الشائعة في المنتصف ---- */
+#mdk-faq .mdk-faq__list{max-width:860px;margin:0 auto;display:grid;gap:12px}
+#mdk-faq details{background:#fff;border:1px solid var(--mdk-line);border-radius:18px;padding:0 22px}
+#mdk-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:16px}
+#mdk-faq summary::-webkit-details-marker{display:none}
+#mdk-faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mdk-mint-soft);font-size:19px;transition:transform .3s}
+#mdk-faq details[open] summary::after{transform:rotate(45deg)}
+#mdk-faq details p{margin:0;padding:0 0 20px;color:var(--mdk-muted);line-height:1.95;font-size:14.5px}
+.mdk-faq__more{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px;color:var(--mdk-muted);font-size:15px}
+
+/* ---- الفيديو مدمج مع الهيدر (عرض كامل خلف الهيدر الزجاجي) ---- */
+.mdk-float,.mdk-chip,.mdk-video__toggle{display:none!important}
+body.mdk-has-video .site-header__bar-outer{position:relative;z-index:60}
+body.mdk-has-video .site-header__bar-inner{background:rgba(255,255,255,.78)!important;border-color:rgba(255,255,255,.5)!important}
+.mdk-video{padding:0!important;position:relative;z-index:1}
+.mdk-video__frame{border-radius:0 0 36px 36px!important;aspect-ratio:auto!important;height:min(92svh,860px)!important;max-height:none!important;min-height:520px!important}
+.mdk-video__content{padding:calc(var(--mdk-hh,90px) + 30px) max(56px,calc((100vw - 1240px)/2 + 24px)) 56px!important;width:min(720px,94%)!important}
+.mdk-video__shade{background:linear-gradient(180deg,rgba(6,20,14,.45) 0%,rgba(6,20,14,0) 28%),linear-gradient(270deg,rgba(6,20,14,.7) 0%,rgba(6,20,14,.3) 45%,rgba(6,20,14,0) 75%),linear-gradient(0deg,rgba(6,20,14,.4),rgba(6,20,14,0) 40%)!important}
+@media(max-width:1023px){
+  .mdk-video__frame{height:min(88svh,820px)!important;min-height:0!important;border-radius:0 0 28px 28px!important}
+  .mdk-video__shade{background:linear-gradient(180deg,rgba(6,20,14,.4) 0%,rgba(6,20,14,0) 25%),linear-gradient(0deg,rgba(6,20,14,.85) 0%,rgba(6,20,14,.35) 48%,rgba(6,20,14,0) 72%)!important}
+  .mdk-video__content{inset:auto 0 0 0!important;width:auto!important;justify-content:flex-end;padding:0 28px 40px!important}
+  .mdk-video__sub{max-width:560px}
+}
+@media(max-width:767px){
+  .mdk-video__frame{height:min(84svh,720px)!important;border-radius:0 0 24px 24px!important}
+  .mdk-video__content{padding:0 18px 28px!important}
+  .mdk-video__ctas .mdk-btn{flex:1}
+}
+
+/* ---- التابلت (768–1023): تخطيط مثل الجوال لكن أرحب ---- */
+@media(min-width:768px) and (max-width:1023px){
+  .container{padding-inline:28px!important}
+  .mdk-hero__card{grid-template-columns:1fr!important;padding:28px!important;gap:22px}
+  .mdk-hero__trust{display:grid!important;grid-template-columns:1fr 1fr}
+  .mdk-about__grid,.mdk-zakat,.mdk-word{grid-template-columns:1fr!important;gap:22px}
+  .mdk-services{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .mdk-goals{grid-template-columns:1fr 1fr!important}
+  .mdk-bank{grid-template-columns:1fr 1fr!important}
+  .mdk-contact{grid-template-columns:1fr 1fr!important}
+  .s-block--store-features>div:not(.mdk-head){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .mdk-leaders .mdk-loop__track>*{flex-basis:230px}
+  .mdk-word__photo{max-width:260px;margin-inline:auto}
 }

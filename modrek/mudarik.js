@@ -89,8 +89,8 @@
 
     about: 'هي جمعية تُعنى بالتوعية الشاملة بأضرار المخدرات وسبل الوقاية منها، وتسعى إلى رفع مستوى الوعي لدى سكان منطقة جازان من خلال برامج توعوية وبرامج علاجية، وإجراء البحوث والدراسات والاستبيانات لتقصّي الأسباب التي تستطيع من خلالها المساهمة في معالجة ظاهرة المخدرات، وتقديم النصح والإرشاد للمجتمع بطرق إبداعية.',
     supervision: [
-      ['المركز الوطني لتنمية القطاع غير الربحي', 'إشرافًا إداريًا وماليًا'],
-      ['وزارة الداخلية', 'إشرافًا فنيًا']
+      ['المركز الوطني لتنمية القطاع غير الربحي', 'إشرافًا إداريًا وماليًا', 'ncnp'],
+      ['وزارة الداخلية', 'إشرافًا فنيًا', 'moi']
     ],
     vision: 'جيلٌ آمن ومجتمعٌ واعٍ',
     mission: 'بناء وعي مجتمعي بأضرار المخدرات والمؤثرات العقلية ودمج المتعافين في المجتمع، من خلال برامج مبتكرة وشراكات استراتيجية وعمل مؤسسي متميز.',
@@ -153,8 +153,19 @@
     ],
 
     banks: [
-      { name: 'مصرف الراجحي', iban: 'SA5380000119608010213534' },
-      { name: 'مصرف البلاد', iban: 'SA5515000999300001700001' }
+      { name: 'مصرف الراجحي', iban: 'SA5380000119608010213534', logo: 'rajhi' },
+      { name: 'بنك البلاد', iban: 'SA5515000999300001700001', logo: 'bilad' }
+    ],
+    // شعارات رسمية (ويكيميديا كومنز)
+    logos: {
+      rajhi: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Al_Rajhi_Bank_Logo.svg',
+      bilad: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Bank_Albilad.png/330px-Bank_Albilad.png',
+      moi: 'https://upload.wikimedia.org/wikipedia/commons/d/dc/Ministry_of_Interior_Logo.svg',
+      ncnp: 'https://upload.wikimedia.org/wikipedia/commons/a/a7/%D8%B4%D8%B9%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A_%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9_%D8%BA%D9%8A%D8%B1_%D8%A7%D9%84%D8%B1%D8%A8%D8%AD%D9%8A_1.jpg'
+    },
+    // طرق الدفع المفعّلة في المتجر (تُقرأ تلقائيًا من إعدادات سلة، وهذه احتياطية)
+    payments: [
+      ['mada', 'مدى'], ['apple_pay', 'Apple Pay'], ['credit_card', 'فيزا وماستركارد'], ['bank', 'التحويل البنكي']
     ],
 
     features: [
@@ -536,31 +547,37 @@
   }
 
   /* ======================= 6) الصفحة الرئيسية ======================= */
+  // عنوان موحّد لكل الأقسام: وسم صغير + عنوان في المنتصف بخطين جانبيين + وصف
+  const H = (eyebrow, title, desc) => `<div class="mdk-head mdk-reveal"><span class="mdk-eyebrow">${eyebrow}</span><h2 class="mdk-h2"><span>${title}</span></h2>${desc ? `<p class="mdk-lead">${desc}</p>` : ''}</div>`;
+  const logo = (k, alt) => CONFIG.logos && CONFIG.logos[k] ? `<img src="${CONFIG.logos[k]}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
   function readCards() {
     $$('.s-product-card-entry').forEach((c) => {
       const id = c.id.replace('product-card-', ''); const a = $('.s-product-card-content-title a', c); const img = $('.s-product-card-image img', c);
       if (!id || !a) return;
-      let p = projById(id);
-      if (!p && c.classList.contains('s-product-card-donation')) { p = { id: Number(id), name: a.textContent.trim(), img: img ? img.src : '' }; CONFIG.projects.push(p); }
-      if (p && img && img.src) p.img = img.src;
+      const p = projById(id);
+      const src = img && (img.currentSrc || img.src || img.dataset.src || '');
+      if (p && src && /^https?:/.test(src) && !/placeholder|data:image/.test(src)) p.img = src;
       if (/انتهت|اكتمل/.test(c.textContent)) ended.add(String(id));
     });
   }
 
-  function floatChips() {
-    const p = projById(275917098) || CONFIG.projects.find((x) => !ended.has(String(x.id))) || CONFIG.projects[0];
-    return `<div class="mdk-float" aria-hidden="false">
-      <span class="mdk-chip"><b style="background:var(--mdk-green)">${ICON.shield.replace(/24/g, '16')}</b><span><small>بإشراف رسمي</small>جمعية مرخّصة</span></span>
-      <span class="mdk-chip"><b style="background:var(--mdk-coral)">${ICON.lock.replace(/24/g, '16')}</b><span><small>Apple Pay · مدى</small>دفع آمن ومباشر</span></span>
-      ${p ? `<button type="button" class="mdk-chip mdk-chip--card" data-mdk-donate="${p.id}"><img src="${bigImg(p.img, 200)}" alt=""><span><small>ادعم الآن</small>${esc(p.name)}</span><span class="mdk-ico">${ICON.arrow}</span></button>` : ''}
-    </div>`;
+  // دمج الفيديو مع الهيدر: الفيديو يبدأ تحت شريط الهيدر الزجاجي
+  function mergeHeader(sec) {
+    body.classList.add('mdk-has-video');
+    const fit = () => {
+      const bar = $('.site-header__bar-outer') || $('.site-header__bar'); if (!bar) return;
+      sec.style.marginTop = '0px';
+      const gap = sec.getBoundingClientRect().top - bar.getBoundingClientRect().top;
+      if (gap > 0 && gap < 260) { sec.style.marginTop = (-gap) + 'px'; sec.style.setProperty('--mdk-hh', gap + 'px'); }
+    };
+    fit(); setTimeout(fit, 400); setTimeout(fit, 1500); window.addEventListener('resize', fit);
   }
   function videoHero(before) {
     const V = CONFIG.video; if (!V || !V.enabled || !V.desktop || $('.mdk-video')) return;
     const mq = window.matchMedia('(max-width: 767px)');
     const pick = () => mq.matches && V.mobile ? [V.mobile, V.posterMobile || V.posterDesktop] : [V.desktop, V.posterDesktop];
     const [src, poster] = pick();
-    const sec = el(`<section class="mdk-video" aria-label="مدّ يدك وكن النور لغيرك"><div class="container"><div class="mdk-video__frame">
+    const sec = el(`<section class="mdk-video" aria-label="مدّ يدك وكن النور لغيرك"><div class="mdk-video__frame">
       <video class="mdk-video__media" muted playsinline loop preload="metadata" poster="${poster || ''}" aria-hidden="true"${reduce ? '' : ' autoplay'}><source src="${src}" type="video/mp4"></video>
       <div class="mdk-video__shade"></div>
       <div class="mdk-video__content">
@@ -569,19 +586,14 @@
         <p class="mdk-video__sub">${V.sub}</p>
         <div class="mdk-video__ctas"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن <span class="mdk-ico">${ICON.arrow}</span></button><a href="#mdk-about" class="mdk-btn mdk-btn--glass">تعرّف علينا</a></div>
       </div>
-      ${floatChips()}
-      <button type="button" class="mdk-video__toggle" aria-label="إيقاف الفيديو مؤقتًا"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-    </div></div></section>`);
+    </div></section>`);
     before.after(sec);
-    const v = $('video', sec), tg = $('.mdk-video__toggle', sec);
+    const v = $('video', sec);
     const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     if (!reduce) play();
-    tg.addEventListener('click', () => {
-      if (v.paused) { play(); tg.setAttribute('aria-label', 'إيقاف الفيديو مؤقتًا'); tg.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'; }
-      else { v.pause(); tg.setAttribute('aria-label', 'تشغيل الفيديو'); tg.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'; }
-    });
-    // توفير البيانات: إيقاف الفيديو عند الخروج من الشاشة
-    if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en[0].isIntersecting) { if (!reduce && tg.getAttribute('aria-label') !== 'تشغيل الفيديو') play(); } else v.pause(); }, { threshold: .15 }).observe(v);
+    // توفير البيانات: يتوقف تلقائيًا خارج الشاشة ويعود عند الرجوع (بدون زر إيقاف)
+    if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en[0].isIntersecting) { if (!reduce) play(); } else v.pause(); }, { threshold: .1 }).observe(v);
+    mergeHeader(sec);
     // تبديل الفيديو عند تغيير حجم الشاشة (أفقي/عمودي)
     mq.addEventListener && mq.addEventListener('change', () => { const [s2, p2] = pick(); v.poster = p2 || ''; $('source', v).src = s2; v.load(); if (!reduce) play(); });
     return sec;
@@ -592,11 +604,10 @@
     if ($('.mdk-hero')) return $('.mdk-hero');
     const rs = ramadanState();
     const lanterns = rs && CONFIG.ramadan.lanterns ? `<div class="mdk-lanterns">${lantern(40, 30)}${lantern(32, 60)}${lantern(26, 12)}</div>${crescent}` : '';
-    const hero = el(`<section class="mdk-hero" id="mdk-donate" aria-label="تبرّع سريع"><div class="container"><div class="mdk-hero__card">
-      ${AURORA}<div class="mdk-hero__pattern"></div>${lanterns}
+    const hero = el(`<section class="mdk-hero mdk-section" id="mdk-donate" aria-label="تبرّع سريع"><div class="container">
+      ${H('تبرّع سريع', 'تبرّعك يصل <em>بأمان وسهولة</em>', 'اختر المشروع والمبلغ وادفع مباشرة خلال أقل من دقيقة.')}
+      <div class="mdk-hero__card">${lanterns}
       <div class="mdk-hero__content">
-        <span class="mdk-hero__badge"><b>تبرّع سريع</b> خلال أقل من دقيقة</span>
-        <h2 class="mdk-hero__title">تبرّعك يصل <span class="mdk-hl">بأمان وسهولة</span></h2>
         <p class="mdk-hero__sub">${CONFIG.hero.sub}</p>
         <div class="mdk-hero__trust"><span>${ICON.check} جمعية مرخّصة بإشراف رسمي</span><span>${ICON.check} Apple Pay ومدى والبطاقات</span><span>${ICON.check} تأكيد فوري لتبرعك</span><span>${ICON.check} تبرّع باسم من تحب</span></div>
       </div>
@@ -610,7 +621,7 @@
     const block = $('.s-block--fixed-products'); if (!block || block.dataset.mdk) return; block.dataset.mdk = 1;
     block.id = 'mdk-projects';
     const wrap = $('.s-products-list-wrapper', block); if (!wrap) return;
-    const head = el(`<div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">مشاريعنا الخيرية</span><h2 class="mdk-h2">اختر المشروع الذي <em>يلامس قلبك</em></h2></div><p class="mdk-lead">كل مشروع بابٌ من أبواب الخير، وتبرعك يصل مباشرة لمن يحتاجه.</p></div>`);
+    const head = el(H('مشاريعنا الخيرية', 'اختر المشروع الذي <em>يلامس قلبك</em>', 'كل مشروع بابٌ من أبواب الخير، وتبرعك يصل مباشرة لمستحقيه عبر الجمعية.'));
     wrap.parentElement.insertBefore(head, wrap);
     if (!head.parentElement.classList.contains('container')) head.style.cssText = 'max-width:1240px;margin-inline:auto;padding-inline:16px';
   }
@@ -689,18 +700,19 @@
       </article>`;
     });
     const sec = el(`<section id="mdk-leaders" class="mdk-section"><div class="container">
-      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">بدعم وتوجيه</span><h2 class="mdk-h2">القيادة <em>الرشيدة</em></h2><p class="mdk-lead" style="margin-top:10px">تفخر جمعية مُدرك بدعم القيادة الرشيدة وأمير منطقة جازان ونائبه، مما مكّنها من تنفيذ مشاريعها وخدمة المجتمع.</p></div></div>
+      ${H('بدعم وتوجيه', 'القيادة <em>الرشيدة</em>', 'تفخر جمعية مُدرك بدعم القيادة الرشيدة وأمير منطقة جازان ونائبه، مما مكّنها من تنفيذ مشاريعها وخدمة المجتمع.')}
       <div class="mdk-leaders">${loopHTML(cards).replace('--mdk-dur:30s', '--mdk-dur:34s')}</div></div></section>`);
     after.after(sec); initLoop(sec); return sec;
   }
 
   function aboutSection(after) {
     if ($('#mdk-about')) return after;
-    const sec = el(`<section id="mdk-about" class="mdk-section mdk-section--tight"><div class="container">
+    const sec = el(`<section id="mdk-about" class="mdk-section"><div class="container">
+      ${H('من نحن', 'نبذة عن <em>الجمعية</em>', 'جمعية مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — جمعية أهلية مرخّصة تعمل بإشراف رسمي.')}
       <div class="mdk-about__grid">
-        <div class="mdk-reveal"><span class="mdk-eyebrow">نبذة عن الجمعية</span><h2 class="mdk-h2">مُدرك للتوعية بأضرار <em>المخدرات</em> بمنطقة جازان</h2>
+        <div class="mdk-reveal">
           <p class="mdk-about__text">${CONFIG.about}</p>
-          <div class="mdk-supervision">${CONFIG.supervision.map((s) => `<div>${ICON.shield}<span><b>${s[0]}</b>${s[1]}</span></div>`).join('')}</div>
+          <div class="mdk-supervision">${CONFIG.supervision.map((s) => `<div><span class="mdk-supervision__logo">${logo(s[2], s[0]) || ICON.shield}</span><span><b>${s[0]}</b>${s[1]}</span></div>`).join('')}</div>
         </div>
         <div class="mdk-vmv mdk-reveal">
           <div class="mdk-vmv__item"><div class="mdk-vmv__icon">${ICON.eye}</div><div><h3>الرؤية</h3><p>${CONFIG.vision}</p></div></div>
@@ -715,10 +727,10 @@
 
   function servicesSection(after) {
     if ($('#mdk-services')) return after;
-    const sec = el(`<section id="mdk-services" class="mdk-section mdk-section--tight"><div class="container"><div class="mdk-services-wrap"><div class="container">
-      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow mdk-eyebrow--dark">ماذا نقدّم؟</span><h2 class="mdk-h2">الخدمات التي <em>تقدمها الجمعية</em></h2></div><p class="mdk-lead">ثماني خدمات متكاملة من الوقاية إلى التعافي والتمكين، يدعمها عطاؤكم.</p></div>
+    const sec = el(`<section id="mdk-services" class="mdk-section"><div class="container">
+      ${H('ماذا نقدّم؟', 'خدمات <em>الجمعية</em>', 'ثماني خدمات متكاملة من الوقاية إلى التعافي والتمكين، يدعمها عطاؤكم.')}
       <div class="mdk-services">${CONFIG.services.map((s, i) => `<article class="mdk-service mdk-reveal"><span class="mdk-service__num">${['أولًا', 'ثانيًا', 'ثالثًا', 'رابعًا', 'خامسًا', 'سادسًا', 'سابعًا', 'ثامنًا'][i] || ''}</span><div class="mdk-service__icon">${ICON[s[2]] || ICON.star}</div><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="mdk-service__more">اقرأ المزيد</button></article>`).join('')}</div>
-    </div></div></div></section>`);
+    </div></section>`);
     sec.addEventListener('click', (e) => { const b = e.target.closest('.mdk-service__more'); if (!b) return; const card = b.closest('.mdk-service'); card.classList.toggle('is-open'); b.textContent = card.classList.contains('is-open') ? 'إخفاء' : 'اقرأ المزيد'; });
     after.after(sec);
     // إظهار "اقرأ المزيد" فقط عند الحاجة
@@ -728,8 +740,8 @@
 
   function goalsSection(after) {
     if ($('#mdk-goals')) return after;
-    const sec = el(`<section id="mdk-goals" class="mdk-section mdk-section--tight"><div class="container">
-      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">إلى أين نمضي؟</span><h2 class="mdk-h2">أهداف <em>الجمعية</em></h2></div></div>
+    const sec = el(`<section id="mdk-goals" class="mdk-section"><div class="container">
+      ${H('إلى أين نمضي؟', 'أهداف <em>الجمعية</em>', 'أهداف واضحة تقود برامجنا نحو مجتمعٍ واعٍ وجيلٍ آمن من آفة المخدرات.')}
       <div class="mdk-goals mdk-reveal">${CONFIG.goals.map((g) => `<div class="mdk-goal">${g}</div>`).join('')}</div>
     </div></section>`);
     after.after(sec); return sec;
@@ -738,8 +750,10 @@
   function zakatSection(after) {
     if ($('#mdk-zakat') || !CONFIG.zakatProductId) return after;
     const f = (id, label) => `<div class="mdk-field"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" min="0" placeholder="0"></div>`;
-    const sec = el(`<section id="mdk-zakat" class="mdk-section"><div class="container"><div class="mdk-zakat">
-      <div class="mdk-zakat__intro mdk-reveal"><div><span class="mdk-eyebrow">حاسبة الزكاة</span><h2>احسب زكاة مالك وأخرجها بضغطة واحدة</h2><p>أدخل أموالك الزكوية، وسنحسب لك مقدار الزكاة (2.5%) لتخرجها مباشرة عبر مشروع الزكاة.</p></div>
+    const sec = el(`<section id="mdk-zakat" class="mdk-section"><div class="container">
+      ${H('حاسبة الزكاة', 'احسب زكاتك <em>وأخرجها مباشرة</em>', 'أدخل أموالك الزكوية لنحسب مقدار الزكاة (2.5%) وتخرجها عبر مشروع الزكاة بضغطة واحدة.')}
+      <div class="mdk-zakat">
+      <div class="mdk-zakat__intro mdk-reveal"><div><h3>كيف تعمل الحاسبة؟</h3><p>اجمع أموالك الزكوية التي حال عليها الحول، واخصم الديون الحالّة عليك، وستظهر لك الزكاة الواجبة فورًا.</p></div>
         <div class="mdk-zakat__verse">﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا﴾</div></div>
       <form class="mdk-zakat__form mdk-reveal" novalidate>
         <div class="mdk-zakat__row">${f('mdk-z-cash', 'النقد والأرصدة البنكية (ر.س)')}${f('mdk-z-gold', 'قيمة الذهب والفضة (ر.س)')}</div>
@@ -764,9 +778,11 @@
   function chairmanSection(after) {
     if ($('#mdk-word')) return after;
     const C = CONFIG.chairman, src = imgUrl('chairman');
-    const sec = el(`<section id="mdk-word" class="mdk-section mdk-section--tight"><div class="container"><div class="mdk-word mdk-reveal">
+    const sec = el(`<section id="mdk-word" class="mdk-section"><div class="container">
+      ${H('كلمة رئيس المجلس', 'كلمة <em>رئيس مجلس الإدارة</em>', 'رسالة من رئيس مجلس إدارة الجمعية إلى المجتمع والداعمين.')}
+      <div class="mdk-word mdk-reveal">
       <div><div class="mdk-word__photo mdk-corners">${src ? `<img src="${src}" alt="${esc(C.name)}" decoding="async" data-mdk-img="">` : ''}</div><div class="mdk-word__sign"><b>${C.name}</b><span>${C.role}</span></div></div>
-      <div><span class="mdk-eyebrow">كلمة رئيس المجلس</span><div class="mdk-word__body" style="margin-top:18px"><span class="mdk-quote-open">"</span>
+      <div><div class="mdk-word__body"><span class="mdk-quote-open">"</span>
         ${C.intro.map((p) => `<p>${p}</p>`).join('')}<div class="mdk-word__more">${C.more.map((p) => `<p>${p}</p>`).join('')}</div>
         <button type="button" class="mdk-word__toggle">اقرأ الكلمة كاملة</button></div></div>
     </div></div></section>`);
@@ -781,8 +797,8 @@
   }
   function boardSection(after) {
     if ($('#mdk-board')) return after;
-    const sec = el(`<section id="mdk-board" class="mdk-section mdk-section--tight"><div class="container">
-      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">الحوكمة والشفافية</span><h2 class="mdk-h2">مجلس الإدارة <em>والقيادات</em></h2><p class="mdk-lead" style="margin-top:10px">نخبة من المختصين والتربويين وأهل الخبرة يقودون مسيرة الجمعية.</p></div></div>
+    const sec = el(`<section id="mdk-board" class="mdk-section"><div class="container">
+      ${H('الحوكمة والشفافية', 'مجلس الإدارة <em>والقيادات</em>', 'نخبة من المختصين والتربويين وأهل الخبرة يقودون مسيرة الجمعية.')}
       ${loopHTML(CONFIG.board.concat(CONFIG.staff.map((m) => Object.assign({ staff: true }, m, { lead: false }))).map(memberCard))}
     </div></section>`);
     after.after(sec); initLoop(sec); return sec;
@@ -791,7 +807,7 @@
   function rewriteFeatures() {
     const block = $('.s-block--store-features'); if (!block || block.dataset.mdk) return; block.dataset.mdk = 1;
     const grid = block.firstElementChild;
-    block.insertBefore(el('<div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">لماذا مُدرك؟</span><h2 class="mdk-h2">عطاؤك في <em>أيدٍ أمينة</em></h2></div></div>'), grid);
+    block.insertBefore(el(H('لماذا مُدرك؟', 'عطاؤك في <em>أيدٍ أمينة</em>', 'ثقة وشفافية وسهولة في كل خطوة من خطوات تبرعك.')), grid);
     $$('.s-block--features__item', block).forEach((it, i) => {
       const f = CONFIG.features[i]; if (!f) return;
       const h = $('h2', it), p = $('p', it), ic = $('.feature-icon', it);
@@ -816,8 +832,8 @@
   function banksSection() {
     const main = $('#main-content'); if (!main || $('#mdk-banks')) return;
     main.appendChild(el(`<section id="mdk-banks" class="mdk-section"><div class="container">
-      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">التحويل البنكي</span><h2 class="mdk-h2">حسابات <em>الجمعية البنكية</em></h2></div><p class="mdk-lead">يمكنك التبرع بالتحويل المباشر لحسابات الجمعية الرسمية.</p></div>
-      <div class="mdk-bank mdk-reveal">${CONFIG.banks.map((b) => `<div class="mdk-bank__card"><div class="mdk-bank__name">${b.name}<small>جمعية مُدرك</small></div><div class="mdk-bank__iban">${b.iban.replace(/(.{4})/g, '$1 ').trim()}</div><button type="button" class="mdk-bank__copy" data-copy="${b.iban}">${ICON.copy} نسخ الآيبان</button></div>`).join('')}</div>
+      ${H('التحويل البنكي', 'حسابات <em>الجمعية البنكية</em>', 'يمكنك التبرع بالتحويل المباشر لحسابات الجمعية الرسمية، وسيصلك ما يثبت تبرعك.')}
+      <div class="mdk-bank mdk-reveal">${CONFIG.banks.map((b) => `<div class="mdk-bank__card"><div class="mdk-bank__top"><div class="mdk-bank__name">${b.name}<small>باسم: جمعية مُدرك للتوعية بأضرار المخدرات</small></div><span class="mdk-bank__logo">${logo(b.logo, b.name)}</span></div><div class="mdk-bank__iban">${b.iban.replace(/(.{4})/g, '$1 ').trim()}</div><button type="button" class="mdk-bank__copy" data-copy="${b.iban}">${ICON.copy} نسخ الآيبان</button></div>`).join('')}</div>
       <div class="mdk-contact mdk-reveal">
         <a href="tel:${CONFIG.phone}">${ICON.phone}<span><small>الهاتف</small>${CONFIG.phone}</span></a>
         <a href="mailto:${CONFIG.email}">${ICON.mail}<span><small>البريد الإلكتروني</small>${CONFIG.email}</span></a>
@@ -829,12 +845,33 @@
     main.addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy, 'تم نسخ رقم الآيبان ✓'); });
   }
 
+  // شريط متحرك بشعارات طرق الدفع المفعّلة في المتجر
+  function paymentsStrip(after) {
+    if ($('#mdk-pay') || !after) return;
+    let list = CONFIG.payments;
+    try {
+      const on = ((salla.config.get('store') || {}).settings || {}).payments;
+      if (Array.isArray(on) && on.length) { const names = Object.fromEntries(CONFIG.payments); list = on.map((k) => [k, names[k] || k]); }
+    } catch (e) {}
+    const icon = (k) => `https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=140,height=140,onerror=redirect,format=auto/images/payment/${k}_mini.png`;
+    const item = (m) => `<span class="mdk-pay__item"><img src="${icon(m[0])}" alt="${esc(m[1])}" loading="lazy" decoding="async"><b>${m[1]}</b></span>`;
+    let row = list.map(item).join('');
+    while ((row.match(/mdk-pay__item/g) || []).length < 8) row += list.map(item).join('');
+    const sec = el(`<section id="mdk-pay" class="mdk-section"><div class="container">
+      ${H('طرق الدفع', 'ادفع بالطريقة <em>التي تناسبك</em>', 'جميع المدفوعات مشفّرة وآمنة عبر بوابة الدفع المعتمدة في سلة.')}
+      <div class="mdk-pay mdk-reveal"><div class="mdk-pay__track">${row}<span class="mdk-pay__dup" aria-hidden="true">${row}</span></div></div>
+    </div></section>`);
+    after.after(sec);
+  }
+
   function faqAndCta() {
     const main = $('#main-content'); if (!main || $('#mdk-faq')) return;
     const qa = CONFIG.faq.map((q, i) => `<details${i === 0 ? ' open' : ''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
-    main.appendChild(el(`<section id="mdk-faq" class="mdk-section mdk-section--tight"><div class="container mdk-faq">
-      <div class="mdk-reveal"><span class="mdk-eyebrow">الأسئلة الشائعة</span><h2 class="mdk-h2">كل ما تحتاج معرفته <em>قبل أن تتبرع</em></h2><p class="mdk-lead" style="margin-top:14px">لم تجد إجابتك؟ راسلنا وسنرد عليك بكل سرور.</p><a class="mdk-btn mdk-btn--outline" style="margin-top:18px" href="${waLink}" target="_blank" rel="noopener">راسلنا على واتساب</a></div>
-      <div class="mdk-faq__list mdk-reveal">${qa}</div></div></section>`));
+    main.appendChild(el(`<section id="mdk-faq" class="mdk-section"><div class="container">
+      ${H('الأسئلة الشائعة', 'كل ما تحتاج معرفته <em>قبل أن تتبرع</em>', 'إجابات مختصرة لأكثر الأسئلة تكرارًا من الداعمين.')}
+      <div class="mdk-faq__list mdk-reveal">${qa}</div>
+      <div class="mdk-faq__more mdk-reveal">لم تجد إجابتك؟ <a class="mdk-btn mdk-btn--outline" href="${waLink}" target="_blank" rel="noopener">راسلنا على واتساب</a></div>
+    </div></section>`));
 
     injectLD({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: CONFIG.faq.map((q) => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) });
   }
@@ -989,7 +1026,7 @@
       let a = aboutSection(projects);
       a = servicesSection(a); a = zakatSection(a); a = goalsSection(a); a = chairmanSection(a); boardSection(a);
     }
-    rewriteFeatures(); banksSection(); faqAndCta(); orgSchema(); fixAlts(); animate();
+    rewriteFeatures(); banksSection(); paymentsStrip($('#mdk-banks')); faqAndCta(); orgSchema(); fixAlts(); animate();
   }
 
   function init() {
