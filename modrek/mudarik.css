@@ -164,7 +164,7 @@ bdi{unicode-bidi:isolate}
 .mdk-video__frame{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--mdk-r-xl);background:#1d2a24;aspect-ratio:16/9;max-height:78vh;min-height:420px;width:100%}
 .mdk-video__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .mdk-video__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(6,20,14,.72) 0%,rgba(6,20,14,.35) 45%,rgba(6,20,14,0) 75%),linear-gradient(0deg,rgba(6,20,14,.45),rgba(6,20,14,0) 45%)}
-.mdk-video__content{position:absolute;inset-block:0;inset-inline-start:0;width:min(560px,90%);display:flex;flex-direction:column;justify-content:center;padding:48px 56px;color:#fff}
+.mdk-video__content{box-sizing:border-box;position:absolute;inset-block:0;inset-inline-start:0;width:min(560px,90%);display:flex;flex-direction:column;justify-content:center;padding:48px 56px;color:#fff}
 .mdk-video__badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--mdk-r-pill);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mdk-video__badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mdk-lime)}
 h1.mdk-video__title{font-size:clamp(30px,4.2vw,58px);line-height:1.2;font-weight:700;margin:18px 0 12px;color:#fff;letter-spacing:-.8px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
@@ -178,7 +178,8 @@ h1.mdk-video__title{font-size:clamp(30px,4.2vw,58px);line-height:1.2;font-weight
   .mdk-video{padding-top:10px}
   .mdk-video__frame{aspect-ratio:9/14;max-height:76vh;min-height:0;border-radius:24px}
   .mdk-video__shade{background:linear-gradient(0deg,rgba(6,20,14,.82) 0%,rgba(6,20,14,.35) 45%,rgba(6,20,14,0) 70%)}
-  .mdk-video__content{inset-block:auto 0;width:100%;justify-content:flex-end;padding:22px 18px 22px}
+  .mdk-video__content{inset:auto 0 0 0;width:auto;justify-content:flex-end;padding:22px 18px 22px}
+  .mdk-video__sub{max-width:none}
   h1.mdk-video__title{font-size:30px;margin:12px 0 8px}
   .mdk-video__sub{font-size:14.5px;margin-bottom:16px}
   .mdk-video__ctas .mdk-btn{flex:1;height:50px}
