@@ -49,7 +49,7 @@
     /* الصور: ارفعوا مجلد images ثم ضعوا رابط المجلد في base
        (مثال: 'https://store.aadhj.org.sa/modrek-images/') أو ضعوا رابط كل صورة في urls */
     images: {
-      base: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/images/',
+      base: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@34b41eaf86e88d6f7456291887db92f1ea2ca882/modrek/images/',
       urls: {},
       files: {
         king: 'leader-king.webp', crownPrince: 'leader-crown-prince.webp', emir: 'leader-jazan-emir.webp', deputy: 'leader-jazan-deputy-emir.webp',

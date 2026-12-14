@@ -770,9 +770,8 @@ html[data-color-scheme="dark"] .mdk-aurora{opacity:.18}
 .mdk-word__body{margin-top:0!important}
 
 /* ---- صور القيادة: إطار واحد مطابق تمامًا للجميع ---- */
-.mdk-leader__media{height:200px!important;align-items:flex-end;overflow:hidden}
-.mdk-leader__photo{width:228px!important;height:200px!important;max-width:100%;object-fit:contain;object-position:center bottom}
-@media(max-width:767px){.mdk-leader__media{height:170px!important}.mdk-leader__photo{width:194px!important;height:170px!important}}
+.mdk-leader__media{height:auto!important;align-items:flex-end;overflow:hidden;padding-top:10px}
+.mdk-leader__photo{width:100%!important;max-width:228px!important;height:auto!important;aspect-ratio:360/316;object-fit:contain;object-position:center bottom}
 .mdk-member__photo img{width:100%!important;height:100%!important;object-fit:cover;object-position:center 20%}
 
 /* ---- شعارات جهات الإشراف ---- */
