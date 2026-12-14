@@ -707,3 +707,7 @@ body.mdk-scrolled .site-header__brand img{height:46px!important}
 .mdk-drawer__head{background:transparent!important;isolation:isolate;overflow:hidden}
 .mdk-drawer__head .mdk-aurora{opacity:.9}
 html[data-color-scheme="dark"] .mdk-aurora{opacity:.18}
+/* إظهار الفوتر كاملًا على الجوال (الثيم يخفيه) */
+.store-footer .store-footer__inner{display:block!important}
+.store-footer .store-footer__bottom{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+@media(max-width:767px){.store-footer .store-footer__inner>.container{gap:28px!important}.store-footer .store-footer__bottom{flex-direction:column;text-align:center;padding-block:18px 22px!important}}
