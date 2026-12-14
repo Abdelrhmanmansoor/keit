@@ -849,3 +849,4 @@ body.mdk-has-video .site-header__bar-inner{background:rgba(255,255,255,.78)!impo
 @media(min-width:600px) and (max-width:1023px){
   .s-block--fixed-products .s-products-list-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
 }
+@media(max-width:767px){.mdk-video__frame{height:min(78svh,680px)!important}.mdk-video__content{padding-bottom:34px!important}}
