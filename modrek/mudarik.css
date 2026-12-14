@@ -723,3 +723,9 @@ html[data-color-scheme="dark"] .mdk-aurora{opacity:.18}
 .mdk-chip:nth-child(2){margin-inline-start:0}
 .mdk-top-anchor{display:none!important}
 @media(max-width:640px){.mdk-hero__card{padding:22px 14px 14px}.mdk-hero__trust{display:none}}
+/* القيادة: صف ثابت بالترتيب البروتوكولي على الشاشات الكبيرة */
+@media(min-width:1024px){
+  .mdk-leaders .mdk-loop{-webkit-mask-image:none;mask-image:none;overflow:visible;padding:0}
+  .mdk-leaders .mdk-loop__track{animation:none!important;width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .mdk-leaders .mdk-loop__track>[aria-hidden="true"]{display:none}
+}
