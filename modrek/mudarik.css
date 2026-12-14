@@ -173,7 +173,7 @@ h1.mdk-video__title{font-size:clamp(30px,4.2vw,58px);line-height:1.2;font-weight
 .mdk-video__ctas{display:flex;flex-wrap:wrap;gap:12px}
 .mdk-btn--glass{background:rgba(255,255,255,.14);color:#fff!important;border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mdk-btn--glass:hover{background:#fff;color:var(--mdk-green)!important}
-.mdk-video__toggle{position:absolute;bottom:18px;inset-inline-end:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mdk-video__toggle{position:absolute;top:18px;inset-inline-end:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media(max-width:767px){
   .mdk-video{padding-top:10px}
   .mdk-video__frame{aspect-ratio:9/14;max-height:76vh;min-height:0;border-radius:24px}
@@ -182,7 +182,7 @@ h1.mdk-video__title{font-size:clamp(30px,4.2vw,58px);line-height:1.2;font-weight
   h1.mdk-video__title{font-size:30px;margin:12px 0 8px}
   .mdk-video__sub{font-size:14.5px;margin-bottom:16px}
   .mdk-video__ctas .mdk-btn{flex:1;height:50px}
-  .mdk-video__toggle{top:14px;bottom:auto;width:38px;height:38px}
+  .mdk-video__toggle{top:14px;width:38px;height:38px}
 }
 
 /* ---------- 6) نموذج التبرع (الهيرو + النافذة) ---------- */
