@@ -336,7 +336,7 @@
     const list = CONFIG.projects.filter((p) => p.active !== false);
     const sel = o.project || (list.find((p) => !ended.has(String(p.id))) || list[0] || {}).id;
     const amtIdx = CONFIG.defaultAmountIndex;
-    return `<div class="mdk-qd" data-qd>
+    return `<div class="mdk-qd${o.compact ? ' mdk-qd--compact' : ''}" data-qd>
       <div class="mdk-qd__top"><span class="mdk-qd__title">${o.title || 'تبرّع سريع'}</span><span class="mdk-qd__live"><i></i> دفع مباشر</span></div>
       <div class="mdk-steps" aria-hidden="true"><div class="mdk-steps__bar"><i></i></div><ol><li data-s="1"><b>1</b>المشروع</li><li data-s="2"><b>2</b>المبلغ</li><li data-s="3"><b>3</b>الدفع الآمن</li></ol></div>
       <span class="mdk-qd__label">اختر المشروع</span>
@@ -447,7 +447,15 @@
   }, true);
 
   /* ======================= 4) الهيدر / الجوال / واتساب ======================= */
+  function headerNav() {
+    const menu = $('.site-header__mainmenu'); if (!menu || $('.mdk-nav')) return;
+    const pre = isHome ? '' : '/';
+    const items = [['الرئيسية', '/'], ['مشاريعنا', pre + '#mdk-projects'], ['عن الجمعية', pre + '#mdk-about'], ['خدماتنا', pre + '#mdk-services'], ['حاسبة الزكاة', pre + '#mdk-zakat'], ['مجلس الإدارة', pre + '#mdk-board'], ['تواصل معنا', pre + '#mdk-banks']];
+    menu.appendChild(el(`<nav class="mdk-nav" aria-label="القائمة الرئيسية">${items.map((i, n) => `<a href="${i[1]}"${n === 0 && isHome ? ' class="is-active"' : ''}>${i[0]}</a>`).join('')}</nav>`));
+    menu.classList.add('mdk-has-nav');
+  }
   function headerCTA() {
+    headerNav();
     const actions = $('.site-header__actions'); if (!actions || $('.mdk-header-cta')) return;
     actions.appendChild(el(`<button type="button" class="mdk-header-cta" data-mdk-donate>تبرّع الآن ${ICON.arrow}</button>`));
   }
@@ -520,10 +528,13 @@
         <div class="mdk-hero__ctas"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن <span class="mdk-ico">${ICON.arrow}</span></button><a href="#mdk-about" class="mdk-btn mdk-btn--ghost">تعرّف على مُدرك</a></div>
         <div class="mdk-hero__trust"><span>${ICON.check} جمعية مرخّصة بإشراف رسمي</span><span>${ICON.check} Apple Pay ومدى</span><span>${ICON.check} تبرّع باسم من تحب</span></div>
       </div>
-      ${qdHTML()}
+      ${qdHTML({ compact: true })}
     </div></div></section>`);
-    main.insertBefore(hero, main.firstElementChild);
-    const slider = $('.s-block--enhanced-slider'); if (slider) slider.classList.add('mdk-hidden');
+    // يوضع مكان البنر الافتراضي — فأي فيديو تضيفه فوقه من محرر سلة يبقى في الأعلى
+    const slider = $('.s-block--enhanced-slider'), products = $('.s-block--fixed-products');
+    if (slider) { slider.before(hero); slider.classList.add('mdk-hidden'); }
+    else if (products) products.before(hero);
+    else main.insertBefore(hero, main.firstElementChild);
     bindQd($('[data-qd]', hero));
     const band = ramadanBand(hero) || hero;
     const items = CONFIG.marquee.concat(CONFIG.marquee).map((t) => `<span class="mdk-marquee__item">${t}</span>`).join('');
@@ -562,6 +573,17 @@
   function navHTML() {
     return `<div class="mdk-slider__nav"><button type="button" data-dir="prev" aria-label="السابق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" data-dir="next" aria-label="التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button></div>`;
   }
+  // سلايدر يتحرك باستمرار (يتوقف عند المرور أو اللمس)
+  function loopHTML(items) {
+    const list = items.join('');
+    return `<div class="mdk-loop mdk-reveal" data-loop style="--mdk-dur:${Math.max(30, items.length * 4)}s"><div class="mdk-loop__track">${list}${list.replace(/<article /g, '<article aria-hidden="true" ')}</div></div>`;
+  }
+  function initLoop(sec) {
+    const lp = $('[data-loop]', sec); if (!lp) return;
+    if (reduce) { lp.style.overflowX = 'auto'; $('.mdk-loop__track', lp).style.animation = 'none'; return; }
+    lp.addEventListener('touchstart', () => lp.classList.add('is-paused'), { passive: true });
+    lp.addEventListener('touchend', () => setTimeout(() => lp.classList.remove('is-paused'), 1500), { passive: true });
+  }
   function initSlider(sec, interval) {
     const sl = $('[data-slider]', sec); if (!sl || sl._init) return; sl._init = true;
     const track = $('.mdk-slider__track', sl), bar = $('.mdk-slider__progress i', sl);
@@ -597,14 +619,14 @@
     const cards = CONFIG.leaders.map((l) => {
       const src = imgUrl(l.k);
       return `<article class="mdk-leader ${src ? 'has-photo' : ''}">
-        ${src ? `<div class="mdk-leader__media">${loops}<img class="mdk-leader__photo" src="${src}" alt="${esc(l.title + ' ' + l.name)}" loading="lazy" data-mdk-img=""></div>` : ''}
+        ${src ? `<div class="mdk-leader__media">${loops}<img class="mdk-leader__photo" src="${src}" alt="${esc(l.title + ' ' + l.name)}" decoding="async" data-mdk-img=""></div>` : ''}
         <div class="mdk-leader__text"><span class="mdk-leader__title">${l.title}</span><strong class="mdk-leader__name">${l.name}</strong>${l.role ? `<span class="mdk-leader__role">${l.role}</span>` : ''}</div>
       </article>`;
-    }).join('');
+    });
     const sec = el(`<section id="mdk-leaders" class="mdk-section"><div class="container">
-      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">بدعم وتوجيه</span><h2 class="mdk-h2">القيادة <em>الرشيدة</em></h2><p class="mdk-lead" style="margin-top:10px">تفخر جمعية مُدرك بدعم القيادة الرشيدة وأمير منطقة جازان ونائبه، مما مكّنها من تنفيذ مشاريعها وخدمة المجتمع.</p></div>${navHTML()}</div>
-      ${sliderHTML('mdk-leaders mdk-reveal', cards)}</div></section>`);
-    after.after(sec); initSlider(sec, 4500); return sec;
+      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">بدعم وتوجيه</span><h2 class="mdk-h2">القيادة <em>الرشيدة</em></h2><p class="mdk-lead" style="margin-top:10px">تفخر جمعية مُدرك بدعم القيادة الرشيدة وأمير منطقة جازان ونائبه، مما مكّنها من تنفيذ مشاريعها وخدمة المجتمع.</p></div></div>
+      <div class="mdk-leaders">${loopHTML(cards).replace('--mdk-dur:30s', '--mdk-dur:34s')}</div></div></section>`);
+    after.after(sec); initLoop(sec); return sec;
   }
 
   function aboutSection(after) {
@@ -678,7 +700,7 @@
     if ($('#mdk-word')) return after;
     const C = CONFIG.chairman, src = imgUrl('chairman');
     const sec = el(`<section id="mdk-word" class="mdk-section mdk-section--tight"><div class="container"><div class="mdk-word mdk-reveal">
-      <div><div class="mdk-word__photo mdk-corners">${src ? `<img src="${src}" alt="${esc(C.name)}" loading="lazy" data-mdk-img="">` : ''}</div><div class="mdk-word__sign"><b>${C.name}</b><span>${C.role}</span></div></div>
+      <div><div class="mdk-word__photo mdk-corners">${src ? `<img src="${src}" alt="${esc(C.name)}" decoding="async" data-mdk-img="">` : ''}</div><div class="mdk-word__sign"><b>${C.name}</b><span>${C.role}</span></div></div>
       <div><span class="mdk-eyebrow">كلمة رئيس المجلس</span><div class="mdk-word__body" style="margin-top:18px"><span class="mdk-quote-open">"</span>
         ${C.intro.map((p) => `<p>${p}</p>`).join('')}<div class="mdk-word__more">${C.more.map((p) => `<p>${p}</p>`).join('')}</div>
         <button type="button" class="mdk-word__toggle">اقرأ الكلمة كاملة</button></div></div>
@@ -689,16 +711,16 @@
 
   function memberCard(m) {
     const src = imgUrl(m.k);
-    return `<article class="mdk-member ${m.lead ? 'mdk-member--lead' : ''} ${m.staff ? 'mdk-member--staff' : ''}"><div class="mdk-member__photo">${src ? `<img src="${src}" alt="${esc(m.t + ' ' + m.n)}" loading="lazy" data-mdk-img="${m.n.trim()[0]}">` : `<span class="mdk-member__initial">${m.n.trim()[0]}</span>`}</div>
+    return `<article class="mdk-member ${m.lead ? 'mdk-member--lead' : ''} ${m.staff ? 'mdk-member--staff' : ''}"><div class="mdk-member__photo">${src ? `<img src="${src}" alt="${esc(m.t + ' ' + m.n)}" decoding="async" data-mdk-img="${m.n.trim()[0]}">` : `<span class="mdk-member__initial">${m.n.trim()[0]}</span>`}</div>
       <div class="mdk-member__name"><span><small>${m.t}/</small>${m.n}</span></div><span class="mdk-member__role">${m.r}</span></article>`;
   }
   function boardSection(after) {
     if ($('#mdk-board')) return after;
     const sec = el(`<section id="mdk-board" class="mdk-section mdk-section--tight"><div class="container">
-      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">الحوكمة والشفافية</span><h2 class="mdk-h2">مجلس الإدارة <em>والقيادات</em></h2><p class="mdk-lead" style="margin-top:10px">نخبة من المختصين والتربويين وأهل الخبرة يقودون مسيرة الجمعية.</p></div>${navHTML()}</div>
-      ${sliderHTML('mdk-board mdk-reveal', CONFIG.board.concat(CONFIG.staff.map((m) => Object.assign({ staff: true }, m, { lead: false }))).map(memberCard).join(''))}
+      <div class="mdk-head mdk-reveal"><div><span class="mdk-eyebrow">الحوكمة والشفافية</span><h2 class="mdk-h2">مجلس الإدارة <em>والقيادات</em></h2><p class="mdk-lead" style="margin-top:10px">نخبة من المختصين والتربويين وأهل الخبرة يقودون مسيرة الجمعية.</p></div></div>
+      ${loopHTML(CONFIG.board.concat(CONFIG.staff.map((m) => Object.assign({ staff: true }, m, { lead: false }))).map(memberCard))}
     </div></section>`);
-    after.after(sec); initSlider(sec, 3200); return sec;
+    after.after(sec); initLoop(sec); return sec;
   }
 
   function rewriteFeatures() {
