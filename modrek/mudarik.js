@@ -44,7 +44,7 @@
     defaultAmountIndex: 1,
 
     /* رمضان: التاريخ تقريبي (فلكي) — عدّلوه حسب إعلان التقويم الرسمي */
-    ramadan: { enabled: true, start: '2027-02-08', days: 30, showBeforeDays: 90, lanterns: true },
+    ramadan: { enabled: true, start: '2027-02-08', days: 30, showBeforeDays: 21, lanterns: true },
 
     /* الصور: ارفعوا مجلد images ثم ضعوا رابط المجلد في base
        (مثال: 'https://store.aadhj.org.sa/modrek-images/') أو ضعوا رابط كل صورة في urls */
@@ -572,7 +572,7 @@
       ${floatChips()}
       <button type="button" class="mdk-video__toggle" aria-label="إيقاف الفيديو مؤقتًا"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
     </div></div></section>`);
-    before.before(sec);
+    before.after(sec);
     const v = $('video', sec), tg = $('.mdk-video__toggle', sec);
     const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     if (!reduce) play();
@@ -584,35 +584,28 @@
     if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en[0].isIntersecting) { if (!reduce && tg.getAttribute('aria-label') !== 'تشغيل الفيديو') play(); } else v.pause(); }, { threshold: .15 }).observe(v);
     // تبديل الفيديو عند تغيير حجم الشاشة (أفقي/عمودي)
     mq.addEventListener && mq.addEventListener('change', () => { const [s2, p2] = pick(); v.poster = p2 || ''; $('source', v).src = s2; v.load(); if (!reduce) play(); });
+    return sec;
   }
 
-  function buildHero() {
-    if ($('.mdk-hero')) return;
-    const main = $('#main-content'); if (!main) return;
-    const lanterns = CONFIG.ramadan.enabled && CONFIG.ramadan.lanterns ? `<div class="mdk-lanterns">${lantern(46, 40)}${lantern(38, 80)}${lantern(30, 20)}</div>${crescent}` : '';
-    const hero = el(`<section class="mdk-hero" aria-label="تبرّع لمُدرك"><div class="container"><div class="mdk-hero__card">
-      ${AURORA}<div class="mdk-hero__pattern"></div>${blob('#8DC63F', 'mdk-blob--1')}${blob('#EE7B52', 'mdk-blob--2')}${lanterns}
+  // صندوق التبرع السريع (تحت القيادة ومباشرة قبل المشاريع)
+  function buildHero(anchor) {
+    if ($('.mdk-hero')) return $('.mdk-hero');
+    const rs = ramadanState();
+    const lanterns = rs && CONFIG.ramadan.lanterns ? `<div class="mdk-lanterns">${lantern(40, 30)}${lantern(32, 60)}${lantern(26, 12)}</div>${crescent}` : '';
+    const hero = el(`<section class="mdk-hero" id="mdk-donate" aria-label="تبرّع سريع"><div class="container"><div class="mdk-hero__card">
+      ${AURORA}<div class="mdk-hero__pattern"></div>${lanterns}
       <div class="mdk-hero__content">
-        <span class="mdk-hero__badge">${CONFIG.hero.badge}</span>
-        <h2 class="mdk-hero__title">${CONFIG.hero.title}</h2>
+        <span class="mdk-hero__badge"><b>تبرّع سريع</b> خلال أقل من دقيقة</span>
+        <h2 class="mdk-hero__title">اختر المشروع… <span class="mdk-hl">وادفع بأمان</span></h2>
         <p class="mdk-hero__sub">${CONFIG.hero.sub}</p>
-        <div class="mdk-hero__ctas"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن <span class="mdk-ico">${ICON.arrow}</span></button><a href="#mdk-about" class="mdk-btn mdk-btn--ghost">تعرّف على مُدرك</a></div>
-        <div class="mdk-hero__trust"><span>${ICON.check} جمعية مرخّصة بإشراف رسمي</span><span>${ICON.check} Apple Pay ومدى</span><span>${ICON.check} تبرّع باسم من تحب</span></div>
+        <div class="mdk-hero__trust"><span>${ICON.check} جمعية مرخّصة بإشراف رسمي</span><span>${ICON.check} Apple Pay ومدى والبطاقات</span><span>${ICON.check} تأكيد فوري لتبرعك</span><span>${ICON.check} تبرّع باسم من تحب</span></div>
       </div>
       ${qdHTML({ compact: true })}
     </div></div></section>`);
-    // يوضع مكان البنر الافتراضي — فأي فيديو تضيفه فوقه من محرر سلة يبقى في الأعلى
-    const slider = $('.s-block--enhanced-slider'), products = $('.s-block--fixed-products');
-    if (slider) { slider.before(hero); slider.classList.add('mdk-hidden'); }
-    else if (products) products.before(hero);
-    else main.insertBefore(hero, main.firstElementChild);
-    videoHero(hero);
+    anchor.after(hero);
     bindQd($('[data-qd]', hero));
-    const band = ramadanBand(hero) || hero;
-    const items = CONFIG.marquee.concat(CONFIG.marquee).map((t) => `<span class="mdk-marquee__item">${t}</span>`).join('');
-    band.after(el(`<div class="mdk-marquee" aria-hidden="true"><div class="mdk-marquee__track">${items}</div></div>`));
+    return ramadanBand(hero) || hero;
   }
-
   function enhanceProjects() {
     const block = $('.s-block--fixed-products'); if (!block || block.dataset.mdk) return; block.dataset.mdk = 1;
     block.id = 'mdk-projects';
@@ -981,16 +974,24 @@
 
   /* ======================= 10) التشغيل ======================= */
   function buildHome() {
+    if ($('.mdk-top-anchor')) return;
     readCards();
-    buildHero();
+    const main = $('#main-content'); if (!main) return;
+    const slider = $('.s-block--enhanced-slider'); if (slider) slider.classList.add('mdk-hidden');
+    // الترتيب: الفيديو ← القيادة الرشيدة ← التبرع السريع ← المشاريع ← عن الجمعية ← الخدمات ← حاسبة الزكاة ← الأهداف ← كلمة الرئيس ← مجلس الإدارة ← لماذا مُدرك ← الحسابات والتواصل ← الأسئلة
+    const top = el('<div class="mdk-top-anchor" hidden></div>'); main.insertBefore(top, main.firstElementChild);
+    const video = videoHero(top) || top;
+    const leaders = leadersSection(video);
+    buildHero(leaders);
     enhanceProjects(); decorateCards();
     const projects = $('.s-block--fixed-products');
     if (projects) {
-      let a = zakatSection(projects);
-      a = leadersSection(a); a = aboutSection(a); a = servicesSection(a); a = goalsSection(a); a = chairmanSection(a); boardSection(a);
+      let a = aboutSection(projects);
+      a = servicesSection(a); a = zakatSection(a); a = goalsSection(a); a = chairmanSection(a); boardSection(a);
     }
     rewriteFeatures(); banksSection(); faqAndCta(); orgSchema(); fixAlts(); animate();
   }
+
   function init() {
     headerCTA(); floatingWA(); footerExtra();
     fetchDonations();
@@ -998,7 +999,7 @@
     if (isHome) {
       handleTestimonials();
       waitFor('.s-product-card-entry .s-product-card-content-title a', buildHome, 6000);
-      setTimeout(() => { if (!$('.mdk-hero')) buildHome(); }, 6500);
+      setTimeout(() => { if (!$('.mdk-video') && !$('.mdk-hero')) buildHome(); }, 6500);
     }
     if (isProduct) enhanceProduct();
     // بطاقات تُحمَّل لاحقًا (تصنيفات / ذات صلة) + اكتشاف الحملات المنتهية بعد التحميل

@@ -712,3 +712,14 @@ html[data-color-scheme="dark"] .mdk-aurora{opacity:.18}
 .store-footer .store-footer__bottom{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 @media(max-width:767px){.store-footer .store-footer__inner>.container{gap:28px!important}.store-footer .store-footer__bottom{flex-direction:column;text-align:center;padding-block:18px 22px!important}}
 @media(max-width:767px){.mdk-flinks{grid-template-columns:1fr 1fr;gap:10px 16px}}
+
+/* v7 — ترتيب رسمي وهادئ */
+.mdk-hero{padding:var(--mdk-section) 0 0}
+.mdk-video+.mdk-hero{padding-top:var(--mdk-section)}
+.mdk-hero__card{padding:40px 44px;gap:32px}
+.mdk-hero__trust{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 22px;margin-top:4px}
+.mdk-hero__sub{margin-bottom:22px}
+.mdk-chip{animation:none!important}
+.mdk-chip:nth-child(2){margin-inline-start:0}
+.mdk-top-anchor{display:none!important}
+@media(max-width:640px){.mdk-hero__card{padding:22px 14px 14px}.mdk-hero__trust{display:none}}
