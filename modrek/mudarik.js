@@ -62,6 +62,17 @@
       }
     },
 
+    /* فيديو أعلى الصفحة (مستضاف على مستودع keit) */
+    video: {
+      enabled: true,
+      desktop: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-desktop.mp4',
+      mobile: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-mobile.mp4',
+      posterDesktop: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-desktop.jpg',
+      posterMobile: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-mobile.jpg',
+      badge: 'جمعية مُدرك · جازان',
+      title: 'مدّ يدك… <span>وكن النور لغيرك</span>',
+      sub: 'تبرعك يمنح شابًا فرصة جديدة، وأسرةً أمانًا، ومجتمعًا وعيًا.'
+    },
     hero: {
       badge: '<b>جازان</b> جيلٌ آمن ومجتمعٌ واعٍ',
       title: 'صدقتك اليوم <span class="mdk-hl">تحمي جيلًا<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 10 C 80 2, 200 2, 298 9" fill="none" stroke="#8DC63F" stroke-width="4" stroke-linecap="round"/></svg></span> كاملًا غدًا',
@@ -515,6 +526,36 @@
     });
   }
 
+  function videoHero(before) {
+    const V = CONFIG.video; if (!V || !V.enabled || !V.desktop || $('.mdk-video')) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const pick = () => mq.matches && V.mobile ? [V.mobile, V.posterMobile || V.posterDesktop] : [V.desktop, V.posterDesktop];
+    const [src, poster] = pick();
+    const sec = el(`<section class="mdk-video" aria-label="مدّ يدك وكن النور لغيرك"><div class="container"><div class="mdk-video__frame">
+      <video class="mdk-video__media" muted playsinline loop preload="metadata" poster="${poster || ''}" aria-hidden="true"${reduce ? '' : ' autoplay'}><source src="${src}" type="video/mp4"></video>
+      <div class="mdk-video__shade"></div>
+      <div class="mdk-video__content">
+        <span class="mdk-video__badge">${V.badge}</span>
+        <h1 class="mdk-video__title">${V.title}</h1>
+        <p class="mdk-video__sub">${V.sub}</p>
+        <div class="mdk-video__ctas"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن <span class="mdk-ico">${ICON.arrow}</span></button><a href="#mdk-about" class="mdk-btn mdk-btn--glass">تعرّف علينا</a></div>
+      </div>
+      <button type="button" class="mdk-video__toggle" aria-label="إيقاف الفيديو مؤقتًا"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    </div></div></section>`);
+    before.before(sec);
+    const v = $('video', sec), tg = $('.mdk-video__toggle', sec);
+    const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if (!reduce) play();
+    tg.addEventListener('click', () => {
+      if (v.paused) { play(); tg.setAttribute('aria-label', 'إيقاف الفيديو مؤقتًا'); tg.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'; }
+      else { v.pause(); tg.setAttribute('aria-label', 'تشغيل الفيديو'); tg.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'; }
+    });
+    // توفير البيانات: إيقاف الفيديو عند الخروج من الشاشة
+    if ('IntersectionObserver' in window) new IntersectionObserver((en) => { if (en[0].isIntersecting) { if (!reduce && tg.getAttribute('aria-label') !== 'تشغيل الفيديو') play(); } else v.pause(); }, { threshold: .15 }).observe(v);
+    // تبديل الفيديو عند تغيير حجم الشاشة (أفقي/عمودي)
+    mq.addEventListener && mq.addEventListener('change', () => { const [s2, p2] = pick(); v.poster = p2 || ''; $('source', v).src = s2; v.load(); if (!reduce) play(); });
+  }
+
   function buildHero() {
     if ($('.mdk-hero')) return;
     const main = $('#main-content'); if (!main) return;
@@ -535,6 +576,7 @@
     if (slider) { slider.before(hero); slider.classList.add('mdk-hidden'); }
     else if (products) products.before(hero);
     else main.insertBefore(hero, main.firstElementChild);
+    videoHero(hero);
     bindQd($('[data-qd]', hero));
     const band = ramadanBand(hero) || hero;
     const items = CONFIG.marquee.concat(CONFIG.marquee).map((t) => `<span class="mdk-marquee__item">${t}</span>`).join('');
