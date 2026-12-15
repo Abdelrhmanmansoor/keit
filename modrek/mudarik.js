@@ -620,8 +620,8 @@
   function decorateCards() {
     cards().filter((k) => k.donation).forEach(({ el: c, id, imgBox, content }) => {
       if (/انتهت|اكتمل/.test(c.textContent)) ended.add(String(id));
-      if (c.dataset.mdk || !content) return;
-      c.dataset.mdk = 1; c.classList.add('mdk-card');
+      if (c.dataset.mdkCard || !content) return;
+      c.dataset.mdkCard = 1; c.classList.add('mdk-card');
       if (imgBox) imgBox.appendChild(el('<span class="mdk-card-badge">مشروع خيري</span>'));
       content.appendChild(el(`<button type="button" class="mdk-card-cta" data-mdk-donate="${id}">تبرّع الآن ${ICON.arrow}</button>`));
     });
