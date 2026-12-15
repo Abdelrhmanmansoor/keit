@@ -526,7 +526,7 @@
   }
   function headerCTA() {
     headerNav(); headerFX();
-    const actions = $('.site-header__actions'); if (!actions || $('.mdk-header-cta')) return;
+    const actions = $('.site-header__actions') || $('header.store-header .main-nav .left-side'); if (!actions || $('.mdk-header-cta')) return;
     actions.appendChild(el(`<button type="button" class="mdk-header-cta" data-mdk-donate>تبرّع الآن ${ICON.arrow}</button>`));
   }
   function mobileBar() {
