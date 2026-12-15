@@ -291,7 +291,7 @@
   };
   const allCards = () => $$(CARD_SEL).map(cardOf).filter((k) => k.id && k.a);
   const cardById = (id) => $('#product-card-' + id) || $('custom-salla-product-card#product-' + id);
-  const projUrl = (id) => { const c = cardById(id); const k = c && cardOf(c); return k && k.a ? k.a.href : `/p${id}`; };
+  const projUrl = (id) => { const c = cardById(id); const k = c && cardOf(c); if (k && k.a) return k.a.href; const p = projById(id); return (p && p.url) || location.origin; };
 
   // بيانات الحملات الحقيقية من سلة (المستهدف / المُجمَّع / انتهاء الحملة)
   let donationsReady = null;
@@ -301,6 +301,7 @@
     donationsReady = Promise.all(CONFIG.projects.map((p) => salla.api.product.getDetails(p.id, ['donation']).then((r) => {
       const d = r && r.data; if (!d) return;
       p.don = d.donation || null;
+      if (d.url) p.url = d.url;
       if ((p.don && p.don.can_donate === false) || d.is_available === false) { p.ended = true; ended.add(String(p.id)); }
     }).catch(() => {}))).then(() => { markEnded(); renderProgress(); });
     return donationsReady;
