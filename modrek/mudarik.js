@@ -175,6 +175,23 @@
       ['كيف أحسب زكاتي؟', 'استخدم حاسبة الزكاة في هذه الصفحة، ثم أخرج زكاتك مباشرة بضغطة واحدة.'],
       ['كيف أتطوع مع الجمعية؟', 'يسعدنا انضمامك لفريق المتطوعين؛ راسلنا عبر واتساب وسنتواصل معك.']
     ],
+    // لماذا تتبرع؟
+    why: {
+      verse: '﴿مَثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنبُلَةٍ مِّائَةُ حَبَّةٍ﴾',
+      ref: 'سورة البقرة: 261',
+      lead: 'المخدرات لا تهدد فردًا واحدًا، بل تمتد آثارها إلى الأسرة والمجتمع بأسره. وتبرعك اليوم هو استثمارٌ في وعي جيل، وأمن أسرة، وعودة إنسانٍ إلى حياته الطبيعية.',
+      items: [
+        ['تحمي الأبناء قبل الوقوع', 'تُسهم في برامج توعوية ووقائية تصل إلى المدارس والأسر، فتغلق أبواب الخطر قبل أن تُفتح.', 'shield'],
+        ['تمنح المتعافي بداية جديدة', 'تدعم برامج التأهيل والتمكين التي تعيد المتعافي إلى أسرته ومجتمعه وسوق العمل.', 'rise'],
+        ['تسند أسرةً في أصعب أوقاتها', 'تُوفّر الإرشاد والاستشارة للأسر التي تواجه مشكلة الإدمان، وتعينها على التعامل الصحيح.', 'home'],
+        ['صدقةٌ جارية يمتد أجرها', 'كل وعيٍ يُبنى وكل حياةٍ تُنقذ يبقى أثرها وأجرها ممتدًا بإذن الله.', 'heart']
+      ]
+    },
+    // من حسابنا في إنستغرام (روابط المنشورات والمقاطع)
+    instagram: {
+      account: 'https://www.instagram.com/aadhj07/',
+      posts: ['https://www.instagram.com/p/DeoOyudjoCR/', 'https://www.instagram.com/reel/Df4EdHSMVS_/']
+    },
     cta: { title: 'كن سببًا في حماية جيل، وصناعة مستقبل أفضل', sub: 'تبرعك مهما كان صغيرًا يصنع فارقًا كبيرًا في حياة أسرة.' }
   };
 
@@ -593,6 +610,29 @@
     after.after(sec); return sec;
   }
 
+  function whySection(after) {
+    const W = CONFIG.why;
+    const sec = section('mdk-why', `${H('لماذا تتبرع؟', 'عطاؤك اليوم <em>يحمي جيلًا كاملًا</em>', 'أثر تبرعك لا يتوقف عند لحظة الدفع، بل يمتد إلى حياة إنسان وأسرة ومجتمع.')}
+      <div class="mdk-why">
+        <div class="mdk-why__lead mdk-reveal">
+          <p class="mdk-why__verse">${W.verse}<small>${W.ref}</small></p>
+          <p class="mdk-why__text">${W.lead}</p>
+          <button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>ساهم الآن في صناعة الأثر</button>
+        </div>
+        <div class="mdk-why__list">${W.items.map((x, i) => `<div class="mdk-why__item mdk-reveal"><span class="mdk-why__num">${String(i + 1).padStart(2, '0')}</span><span class="mdk-why__icon">${ICON[x[2]]}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('')}</div>
+      </div>`);
+    after.after(sec); return sec;
+  }
+
+  function instagramSection(after) {
+    const G = CONFIG.instagram; if (!G || !G.posts || !G.posts.length) return after;
+    const embed = (u) => u.replace(/\?.*$/, '').replace(/\/?$/, '/') + 'embed/captioned/';
+    const sec = section('mdk-insta', `${H('من أنشطة الجمعية', 'أثرنا <em>في الميدان</em>', 'لقطات من برامج الجمعية ومبادراتها التوعوية في منطقة جازان.')}
+      <div class="mdk-insta">${G.posts.map((u) => `<div class="mdk-insta__item mdk-reveal${/\/reel\//.test(u) ? ' is-reel' : ''}"><iframe src="${embed(u)}" loading="lazy" title="منشور جمعية مُدرك على إنستغرام" allowtransparency="true" scrolling="no" frameborder="0"></iframe></div>`).join('')}</div>
+      <p class="mdk-insta__more"><a class="mdk-btn mdk-btn--outline" href="${G.account}" target="_blank" rel="noopener">${ICON.instagram} تابعنا على إنستغرام</a></p>`);
+    after.after(sec); return sec;
+  }
+
   function quickDonate(after) {
     const sec = section('mdk-donate', `${H('تبرّع سريع', 'تبرّعك يصل <em>بأمان وسهولة</em>', 'اختر المشروع والمبلغ وادفع مباشرة خلال أقل من دقيقة.')}
       <div class="mdk-hero mdk-reveal">
@@ -933,14 +973,15 @@
   function buildHome() {
     const main = $('#main-content'); if (!main || $('#mdk-leaders')) return;
     readCards(); hideThemeDemo();
-    // الترتيب: الفيديو ← القيادة ← تبرّع سريع ← المشاريع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
+    // الترتيب: الفيديو ← القيادة ← لماذا تتبرع ← تبرّع سريع ← المشاريع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← من أنشطتنا ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
     let a = $('.mdk-video') || earlyVideo();
     a = leadersSection(a);
+    a = whySection(a);
     a = quickDonate(a);
     const projects = projectsSection();
     if (projects) a = projects; // كتلة المنتجات الثابتة من الثيم (لا نحرّكها حتى لا يُعاد تحميلها)
     decorateCards();
-    [aboutSection, servicesSection, zakatSection, goalsSection, chairmanSection, boardSection, featuresSection, banksSection, paymentsSection, faqSection].forEach((fn) => { a = fn(a); });
+    [aboutSection, servicesSection, zakatSection, goalsSection, chairmanSection, boardSection, instagramSection, featuresSection, banksSection, paymentsSection, faqSection].forEach((fn) => { a = fn(a); });
     orgSchema(); fixAlts(); reveal();
   }
 
