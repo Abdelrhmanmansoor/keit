@@ -426,8 +426,11 @@
     };
     const refresh = () => {
       const s = state();
-      if (!go.classList.contains('is-loading')) go.textContent = `ادفع الآن${s.amount ? ' · ' + fmt(s.amount) + ' ر.س' : ''}`;
-      prog.innerHTML = s.id ? progressHTML(projById(s.id)) : '';
+      // نغيّر النص فقط عند اختلافه (يمنع حلقة تحديث مع مراقب الصفحة)
+      const label = `ادفع الآن${s.amount ? ' · ' + fmt(s.amount) + ' ر.س' : ''}`;
+      if (!go.classList.contains('is-loading') && go.textContent !== label) go.textContent = label;
+      const ph = s.id ? progressHTML(projById(s.id)) : '';
+      if (prog._h !== ph) { prog._h = ph; prog.innerHTML = ph; }
     };
     const pickAmount = (btn) => $$('.mdk-qd__amount', root).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     root._refresh = refresh;
