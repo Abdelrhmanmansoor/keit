@@ -49,7 +49,7 @@
     /* الصور: ارفعوا مجلد images ثم ضعوا رابط المجلد في base
        (مثال: 'https://store.aadhj.org.sa/modrek-images/') أو ضعوا رابط كل صورة في urls */
     images: {
-      base: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@96d4dc097c03efd2eb463b6b4cfbbba9119724e2/modrek/images/',
+      base: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@77907e2b9b76779b5173fca30bf7e487996ec0c4/modrek/images/',
       urls: {},
       files: {
         king: 'leader-king.webp', crownPrince: 'leader-crown-prince.webp', emir: 'leader-jazan-emir.webp', deputy: 'leader-jazan-deputy-emir.webp',
@@ -65,10 +65,10 @@
     /* فيديو أعلى الصفحة (مستضاف على مستودع keit) */
     video: {
       enabled: true,
-      desktop: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-desktop.mp4',
-      mobile: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-mobile.mp4',
-      posterDesktop: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-desktop.jpg',
-      posterMobile: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@modrek-assets/modrek/video/modrek-hero-mobile.jpg',
+      desktop: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@77907e2b9b76779b5173fca30bf7e487996ec0c4/modrek/video/modrek-hero-desktop.mp4',
+      mobile: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@77907e2b9b76779b5173fca30bf7e487996ec0c4/modrek/video/modrek-hero-mobile.mp4',
+      posterDesktop: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@77907e2b9b76779b5173fca30bf7e487996ec0c4/modrek/video/modrek-hero-desktop.jpg',
+      posterMobile: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@77907e2b9b76779b5173fca30bf7e487996ec0c4/modrek/video/modrek-hero-mobile.jpg',
       badge: 'جمعية مُدرك · جازان',
       title: 'مدّ يدك… <span>وكن النور لغيرك</span>',
       sub: 'تبرعك يمنح شابًا فرصة جديدة، وأسرةً أمانًا، ومجتمعًا وعيًا.'
