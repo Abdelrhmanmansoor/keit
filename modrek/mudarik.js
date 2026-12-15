@@ -11,6 +11,9 @@
 
   /* ======================= 1) الإعدادات ======================= */
   const CONFIG = {
+    // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
+    cssVersion: '11',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@0f8b186b8c99d5cefcf87f3b67fefca236ab73ba/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
@@ -969,6 +972,33 @@
     items.forEach((i) => io.observe(i));
   }
 
+  /* ======================= صفحة السلة ======================= */
+  function cartPage() {
+    const list = $('.main-content'); if (!list || $('.mdk-cart-head')) return;
+    const head = el(`<div class="mdk-cart-head">${H('سلة التبرعات', 'راجع <em>تبرعاتك</em>', 'تأكد من المشروع والمبلغ، ثم أكمل الدفع الآمن.')}</div>`);
+    $('.mdk-reveal', head).classList.add('is-in');
+    list.parentElement.before(head);
+    // تسمية زر الإتمام
+    const relabel = () => $$('#s-cart-summary-card-submit .s-button-text, .s-cart-summary-card .s-button-primary .s-button-text').forEach((t) => {
+      if (!t.querySelector('.s-button-loader') && t.textContent.trim() === 'إتمام الطلب') t.textContent = 'إتمام التبرع والدفع';
+    });
+    waitFor('.s-cart-summary-card .s-button-text', () => {
+      relabel(); new MutationObserver(relabel).observe(body, { childList: true, subtree: true, characterData: true });
+    });
+    // شريط الثقة تحت ملخص الطلب
+    waitFor('.s-cart-summary-card--desktop', (card) => {
+      card.after(el(`<div class="mdk-cart-trust"><span>${ICON.lock}دفع آمن ومشفّر</span><span>${ICON.shield}جمعية مرخّصة</span><span>${ICON.check}Apple Pay ومدى والبطاقات</span></div>`));
+    });
+  }
+
+  // إن لم يُحدَّث ملف CSS مع هذا الملف نُحمّل النسخة المطابقة تلقائيًا
+  function ensureCSS() {
+    const v = getComputedStyle(document.documentElement).getPropertyValue('--mdk-css').trim();
+    if (v === CONFIG.cssVersion || !CONFIG.cssFallback || $('link[data-mdk-css]')) return;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = CONFIG.cssFallback; l.dataset.mdkCss = 1;
+    document.head.appendChild(l);
+  }
+
   /* ======================= 10) التشغيل ======================= */
   function buildHome() {
     const main = $('#main-content'); if (!main || $('#mdk-leaders')) return;
@@ -993,12 +1023,14 @@
   }
 
   function init() {
+    ensureCSS();
     header(); mobileBar(); whatsapp(); footer();
     fetchDonations();
     if (isHome) earlyVideo();
     if (isHome) waitFor(`${CARD} .product-entry__title`, buildHome, 8000);
     if (isHome) setTimeout(buildHome, 8000); // احتياط إن تأخرت البطاقات
     if (isProduct) productPage();
+    if (body.classList.contains('cart')) cartPage();
     // بطاقات تُحمَّل لاحقًا (المنتجات ذات الصلة / التصنيفات)
     let t;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { decorateCards(); fixAlts(); reveal(); }, 200); })
