@@ -77,6 +77,14 @@ header.store-header .main-nav .left-side{align-items:center;gap:10px!important}
 }
 @media(min-width:1024px) and (max-width:1280px){header.store-header .mdk-menu-item:nth-last-child(-n+2){display:none!important}}
 
+/* الجوال والتابلت: الشعار في المنتصف، القائمة والبحث يمينًا، الحساب والسلة يسارًا */
+@media(max-width:1023px){
+  header.store-header .main-nav__inner{position:relative;justify-content:space-between;min-height:68px}
+  header.store-header .main-nav__inner h1{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0}
+  header.store-header .main-nav__inner h1 img{max-height:46px;width:auto}
+  header.store-header .main-nav .header-btn{margin-inline:10px auto!important}
+}
+
 /* الصفحة الرئيسية: الهيدر يطفو فوق الفيديو */
 body.mdk-has-video header.store-header{position:absolute!important;inset-inline:0;z-index:60;background:transparent!important}
 body.mdk-has-video header.store-header .top-nav{display:none!important}
@@ -97,7 +105,7 @@ header.store-header .main-nav.fixed-header{background:transparent!important}
 header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!important;border-radius:0 0 18px 18px;box-shadow:var(--mdk-shadow)!important}
 
 /* ---------- 4) الفيديو ---------- */
-.mdk-video{position:relative;overflow:hidden;height:min(92svh,860px);min-height:560px;border-radius:0 0 28px 28px;background:#14201a;color:#fff}
+.mdk-video{position:relative;overflow:hidden;background-size:cover;background-position:center;height:min(92svh,860px);min-height:560px;border-radius:0 0 28px 28px;background:#14201a;color:#fff}
 .mdk-video__media{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
 .mdk-video__shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%),linear-gradient(270deg,rgba(6,20,14,.72) 0%,rgba(6,20,14,.3) 45%,rgba(6,20,14,0) 75%),linear-gradient(0deg,rgba(6,20,14,.4),rgba(6,20,14,0) 40%)}
 .mdk-video__content{position:relative;z-index:2;height:100%;padding-inline:16px!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:var(--mdk-hh,120px)!important;padding-bottom:48px!important}
@@ -193,16 +201,18 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-card .add-to-cart-conatiner{display:none!important}
 .mdk-card-badge{position:absolute;top:10px;inset-inline-start:10px;padding:4px 10px;border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:var(--mdk-green);box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
 .mdk-card-badge.is-ended{background:var(--mdk-coral);color:#fff}
-.mdk-card-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:auto;border:0;border-radius:12px;background:var(--mdk-green);color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .25s}
-.mdk-card-cta:hover{background:var(--mdk-green-dark)}
-.mdk-card-cta:disabled{background:#EEF1EF;color:var(--mdk-muted);cursor:default;font-size:13px}
+.mdk-card-cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:50px;margin-top:auto;padding-inline:18px 6px;border:0;border-radius:999px;background:var(--mdk-mint);color:var(--mdk-ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .3s}
+.mdk-card-cta i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mdk-green);color:#fff;font-style:normal;transition:transform .3s var(--mdk-ease)}
+.mdk-card:hover .mdk-card-cta{background:#DDEFE2}
+.mdk-card:hover .mdk-card-cta i{transform:rotate(-45deg)}
+.mdk-card-cta:disabled{justify-content:center;padding:0 10px;background:#F1F3F1;color:var(--mdk-muted);cursor:default;font-size:13px}
 @media(max-width:1023px){#mdk-projects .s-products-list-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(max-width:599px){
   #mdk-projects .s-products-list-wrapper{gap:10px!important}
   .mdk-card .content-wrap{padding:10px 10px 12px;gap:8px}
   .mdk-card .product-entry__title{font-size:13.5px}
-  .mdk-card-cta{height:40px;font-size:13px}
-  .mdk-card-cta svg{display:none}
+  .mdk-card-cta{height:44px;font-size:13px;padding-inline:12px 4px}
+  .mdk-card-cta i{width:34px;height:34px}
   .mdk-card-badge{font-size:10.5px;padding:3px 8px}
   .mdk-progress__meta{flex-direction:column;gap:2px;font-size:11px}
 }
@@ -214,7 +224,7 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-supervision>div,.mdk-fsuper>div{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r);font-size:13.5px;line-height:1.7;color:var(--mdk-muted)}
 .mdk-supervision b,.mdk-fsuper b{display:block;font-size:14.5px;color:var(--mdk-ink)}
 .mdk-supervision__logo{flex:none;display:grid;place-items:center;width:84px;height:66px;padding:6px;border:1px solid var(--mdk-line);border-radius:12px;background:#fff;color:var(--mdk-green)}
-.mdk-supervision__logo img{max-width:100%;max-height:100%;object-fit:contain}
+.mdk-supervision__logo img{display:block;width:100%;height:100%;object-fit:contain}
 .mdk-vmv{display:grid;gap:10px}
 .mdk-vmv__item{display:flex;gap:14px;padding:16px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r)}
 .mdk-vmv__icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--mdk-mint);color:var(--mdk-green)}
