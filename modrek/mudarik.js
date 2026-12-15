@@ -11,6 +11,9 @@
 
   /* ======================= 1) الإعدادات ======================= */
   const CONFIG = {
+    // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
+    cssVersion: '11',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@777e7a7d04743652a5c8e1db80528dd0b5cce6f3/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
@@ -330,13 +333,27 @@
   }
   function impactText(a) { let t = ''; CONFIG.impact.forEach((x) => { if (a >= x[0]) t = x[1]; }); return t; }
 
+  // السلة: نقرأها بمعرّفها الحالي (details() بدون معرّف قد ترفض رغم وجود سلة)
+  async function cartItems() {
+    const api = salla.api.cart;
+    const cid = await api.getCurrentCartId();
+    if (!cid) return [];
+    const d = await api.details(cid);
+    return (d && d.data && d.data.cart && d.data.cart.items) || [];
+  }
   // تفريغ السلة قبل التبرع المباشر (يمنع دمج مبلغين لنفس المشروع)
   async function clearCart() {
     try {
-      const d = await salla.api.cart.details();
-      const items = (d && d.data && d.data.cart && d.data.cart.items) || [];
+      const items = await cartItems();
       await Promise.all(items.map((it) => salla.api.cart.deleteItem(it.id)));
     } catch (e) { /* لا توجد سلة بعد */ }
+  }
+  // التأكد أن السلة تحتوي التبرع المطلوب فقط وبالمبلغ الصحيح قبل الانتقال للدفع
+  async function cartIsExactly(id, amount) {
+    try {
+      const items = await cartItems();
+      return items.length === 1 && String(items[0].product_id) === String(id) && Math.abs(Number(items[0].total) - amount) < 0.01;
+    } catch (e) { return true; } // تعذّر التحقق: لا نوقف المتبرع
   }
   function cartError(e) {
     const r = e && e.response && e.response.data; const ce = r && r.error && r.error.cart_error;
@@ -356,8 +373,14 @@
     const label = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); btn.innerHTML = '<span class="mdk-spin" aria-hidden="true"></span> جارٍ تحويلك لصفحة الدفع…'; }
     try {
+      const add = () => salla.api.cart.addItem({ id: Number(id), quantity: 1, donating_amount: amount, skip_page_options: true });
       if (CONFIG.clearCartBeforeDonate) await clearCart();
-      await salla.api.cart.addItem({ id: Number(id), quantity: 1, donating_amount: amount, skip_page_options: true });
+      await add();
+      // تحقق: مشروع واحد وبالمبلغ المختار تمامًا (وإلا نعيد المحاولة مرة)
+      if (CONFIG.clearCartBeforeDonate && !(await cartIsExactly(id, amount))) {
+        await clearCart(); await add();
+        if (!(await cartIsExactly(id, amount))) throw new Error('cart-mismatch');
+      }
       if (CONFIG.directCheckout) await salla.api.cart.submit(); else location.href = '/cart';
     } catch (e) {
       busy = false;
@@ -969,6 +992,37 @@
     items.forEach((i) => io.observe(i));
   }
 
+  /* ======================= صفحة السلة ======================= */
+  function cartPage() {
+    const list = $('.main-content'); if (!list || $('.mdk-cart-head')) return;
+    const head = el(`<div class="mdk-cart-head">${H('سلة التبرعات', 'راجع <em>تبرعاتك</em>', 'تأكد من المشروع والمبلغ، ثم أكمل الدفع الآمن.')}</div>`);
+    $('.mdk-reveal', head).classList.add('is-in');
+    list.parentElement.before(head);
+    // تسمية زر الإتمام
+    const relabel = () => $$('#s-cart-summary-card-submit .s-button-text, .s-cart-summary-card .s-button-primary .s-button-text').forEach((t) => {
+      if (!t.querySelector('.s-button-loader') && t.textContent.trim() === 'إتمام الطلب') t.textContent = 'إتمام التبرع والدفع';
+    });
+    // زر «أرسل كهدية» يظهر أحيانًا فارغًا أو باسم داخلي (gift-sharing) من سلة
+    $$('#cart-gifting .s-gifting-widget-action-content > span:last-child').forEach((g) => {
+      const v = g.textContent.trim(); if (!v || v === 'gift-sharing') g.textContent = 'أرسل كهدية';
+    });
+    waitFor('.s-cart-summary-card .s-button-text, #cart-gifting button', () => {
+      relabel(); new MutationObserver(relabel).observe(body, { childList: true, subtree: true, characterData: true });
+    });
+    // شريط الثقة تحت ملخص الطلب
+    waitFor('.s-cart-summary-card--desktop', (card) => {
+      card.after(el(`<div class="mdk-cart-trust"><span>${ICON.lock}دفع آمن ومشفّر</span><span>${ICON.shield}جمعية مرخّصة</span><span>${ICON.check}Apple Pay ومدى والبطاقات</span></div>`));
+    });
+  }
+
+  // إن لم يُحدَّث ملف CSS مع هذا الملف نُحمّل النسخة المطابقة تلقائيًا
+  function ensureCSS() {
+    const v = getComputedStyle(document.documentElement).getPropertyValue('--mdk-css').trim();
+    if (v === CONFIG.cssVersion || !CONFIG.cssFallback || $('link[data-mdk-css]')) return;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = CONFIG.cssFallback; l.dataset.mdkCss = 1;
+    document.head.appendChild(l);
+  }
+
   /* ======================= 10) التشغيل ======================= */
   function buildHome() {
     const main = $('#main-content'); if (!main || $('#mdk-leaders')) return;
@@ -993,12 +1047,14 @@
   }
 
   function init() {
+    ensureCSS();
     header(); mobileBar(); whatsapp(); footer();
     fetchDonations();
     if (isHome) earlyVideo();
     if (isHome) waitFor(`${CARD} .product-entry__title`, buildHome, 8000);
     if (isHome) setTimeout(buildHome, 8000); // احتياط إن تأخرت البطاقات
     if (isProduct) productPage();
+    if (body.classList.contains('cart')) cartPage();
     // بطاقات تُحمَّل لاحقًا (المنتجات ذات الصلة / التصنيفات)
     let t;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { decorateCards(); fixAlts(); reveal(); }, 200); })

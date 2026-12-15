@@ -6,6 +6,7 @@
 
 /* ---------- 1) المتغيرات ---------- */
 :root{
+  --mdk-css:11;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
   --mdk-ink:#0B2E1D;            /* النصوص الرئيسية */
   --mdk-green:#138A4A;          /* اللون الأساسي */
   --mdk-green-dark:#0E6B39;
@@ -23,6 +24,14 @@
 @media(max-width:767px){:root{--mdk-gap:56px}}
 
 /* ---------- 2) أساسيات ---------- */
+/* كتل ثيم عطاء التجريبية في الرئيسية تُخفى فورًا (بدل ظهورها لحظة ثم اختفائها).
+   إن أردتم استخدام إحداها بمحتوى حقيقي احذفوا اسمها من هنا */
+body.index .s-block--main-slider,
+body.index .s-block--best-offers,
+body.index .s-block--statistics,
+body.index .s-block--about-charity,
+body.index .s-block--logos,
+body.index .s-block--wide-banner{display:none!important}
 html,body{overflow-x:clip;max-width:100%}
 html{scroll-padding-top:90px}
 .mdk-hidden{display:none!important}
@@ -190,34 +199,33 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 /* ---------- 7) بطاقات المشاريع (عطاء) ---------- */
 #mdk-projects{padding-top:var(--mdk-gap)!important;margin-top:0!important}
 #mdk-projects .s-products-list-wrapper{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
-.mdk-card{display:flex!important;flex-direction:column;height:100%;padding:8px;background:#fff;border:1px solid var(--mdk-line);border-radius:26px;overflow:hidden;transition:transform .4s var(--mdk-ease),box-shadow .4s var(--mdk-ease),border-color .4s}
-.mdk-card:hover{transform:translateY(-6px);border-color:rgba(19,138,74,.3);box-shadow:0 22px 40px -24px rgba(11,46,29,.45)}
-.mdk-card .product-entry__image{position:relative;aspect-ratio:1/1;height:auto!important;border-radius:20px!important;overflow:hidden;background:#F4F7F5}
+.mdk-card{display:flex!important;flex-direction:column;height:100%;padding:10px;background:#fff;border:0;border-radius:26px;box-shadow:0 16px 40px -24px rgba(11,46,29,.32),0 2px 6px rgba(11,46,29,.05);transition:transform .4s var(--mdk-ease),box-shadow .4s var(--mdk-ease)}
+.mdk-card:hover{transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(11,46,29,.42),0 2px 6px rgba(11,46,29,.05)}
+.mdk-card .product-entry__image{position:relative;aspect-ratio:1/1;height:auto!important;border-radius:18px!important;overflow:hidden;background:#F4F7F5}
 .mdk-card .product-entry__image img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .7s var(--mdk-ease)}
-.mdk-card:hover .product-entry__image img{transform:scale(1.06)}
-.mdk-card .product-entry__image::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(11,46,29,.18),transparent);pointer-events:none}
+.mdk-card:hover .product-entry__image img{transform:scale(1.05)}
 .mdk-card .product-entry__image salla-social-share{display:none}
-.mdk-card .content-wrap{display:flex;flex-direction:column;gap:10px;flex:1;padding:14px 8px 6px}
-.mdk-card .product-entry__title{font-size:16px;font-weight:700;line-height:1.5;color:var(--mdk-ink)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mdk-card .product-entry__content>.w-full,                    /* تقدّم الثيم (نستبدله بتقدّم حقيقي) */
+.mdk-card .content-wrap{display:flex;flex-direction:column;gap:12px;flex:1;padding:14px 6px 4px}
+.mdk-card .product-entry__title{font-size:16.5px;font-weight:700;line-height:1.55;color:var(--mdk-ink)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mdk-card .product-entry__content>.w-full,                    /* تقدّم الثيم (نعرض بدلًا منه التقدّم الحقيقي) */
 .mdk-card .content-wrap>div:has(input[name="donating_amount"]),
 .mdk-card .add-to-cart-conatiner{display:none!important}
 .mdk-card-badge{position:absolute;z-index:1;top:10px;inset-inline-start:10px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.95);font-size:12px;font-weight:700;color:var(--mdk-green);box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
 .mdk-card-badge.is-ended{background:var(--mdk-coral);color:#fff}
-.mdk-card-cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:50px;margin-top:auto;padding-inline:18px 6px;border:0;border-radius:999px;background:var(--mdk-mint);color:var(--mdk-ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .3s}
-.mdk-card-cta i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mdk-green);color:#fff;font-style:normal;transition:transform .3s var(--mdk-ease)}
-.mdk-card:hover .mdk-card-cta{background:#DDEFE2}
-.mdk-card:hover .mdk-card-cta i{transform:rotate(-45deg)}
-.mdk-card-cta:disabled{justify-content:center;padding:0 10px;background:#F1F3F1;color:var(--mdk-muted);cursor:default;font-size:13px}
+.mdk-card-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;margin-top:auto;border:0;border-radius:14px;background:var(--mdk-green);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .25s}
+.mdk-card-cta:hover{background:var(--mdk-green-dark)}
+.mdk-card-cta i{display:inline-flex;font-style:normal;transition:transform .3s var(--mdk-ease)}
+.mdk-card:hover .mdk-card-cta i{transform:translateX(-3px)}
+.mdk-card-cta:disabled{background:#F1F3F1;color:var(--mdk-muted);cursor:default;font-size:13px}
 @media(max-width:1023px){#mdk-projects .s-products-list-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(max-width:599px){
   #mdk-projects .s-products-list-wrapper{gap:10px!important}
-  .mdk-card{padding:6px;border-radius:20px}
-  .mdk-card .product-entry__image{border-radius:15px!important}
-  .mdk-card .content-wrap{padding:10px 4px 4px;gap:8px}
+  .mdk-card{padding:7px;border-radius:20px}
+  .mdk-card .product-entry__image{border-radius:14px!important}
+  .mdk-card .content-wrap{padding:10px 3px 2px;gap:8px}
   .mdk-card .product-entry__title{font-size:13.5px}
-  .mdk-card-cta{height:44px;font-size:13px;padding-inline:12px 4px}
-  .mdk-card-cta i{width:34px;height:34px}
+  .mdk-card-cta{height:42px;font-size:13.5px;border-radius:12px}
+  .mdk-card-cta i{display:none}
   .mdk-card-badge{font-size:10.5px;padding:3px 8px}
   .mdk-progress__meta{flex-direction:column;gap:2px;font-size:11px}
 }
@@ -237,7 +245,7 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-why__item h3{margin:0 0 6px;font-size:16.5px;font-weight:700;color:var(--mdk-ink)}
 .mdk-why__item p{margin:0;font-size:14px;line-height:1.85;color:var(--mdk-muted)}
 @media(max-width:1023px){.mdk-why{grid-template-columns:1fr}}
-@media(max-width:599px){.mdk-why__list{grid-template-columns:1fr;gap:10px}.mdk-why__lead{padding:20px}.mdk-why__lead .mdk-btn{align-self:stretch}.mdk-why__item{padding:18px}}
+@media(max-width:599px){.mdk-why__list{grid-template-columns:1fr;gap:10px}.mdk-why__lead{padding:20px}.mdk-why__lead .mdk-btn{align-self:stretch;white-space:normal;height:auto;min-height:50px}.mdk-why__item{flex-direction:row;align-items:flex-start;gap:14px;padding:16px}.mdk-why__icon{flex:none;width:42px;height:42px}.mdk-why__num{top:14px;font-size:22px}.mdk-why__item h3{padding-inline-end:30px}}
 
 /* ---------- من أنشطة الجمعية (إنستغرام) ---------- */
 .mdk-insta{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
@@ -453,4 +461,29 @@ footer.store-footer .store-footer__info-bar .container{flex-wrap:wrap;gap:12px}
 @media(min-width:768px) and (max-width:1023px){
   .container{padding-inline:24px}
   .mdk-hero__info ul{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- 22) صفحة السلة ---------- */
+body.cart .breadcrumbs{display:none}
+.mdk-cart-head{margin:0 0 22px}
+.mdk-cart-head .mdk-head{margin-bottom:0}
+body.cart .cart-item{padding:14px!important;background:#fff;border:0!important;border-radius:22px!important;box-shadow:0 16px 40px -26px rgba(11,46,29,.32),0 2px 6px rgba(11,46,29,.05)}
+body.cart .cart-item img{width:92px!important;height:92px!important;border:0!important;border-radius:16px!important;object-fit:cover}
+body.cart .cart-item h2,body.cart .cart-item h2 a{font-size:16.5px!important;font-weight:700!important;color:var(--mdk-ink)!important}
+body.cart .cart-item .item-price{font-size:14px;font-weight:600;color:var(--mdk-green)!important}
+body.cart .cart-item .item-total,body.cart .cart-item p.text-primary{color:var(--mdk-green)!important}
+body.cart .cart-item .border-t{border-color:var(--mdk-line)!important}
+body.cart .cart-item .btn--delete button{width:34px;height:34px;border-radius:50%;background:#FDECEC!important;color:#C0392B!important;border:0!important}
+body.cart #cart-gifting,body.cart .s-cart-summary-card--desktop{border:0!important;border-radius:22px!important;box-shadow:0 16px 40px -26px rgba(11,46,29,.32),0 2px 6px rgba(11,46,29,.05)!important}
+body.cart .s-cart-summary-card .s-button-primary{height:52px;border-radius:14px!important;background:var(--mdk-green)!important;border-color:var(--mdk-green)!important;color:#fff!important;font-size:16px;font-weight:700}
+body.cart .s-cart-summary-card .s-button-primary:hover{background:var(--mdk-green-dark)!important}
+.mdk-cart-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:14px;padding:12px;border-radius:16px;background:#fff;font-size:13px;font-weight:600;color:var(--mdk-muted)}
+.mdk-cart-trust span{display:inline-flex;align-items:center;gap:6px}
+.mdk-cart-trust svg{width:16px;height:16px;color:var(--mdk-green)}
+/* على الجوال: شريط إتمام الطلب الخاص بالسلة يأخذ أسفل الشاشة */
+@media(max-width:1023px){
+  body.cart .mdk-mbar{display:none}
+  body.cart .mdk-wa{bottom:130px!important}
+  body.cart.mdk-has-mbar footer.store-footer{padding-bottom:110px}
+  body.cart .s-cart-summary-card--mobile{box-shadow:0 -8px 24px -14px rgba(11,46,29,.3)}
 }
