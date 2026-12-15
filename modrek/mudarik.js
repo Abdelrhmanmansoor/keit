@@ -435,8 +435,8 @@
     drawer = el(`<div class="mdk-drawer" role="dialog" aria-modal="true" aria-label="تبرّع الآن" aria-hidden="true">
       <div class="mdk-drawer__overlay" data-close></div>
       <div class="mdk-drawer__panel">
-        <div class="mdk-drawer__head">${AURORA}<b>${ICON.heart} تبرّع الآن</b><button type="button" class="mdk-drawer__close" data-close aria-label="إغلاق">✕</button></div>
-        <div class="mdk-drawer__body">${qdHTML({ title: 'تبرعك يصنع الأثر' })}
+        <div class="mdk-drawer__head"><b>تبرّع الآن</b><button type="button" class="mdk-drawer__close" data-close aria-label="إغلاق">✕</button></div>
+        <div class="mdk-drawer__body">${qdHTML({ title: 'اختر المشروع والمبلغ' })}
           <div class="mdk-drawer__banks"><b>أو بالتحويل البنكي (اضغط للنسخ)</b>${CONFIG.banks.map((b) => `<button type="button" data-copy="${b.iban}"><span>${b.name}</span><bdi dir="ltr">${b.iban}</bdi>${ICON.copy}</button>`).join('')}</div>
         </div>
       </div></div>`);
@@ -483,7 +483,7 @@
     const onScroll = () => {
       const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
       bar.style.transform = `scaleX(${max > 0 ? Math.min(1, h.scrollTop / max) : 0})`;
-      body.classList.toggle('mdk-scrolled', h.scrollTop > 80);
+      body.classList.toggle('mdk-scrolled', h.scrollTop > 40);
     };
     window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true }); onScroll();
     // الشريحة المتحركة خلف روابط القائمة
@@ -565,10 +565,11 @@
   function mergeHeader(sec) {
     body.classList.add('mdk-has-video');
     const fit = () => {
-      const bar = $('.site-header__bar-outer') || $('.site-header__bar'); if (!bar) return;
+      const head = $('.site-header'), bar = $('.site-header__bar-outer'); if (!head) return;
       sec.style.marginTop = '0px';
-      const gap = sec.getBoundingClientRect().top - bar.getBoundingClientRect().top;
-      if (gap > 0 && gap < 260) { sec.style.marginTop = (-gap) + 'px'; sec.style.setProperty('--mdk-hh', gap + 'px'); }
+      const gap = sec.getBoundingClientRect().top - head.getBoundingClientRect().bottom;
+      if (gap > 0 && gap < 200) sec.style.marginTop = (-gap) + 'px';
+      if (bar) sec.style.setProperty('--mdk-hh', bar.offsetHeight + 'px');
     };
     fit(); setTimeout(fit, 400); setTimeout(fit, 1500); window.addEventListener('resize', fit);
   }
