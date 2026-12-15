@@ -551,7 +551,7 @@
     const mq = window.matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
     const pick = () => (mq.matches && V.mobile ? [V.mobile, V.posterMobile] : [V.desktop, V.posterDesktop]);
     const [src, poster] = pick();
-    const sec = el(`<section class="mdk-video" aria-label="مدّ يدك وكن النور لغيرك">
+    const sec = el(`<section class="mdk-video" aria-label="مدّ يدك وكن النور لغيرك" style="background-image:url('${poster}')">
       <video class="mdk-video__media" muted playsinline webkit-playsinline loop autoplay preload="auto" poster="${poster}" aria-hidden="true"><source src="${src}" type="video/mp4"></video>
       <div class="mdk-video__shade"></div>
       <div class="container mdk-video__content">
@@ -623,7 +623,7 @@
       if (c.dataset.mdkCard || !content) return;
       c.dataset.mdkCard = 1; c.classList.add('mdk-card');
       if (imgBox) imgBox.appendChild(el('<span class="mdk-card-badge">مشروع خيري</span>'));
-      content.appendChild(el(`<button type="button" class="mdk-card-cta" data-mdk-donate="${id}">تبرّع الآن ${ICON.arrow}</button>`));
+      content.appendChild(el(`<button type="button" class="mdk-card-cta" data-mdk-donate="${id}">تبرّع الآن <i>${ICON.arrow}</i></button>`));
     });
     markEnded(); renderProgress();
   }
@@ -934,8 +934,7 @@
     const main = $('#main-content'); if (!main || $('#mdk-leaders')) return;
     readCards(); hideThemeDemo();
     // الترتيب: الفيديو ← القيادة ← تبرّع سريع ← المشاريع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
-    const start = el('<div class="mdk-start" hidden></div>'); main.prepend(start);
-    let a = videoHero(start);
+    let a = $('.mdk-video') || earlyVideo();
     a = leadersSection(a);
     a = quickDonate(a);
     const projects = projectsSection();
@@ -945,9 +944,17 @@
     orgSchema(); fixAlts(); reveal();
   }
 
+  // الفيديو يُبنى فور تحميل الصفحة دون انتظار بطاقات المشاريع
+  function earlyVideo() {
+    const main = $('#main-content'); if (!main) return null;
+    const start = $('.mdk-start') || main.insertBefore(el('<div class="mdk-start" hidden></div>'), main.firstChild);
+    return videoHero(start);
+  }
+
   function init() {
     header(); mobileBar(); whatsapp(); footer();
     fetchDonations();
+    if (isHome) earlyVideo();
     if (isHome) waitFor(`${CARD} .product-entry__title`, buildHome, 8000);
     if (isHome) setTimeout(buildHome, 8000); // احتياط إن تأخرت البطاقات
     if (isProduct) productPage();
