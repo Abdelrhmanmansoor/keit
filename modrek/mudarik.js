@@ -276,7 +276,22 @@
   /* ======================= 3) الدفع المباشر ======================= */
   const ended = new Set();
   const projById = (id) => CONFIG.projects.find((p) => String(p.id) === String(id));
-  const projUrl = (id) => { const a = $(`#product-card-${id} .s-product-card-content-title a`); return a ? a.href : `/p${id}`; };
+  // بطاقات المنتجات في الثيمات المختلفة (رائد: s-product-card / عطاء: custom-salla-product-card)
+  const CARD_SEL = '.s-product-card-entry, custom-salla-product-card';
+  const cardOf = (c) => {
+    const ataa = c.tagName === 'CUSTOM-SALLA-PRODUCT-CARD';
+    const id = (c.id || '').replace(/^product-(card-)?/, '');
+    return {
+      el: c, id, ataa,
+      a: $(ataa ? '.product-entry__title' : '.s-product-card-content-title a', c),
+      imgBox: $(ataa ? '.product-entry__image' : '.s-product-card-image', c),
+      content: $(ataa ? '.content-wrap' : '.s-product-card-content', c),
+      donation: ataa ? !!$('[product-type="donating"]', c) : c.classList.contains('s-product-card-donation')
+    };
+  };
+  const allCards = () => $$(CARD_SEL).map(cardOf).filter((k) => k.id && k.a);
+  const cardById = (id) => $('#product-card-' + id) || $('custom-salla-product-card#product-' + id);
+  const projUrl = (id) => { const c = cardById(id); const k = c && cardOf(c); return k && k.a ? k.a.href : `/p${id}`; };
 
   // بيانات الحملات الحقيقية من سلة (المستهدف / المُجمَّع / انتهاء الحملة)
   let donationsReady = null;
@@ -303,8 +318,8 @@
   }
   function renderProgress() {
     // البطاقات
-    $$('.s-product-card-entry.s-product-card-donation').forEach((c) => {
-      const p = projById(c.id.replace('product-card-', '')); const cta = $('.mdk-card-cta', c);
+    allCards().filter((k) => k.donation).forEach(({ el: c, id }) => {
+      const p = projById(id); const cta = $('.mdk-card-cta', c);
       if (!p || !cta || $('.mdk-progress', c)) return;
       const h = progressHTML(p); if (h) cta.before(el(h));
     });
@@ -422,7 +437,7 @@
     $$('[data-qd]').forEach((qd) => qd._refresh && qd._refresh());
     // البطاقات
     ended.forEach((id) => {
-      const c = $('#product-card-' + id); if (!c || c.dataset.mdkEnded || !$('.mdk-card-cta', c)) return; c.dataset.mdkEnded = 1;
+      const c = cardById(id); if (!c || c.dataset.mdkEnded || !$('.mdk-card-cta', c)) return; c.dataset.mdkEnded = 1;
       const b = $('.mdk-card-badge', c); if (b) { b.textContent = 'اكتملت الحملة'; b.classList.add('mdk-card-badge--ended'); }
       const cta = $('.mdk-card-cta', c); if (cta) { cta.disabled = true; cta.innerHTML = 'اكتملت الحملة · شكرًا للمتبرعين'; }
     });
@@ -507,6 +522,20 @@
     const btn = el(`<button type="button" class="mdk-bar-donate" data-mdk-donate aria-label="تبرّع الآن">${ICON.heart.replace(/24/g, '20')}<span>تبرّع</span></button>`);
     const items = inner.children; inner.insertBefore(btn, items[Math.min(2, items.length)] || null);
   }
+  function ownMobileBar() {
+    if ($('.mdk-mbar')) return;
+    const pre = isHome ? '' : '/';
+    const ic = (d) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const items = [
+      ['الرئيسية', '/', ic('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>')],
+      ['مشاريعنا', pre + '#mdk-projects', ic('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')],
+      null,
+      ['الزكاة', pre + '#mdk-zakat', ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/>')],
+      ['تواصل', pre + '#mdk-banks', ic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')]
+    ];
+    body.appendChild(el(`<nav class="mdk-mbar" aria-label="التنقل السريع">${items.map((i) => i ? `<a href="${i[1]}"${i[1] === '/' && isHome ? ' class="is-active"' : ''}>${i[2]}<span>${i[0]}</span></a>` : `<button type="button" class="mdk-mbar__donate" data-mdk-donate>${ICON.heart.replace(/24/g, '22')}<span>تبرّع</span></button>`).join('')}</nav>`));
+    body.classList.add('mdk-has-mbar');
+  }
   function floatingWA() {
     if ($('.mdk-wa')) return;
     body.appendChild(el(`<a class="mdk-wa" href="${waLink}" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">${ICON.wa}</a>`));
@@ -551,9 +580,8 @@
   const H = (eyebrow, title, desc) => `<div class="mdk-head mdk-reveal"><span class="mdk-eyebrow">${eyebrow}</span><h2 class="mdk-h2"><span>${title}</span></h2>${desc ? `<p class="mdk-lead">${desc}</p>` : ''}</div>`;
   const logo = (k, alt) => CONFIG.logos && CONFIG.logos[k] ? `<img src="${CONFIG.logos[k]}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
   function readCards() {
-    $$('.s-product-card-entry').forEach((c) => {
-      const id = c.id.replace('product-card-', ''); const a = $('.s-product-card-content-title a', c); const img = $('.s-product-card-image img', c);
-      if (!id || !a) return;
+    allCards().forEach(({ el: c, id, imgBox }) => {
+      const img = imgBox && $('img', imgBox);
       const p = projById(id);
       const src = img && (img.currentSrc || img.src || img.dataset.src || '');
       if (p && src && /^https?:/.test(src) && !/placeholder|data:image/.test(src)) p.img = src;
@@ -565,11 +593,11 @@
   function mergeHeader(sec) {
     body.classList.add('mdk-has-video');
     const fit = () => {
-      const head = $('.site-header'), bar = $('.site-header__bar-outer'); if (!head) return;
+      const bar = $('.site-header__bar-outer') || $('header.store-header'); if (!bar) return;
       sec.style.marginTop = '0px';
-      const gap = sec.getBoundingClientRect().top - head.getBoundingClientRect().bottom;
-      if (gap > 0 && gap < 200) sec.style.marginTop = (-gap) + 'px';
-      if (bar) sec.style.setProperty('--mdk-hh', bar.offsetHeight + 'px');
+      const gap = sec.getBoundingClientRect().top - bar.getBoundingClientRect().top;
+      if (gap > 0 && gap < 260) sec.style.marginTop = (-gap) + 'px';
+      sec.style.setProperty('--mdk-hh', bar.offsetHeight + 'px');
     };
     fit(); setTimeout(fit, 400); setTimeout(fit, 1500); window.addEventListener('resize', fit);
   }
@@ -621,16 +649,16 @@
   function enhanceProjects() {
     const block = $('.s-block--fixed-products'); if (!block || block.dataset.mdk) return; block.dataset.mdk = 1;
     block.id = 'mdk-projects';
-    const wrap = $('.s-products-list-wrapper', block); if (!wrap) return;
+    const wrap = $('.s-products-list-wrapper', block) || $('salla-products-list', block); if (!wrap) return;
+    $$('.s-block__title', block).forEach((t) => t.classList.add('mdk-hidden'));
     const head = el(H('مشاريعنا الخيرية', 'اختر المشروع الذي <em>يلامس قلبك</em>', 'كل مشروع بابٌ من أبواب الخير، وتبرعك يصل مباشرة لمستحقيه عبر الجمعية.'));
     wrap.parentElement.insertBefore(head, wrap);
     if (!head.parentElement.classList.contains('container')) head.style.cssText = 'max-width:1240px;margin-inline:auto;padding-inline:16px';
   }
   function decorateCards() {
-    $$('.s-product-card-entry.s-product-card-donation').forEach((c) => {
-      const id = c.id.replace('product-card-', ''); const a = $('.s-product-card-content-title a', c);
-      const imgBox = $('.s-product-card-image', c), content = $('.s-product-card-content', c);
+    allCards().filter((k) => k.donation).forEach(({ el: c, id, a, imgBox, content, ataa }) => {
       if (!a || !content) return;
+      if (ataa) c.classList.add('mdk-card-ataa');
       const isEnded = /انتهت|اكتمل/.test(c.textContent); if (isEnded) ended.add(String(id));
       if (!c.dataset.mdk) {
         c.dataset.mdk = 1;
@@ -881,19 +909,19 @@
     const footer = $('.store-footer'); if (!footer || footer.dataset.mdk) return; footer.dataset.mdk = 1;
     const pre = isHome ? '' : '/';
     const links = [['عن الجمعية', '#mdk-about'], ['خدماتنا', '#mdk-services'], ['القيادة الرشيدة', '#mdk-leaders'], ['مجلس الإدارة', '#mdk-board'], ['حاسبة الزكاة', '#mdk-zakat'], ['الحسابات البنكية', '#mdk-banks'], ['الأسئلة الشائعة', '#mdk-faq']];
-    const linksCol = $('.store-footer__links', footer);
+    const linksCol = $('.store-footer__links', footer) || ($('salla-menu.footer-list', footer) || {}).parentElement;
     if (linksCol) linksCol.appendChild(el(`<nav class="mdk-flinks" aria-label="روابط سريعة">${links.map((l) => `<a href="${pre}${l[1]}">${l[0]}</a>`).join('')}<a href="#" data-mdk-donate>تبرّع الآن</a></nav>`));
-    const contactCol = $('.store-footer__contact-list', footer);
+    const contactCol = $('.store-footer__contact-list', footer) || ($('salla-contacts', footer) || {}).parentElement;
     if (contactCol) contactCol.appendChild(el(`<div class="mdk-fcontact">
       <a href="tel:${CONFIG.phone}">${ICON.phone}<bdi dir="ltr">${CONFIG.phone}</bdi></a>
       <a href="mailto:${CONFIG.email}">${ICON.mail}${CONFIG.email}</a>
       <a href="${CONFIG.website}" target="_blank" rel="noopener">${ICON.globe}store.aadhj.org.sa</a>
       <div>${ICON.pin}${CONFIG.hq}</div></div>`));
-    const brand = $('.store-footer__brand', footer);
+    const brand = $('.store-footer__brand', footer) || $('.about-store', footer);
     if (brand) { const desc = $('.store-footer__desc', brand); const soc = el(`<div class="mdk-fsocial" aria-label="حسابات التواصل">${socialHTML()}</div>`); if (desc) desc.after(soc); else brand.appendChild(soc); }
     const inner = $('.store-footer__inner', footer);
     if (inner && !$('.mdk-fcta')) {
-      const fcta = el(`<div class="mdk-fcta">${AURORA}<span class="mdk-fcta__word" aria-hidden="true">مُدرك</span>
+      const fcta = el(`<div class="mdk-fcta">
         <span class="mdk-eyebrow">كن جزءًا من الأثر</span>
         <h2>${CONFIG.cta.title.replace('حماية جيل', '<em>حماية جيل</em>')}</h2>
         <p>${CONFIG.cta.sub}</p>
@@ -902,7 +930,7 @@
       inner.before(fcta);
       $('.mdk-share-site', fcta).addEventListener('click', () => share(document.title, location.origin));
     }
-    const bottom = $('.store-footer__bottom', footer);
+    const bottom = $('.store-footer__bottom', footer) || $('.store-footer__info-bar', footer);
     if (bottom && !$('.mdk-totop')) {
       const top = el('<button type="button" class="mdk-totop" aria-label="العودة للأعلى"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg> للأعلى</button>');
       top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -996,7 +1024,7 @@
   function fixAlts() {
     $$('img:not([alt]), img[alt=""]').forEach((img) => {
       if (img.closest('.mdk-qd')) return;
-      const card = img.closest('.s-product-card-entry'); const t = card && $('.s-product-card-content-title a', card);
+      const card = img.closest(CARD_SEL); const t = card && cardOf(card).a;
       img.alt = t ? t.textContent.trim() + ' — جمعية مُدرك' : 'جمعية مُدرك للتوعية بأضرار المخدرات بجازان';
     });
   }
@@ -1010,12 +1038,26 @@
     items.forEach((i, n) => { i.style.transitionDelay = (n % 4) * 0.06 + 's'; io.observe(i); });
   }
 
+  // كتل ثيم «عطاء» التجريبية أو المكرّرة مع أقسامنا (تُخفى فقط إن كانت بمحتواها الافتراضي)
+  function hideThemeDemo() {
+    const demo = [
+      ['.s-block--main-slider', null],                         // السلايدر: الفيديو بديله
+      ['.s-block--best-offers', null],                         // مكرّر مع «مشاريعنا»
+      ['.s-block--statistics', /\+15K|\+8K/],                  // أرقام تجريبية
+      ['.s-block--about-charity', /نعمل على تمكين المستفيدين/], // نص تجريبي
+      ['.s-block--logos', /شركاء النجاح الذين ندعم بهم مسيرتنا/],
+      ['.s-block--wide-banner', /كن سببًا في سعادة غيرك/]
+    ];
+    demo.forEach(([sel, re]) => $$(sel).forEach((b) => { if (!re || re.test(b.textContent)) b.classList.add('mdk-hidden'); }));
+  }
+
   /* ======================= 10) التشغيل ======================= */
   function buildHome() {
     if ($('.mdk-top-anchor')) return;
     readCards();
     const main = $('#main-content'); if (!main) return;
     const slider = $('.s-block--enhanced-slider'); if (slider) slider.classList.add('mdk-hidden');
+    hideThemeDemo();
     // الترتيب: الفيديو ← القيادة الرشيدة ← التبرع السريع ← المشاريع ← عن الجمعية ← الخدمات ← حاسبة الزكاة ← الأهداف ← كلمة الرئيس ← مجلس الإدارة ← لماذا مُدرك ← الحسابات والتواصل ← الأسئلة
     const top = el('<div class="mdk-top-anchor" hidden></div>'); main.insertBefore(top, main.firstElementChild);
     const video = videoHero(top) || top;
@@ -1034,14 +1076,15 @@
     headerCTA(); floatingWA(); footerExtra();
     fetchDonations();
     waitFor('.mobile-bottom-bar__inner', mobileBar);
+    setTimeout(() => { if (!$('.mobile-bottom-bar')) ownMobileBar(); }, 2500);
     if (isHome) {
       handleTestimonials();
-      waitFor('.s-product-card-entry .s-product-card-content-title a', buildHome, 6000);
+      waitFor('.s-product-card-entry .s-product-card-content-title a, custom-salla-product-card .product-entry__title', buildHome, 6000);
       setTimeout(() => { if (!$('.mdk-video') && !$('.mdk-hero')) buildHome(); }, 6500);
     }
     if (isProduct) enhanceProduct();
     // بطاقات تُحمَّل لاحقًا (تصنيفات / ذات صلة) + اكتشاف الحملات المنتهية بعد التحميل
-    let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { if ($('.s-product-card-entry.s-product-card-donation')) { decorateCards(); fixAlts(); animate(); } }, 150); })
+    let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { if ($(CARD_SEL)) { decorateCards(); fixAlts(); animate(); } }, 150); })
       .observe(document.getElementById('main-content') || body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

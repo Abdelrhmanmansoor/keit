@@ -946,3 +946,52 @@ body.mdk-scrolled .site-header__bar-inner{background:rgba(255,255,255,.95)!impor
 .mdk-bar-donate svg{width:20px!important;height:20px!important}
 @media(max-width:1023px){.mdk-wa{bottom:84px!important}}
 html[data-color-scheme="dark"] .mobile-bottom-bar,html[data-color-scheme="dark"] .mobile-bottom-bar__inner{background:#101d17!important}
+
+/* =====================================================================
+   v9 — توافق ثيم «عطاء» (Ataa)
+   ===================================================================== */
+.mdk-hidden{display:none!important}
+
+/* ---------- الهيدر فوق الفيديو (عطاء) ---------- */
+body.mdk-has-video header.store-header{position:absolute!important;inset-inline:0;z-index:60;background:transparent!important}
+body.mdk-has-video header.store-header .top-nav{display:none!important}
+body.mdk-has-video:not(.mdk-scrolled) header.store-header :is(.main-nav,.main-nav__inner,.main-nav>.container){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+body.mdk-has-video:not(.mdk-scrolled) header.store-header :is(.main-menu>li>a,.main-menu>li>a span,.header-btn,.header-btn i,.topnav-link-item,.topnav-link-item i,.topnav-link-item span,.mburger,.mburger i,.s-cart-summary-wrapper,.s-cart-summary-wrapper i,.s-cart-summary-total,.left-side span){color:#fff!important}
+body.mdk-has-video:not(.mdk-scrolled) header.store-header :is(.topnav-link-item .icon,.s-cart-summary-wrapper,.header-btn){background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.3)!important}
+body.mdk-has-video header.store-header .navbar-brand img{background:#fff;border-radius:14px;padding:4px 6px}
+@media(min-width:1024px){body.mdk-has-video:not(.mdk-scrolled) header.store-header .main-menu{background:transparent!important}}
+/* عند النزول: الخلفية البيضاء تظهر بنعومة */
+header.store-header .main-nav.fixed-header{background:transparent!important}
+header.store-header .main-nav.fixed-header .main-nav__inner,body.mdk-scrolled header.store-header .main-nav__inner{background:rgba(255,255,255,.96)!important;border-radius:0 0 20px 20px;box-shadow:0 10px 30px -14px rgba(7,58,34,.25)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header.store-header .main-nav__inner{transition:background .35s ease,box-shadow .35s ease}
+body.mdk-has-video .mdk-video__content{padding-top:calc(var(--mdk-hh,120px) + 24px)!important}
+@media(max-width:1023px){body.mdk-has-video .mdk-video__content{padding-top:0!important}}
+
+/* ---------- بطاقات المشاريع (عطاء) ---------- */
+.mdk-card-ataa{background:#fff;border:1px solid var(--mdk-line);border-radius:20px;overflow:hidden;display:flex!important;flex-direction:column;height:100%}
+.mdk-card-ataa .product-entry__image{position:relative;aspect-ratio:1/1;height:auto!important;background:#F4F7F5;border-radius:0!important;overflow:hidden}
+.mdk-card-ataa .product-entry__image img{width:100%!important;height:100%!important;object-fit:cover!important}
+.mdk-card-ataa .product-entry__image salla-social-share{display:none}
+.mdk-card-ataa .content-wrap{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;flex:1}
+.mdk-card-ataa .product-entry__title{font-size:16px;font-weight:700;line-height:1.5;color:var(--mdk-ink)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mdk-card-ataa .content-wrap>div:has(input[name="donating_amount"]),.mdk-card-ataa .add-to-cart-conatiner{display:none!important}
+.mdk-card-ataa .mdk-card-cta{margin-top:auto}
+.mdk-card-ataa .mdk-card-badge{position:absolute;top:10px;inset-inline-start:10px}
+@media(max-width:599px){.mdk-card-ataa .content-wrap{padding:10px 10px 12px}.mdk-card-ataa .product-entry__title{font-size:13.5px}}
+.s-block--fixed-products salla-products-list .s-products-list-wrapper{display:grid!important}
+
+/* ---------- شريط سفلي خاص للجوال (لثيمات بلا شريط) ---------- */
+.mdk-mbar{display:none}
+@media(max-width:1023px){
+  .mdk-mbar{position:fixed;z-index:70;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;height:64px;padding:0 6px env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--mdk-line);box-shadow:0 -6px 20px -12px rgba(7,58,34,.25)}
+  .mdk-mbar a,.mdk-mbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;font-size:11px;font-weight:600;color:#6B7A72!important;text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit}
+  .mdk-mbar a.is-active{color:var(--mdk-green)!important}
+  .mdk-mbar .mdk-mbar__donate{height:48px;margin:0 4px;border-radius:14px;background:var(--mdk-green);color:#fff!important;font-weight:700;font-size:11.5px}
+  body.mdk-has-mbar{padding-bottom:64px}
+  body.mdk-has-mbar .mdk-wa{bottom:80px!important}
+}
+
+/* ---------- فوتر هادئ: بدون تدرّجات ---------- */
+.mdk-fcta{background:#fff!important;border:1px solid var(--mdk-line);border-bottom:0}
+.mdk-fcta .mdk-aurora,.mdk-fcta__word{display:none!important}
+.mdk-fcta h2 em{background:none!important;-webkit-background-clip:border-box!important;color:var(--mdk-green)!important}
