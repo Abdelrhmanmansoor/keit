@@ -436,11 +436,11 @@
     }));
     $$('[data-qd]').forEach((qd) => qd._refresh && qd._refresh());
     // البطاقات
-    ended.forEach((id) => {
-      const c = cardById(id); if (!c || c.dataset.mdkEnded || !$('.mdk-card-cta', c)) return; c.dataset.mdkEnded = 1;
+    ended.forEach((id) => $$(`#product-card-${id}, custom-salla-product-card[id="product-${id}"]`).forEach((c) => {
+      if (c.dataset.mdkEnded || !$('.mdk-card-cta', c)) return; c.dataset.mdkEnded = 1;
       const b = $('.mdk-card-badge', c); if (b) { b.textContent = 'اكتملت الحملة'; b.classList.add('mdk-card-badge--ended'); }
       const cta = $('.mdk-card-cta', c); if (cta) { cta.disabled = true; cta.innerHTML = 'اكتملت الحملة · شكرًا للمتبرعين'; }
-    });
+    }));
   }
 
   // نافذة التبرع (من الهيدر وأزرار البطاقات وشريط الجوال)
@@ -486,8 +486,20 @@
 
   /* ======================= 4) الهيدر / الجوال / واتساب ======================= */
   function headerNav() {
-    const menu = $('.site-header__mainmenu'); if (!menu || $('.mdk-nav')) return;
     const pre = isHome ? '' : '/';
+    // ثيم عطاء: إضافة روابط الأقسام لقائمة الثيم نفسها (تظهر في الكمبيوتر وقائمة الجوال)
+    const ul = $('header.store-header ul.main-menu');
+    if (ul && !ul.dataset.mdk) {
+      ul.dataset.mdk = 1;
+      const tpl = $('li.root-level', ul);
+      [['مشاريعنا', '#mdk-projects'], ['عن الجمعية', '#mdk-about'], ['خدماتنا', '#mdk-services'], ['حاسبة الزكاة', '#mdk-zakat'], ['مجلس الإدارة', '#mdk-board'], ['تواصل معنا', '#mdk-banks']].forEach(([t, h]) => {
+        const li = document.createElement('li'); li.className = (tpl ? tpl.className : 'root-level') + ' mdk-menu-item';
+        const a = document.createElement('a'); a.href = pre + h; a.textContent = t; a.className = tpl && $('a', tpl) ? $('a', tpl).className : '';
+        li.appendChild(a); ul.appendChild(li);
+      });
+      return;
+    }
+    const menu = $('.site-header__mainmenu'); if (!menu || $('.mdk-nav')) return;
     const items = [['الرئيسية', '/'], ['مشاريعنا', pre + '#mdk-projects'], ['عن الجمعية', pre + '#mdk-about'], ['خدماتنا', pre + '#mdk-services'], ['حاسبة الزكاة', pre + '#mdk-zakat'], ['مجلس الإدارة', pre + '#mdk-board'], ['تواصل معنا', pre + '#mdk-banks']];
     menu.appendChild(el(`<nav class="mdk-nav" aria-label="القائمة الرئيسية">${items.map((i, n) => `<a href="${i[1]}"${n === 0 && isHome ? ' class="is-active"' : ''}>${i[0]}</a>`).join('')}</nav>`));
     menu.classList.add('mdk-has-nav');
