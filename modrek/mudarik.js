@@ -13,7 +13,7 @@
   const CONFIG = {
     // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
     cssVersion: '11',
-    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@0f8b186b8c99d5cefcf87f3b67fefca236ab73ba/modrek/mudarik.css',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@777e7a7d04743652a5c8e1db80528dd0b5cce6f3/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
@@ -1002,7 +1002,11 @@
     const relabel = () => $$('#s-cart-summary-card-submit .s-button-text, .s-cart-summary-card .s-button-primary .s-button-text').forEach((t) => {
       if (!t.querySelector('.s-button-loader') && t.textContent.trim() === 'إتمام الطلب') t.textContent = 'إتمام التبرع والدفع';
     });
-    waitFor('.s-cart-summary-card .s-button-text', () => {
+    // زر «أرسل كهدية» يظهر أحيانًا فارغًا أو باسم داخلي (gift-sharing) من سلة
+    $$('#cart-gifting .s-gifting-widget-action-content > span:last-child').forEach((g) => {
+      const v = g.textContent.trim(); if (!v || v === 'gift-sharing') g.textContent = 'أرسل كهدية';
+    });
+    waitFor('.s-cart-summary-card .s-button-text, #cart-gifting button', () => {
       relabel(); new MutationObserver(relabel).observe(body, { childList: true, subtree: true, characterData: true });
     });
     // شريط الثقة تحت ملخص الطلب
