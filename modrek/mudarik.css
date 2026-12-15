@@ -6,7 +6,7 @@
 
 /* ---------- 1) المتغيرات ---------- */
 :root{
-  --mdk-css:11;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
+  --mdk-css:11.2;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
   --mdk-ink:#0B2E1D;            /* النصوص الرئيسية */
   --mdk-green:#138A4A;          /* اللون الأساسي */
   --mdk-green-dark:#0E6B39;
@@ -187,14 +187,33 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-progress__meta b{color:var(--mdk-ink)}
 .mdk-progress.is-ended .mdk-progress__bar i{background:#9DB3A6}
 
-/* شريط رمضان (يظهر قبل رمضان بثلاثة أسابيع) */
-.mdk-ramadan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:18px 24px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r-lg)}
-.mdk-ramadan__msg b{display:block;font-size:17px;color:var(--mdk-ink)}
-.mdk-ramadan__msg span{font-size:14px;color:var(--mdk-muted)}
-.mdk-count{display:flex;gap:8px}
-.mdk-count div{min-width:58px;padding:6px;border-radius:12px;background:var(--mdk-mint);text-align:center}
-.mdk-count b{display:block;font-size:20px;color:var(--mdk-green)}
-.mdk-count small{font-size:11px;color:var(--mdk-muted)}
+/* الشريط المتحرك بعد الفيديو */
+.mdk-ticker{overflow:hidden;margin-top:18px;padding:14px 0;background:var(--mdk-mint);border-block:1px solid rgba(19,138,74,.12);touch-action:pan-y}
+.mdk-ticker__track{display:flex;width:max-content;animation:mdkLoop 40s linear infinite}
+.mdk-ticker:hover .mdk-ticker__track{animation-play-state:paused}
+.mdk-ticker span{display:inline-flex;align-items:center;gap:22px;padding-inline-end:22px;font-size:16px;font-weight:700;color:var(--mdk-green);white-space:nowrap}
+.mdk-ticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:#E3B04B}
+@media(max-width:767px){.mdk-ticker{margin-top:12px;padding:11px 0}.mdk-ticker span{font-size:14px;gap:16px;padding-inline-end:16px}}
+@media(prefers-reduced-motion:reduce){.mdk-ticker__track{animation:none}}
+
+/* العد التنازلي لرمضان */
+.mdk-section--first{padding-top:40px}
+.mdk-ramadan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px;background:#fff;border:1px solid var(--mdk-line);border-inline-start:4px solid #E3B04B;border-radius:var(--mdk-r-lg);box-shadow:0 16px 40px -28px rgba(11,46,29,.3)}
+.mdk-ramadan__msg{display:flex;align-items:center;gap:16px}
+.mdk-ramadan__msg svg{flex:none}
+.mdk-ramadan__msg b{display:block;font-size:19px;color:var(--mdk-ink)}
+.mdk-ramadan__msg span{font-size:14.5px;line-height:1.8;color:var(--mdk-muted)}
+.mdk-count{display:flex;gap:8px;direction:rtl}
+.mdk-count div{min-width:66px;padding:8px 6px;border-radius:14px;background:var(--mdk-mint);text-align:center}
+.mdk-count b{display:block;font-size:24px;line-height:1.2;color:var(--mdk-green);font-variant-numeric:tabular-nums}
+.mdk-count small{font-size:11.5px;color:var(--mdk-muted)}
+@media(max-width:767px){
+  .mdk-section--first{padding-top:28px}
+  .mdk-ramadan{flex-direction:column;align-items:stretch;text-align:center;padding:18px;border-inline-start-width:1px;border-top:4px solid #E3B04B}
+  .mdk-ramadan__msg{flex-direction:column;gap:8px}
+  .mdk-count{justify-content:center}.mdk-count div{flex:1;min-width:0}
+  .mdk-count b{font-size:21px}
+}
 
 /* ---------- 7) بطاقات المشاريع (عطاء) ---------- */
 #mdk-projects{padding-top:var(--mdk-gap)!important;margin-top:0!important}

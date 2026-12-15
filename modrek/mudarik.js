@@ -12,8 +12,8 @@
   /* ======================= 1) الإعدادات ======================= */
   const CONFIG = {
     // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
-    cssVersion: '11',
-    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@777e7a7d04743652a5c8e1db80528dd0b5cce6f3/modrek/mudarik.css',
+    cssVersion: '11.2',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@68bf4425cfb08a946f3a116874408af706d953c6/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
@@ -33,7 +33,7 @@
       { id: 275917098, name: 'مشروع كفالة عمرة للمتعافين', img: 'https://cdn.files.salla.network/cdn-cgi/image/fit=scale-down,onerror=redirect,format=auto,width=300/products/1508706402/be85acc4-8f7f-4472-96c5-80e644a8b458-original.webp' },
       { id: 952375894, name: 'فضل الصدقة في العشر الأواخر من رمضان', img: 'https://cdn.files.salla.network/cdn-cgi/image/fit=scale-down,onerror=redirect,format=auto,width=300/products/1508706402/5d42cf0e-9bae-4c10-b8dd-ab11e4dea6c6-original.png' }
     ],
-    clearCartBeforeDonate: true,   // يمنع تراكم المبالغ إن كان المشروع نفسه في السلة من محاولة سابقة
+    clearCartBeforeDonate: true,   // يحذف المشروع نفسه من السلة قبل إضافته (يمنع دمج مبلغين) ويُبقي المشاريع الأخرى
     /* رسائل تحفيزية حسب المبلغ (المبلغ الأدنى ← الرسالة) */
     impact: [
       [1, 'كل ريال يصنع فرقًا — شكرًا لأنك بدأت'],
@@ -47,7 +47,9 @@
     defaultAmountIndex: 1,
 
     /* رمضان: التاريخ تقريبي (فلكي) — عدّلوه حسب إعلان التقويم الرسمي */
-    ramadan: { enabled: true, start: '2027-02-08', days: 30, showBeforeDays: 21 },
+    ramadan: { enabled: true, start: '2027-02-08', days: 30, showBeforeDays: 90 },
+    // الشريط المتحرك بعد الفيديو
+    ticker: ['الوقاية خير من العلاج', 'جيلٌ آمن ومجتمعٌ واعٍ', 'معًا ضد المخدرات', 'كن سببًا في حماية جيل', 'يدٌ تمتد لكل متعافٍ', 'ما نقصت صدقةٌ من مال', 'رمضان شهر الخير والعطاء'],
 
     /* الصور والفيديو مستضافة على فرع modrek-cdn في مستودع keit (عبر jsDelivr) */
     images: {
@@ -341,18 +343,18 @@
     const d = await api.details(cid);
     return (d && d.data && d.data.cart && d.data.cart.items) || [];
   }
-  // تفريغ السلة قبل التبرع المباشر (يمنع دمج مبلغين لنفس المشروع)
-  async function clearCart() {
+  // حذف المشروع نفسه فقط من السلة (يمنع دمج مبلغين لنفس المشروع، ويُبقي تبرعات المشاريع الأخرى)
+  async function removeProject(id) {
     try {
-      const items = await cartItems();
+      const items = (await cartItems()).filter((it) => String(it.product_id) === String(id));
       await Promise.all(items.map((it) => salla.api.cart.deleteItem(it.id)));
     } catch (e) { /* لا توجد سلة بعد */ }
   }
-  // التأكد أن السلة تحتوي التبرع المطلوب فقط وبالمبلغ الصحيح قبل الانتقال للدفع
-  async function cartIsExactly(id, amount) {
+  // التأكد أن المشروع في السلة بالمبلغ المختار تمامًا قبل الانتقال للدفع
+  async function projectIsExactly(id, amount) {
     try {
-      const items = await cartItems();
-      return items.length === 1 && String(items[0].product_id) === String(id) && Math.abs(Number(items[0].total) - amount) < 0.01;
+      const items = (await cartItems()).filter((it) => String(it.product_id) === String(id));
+      return items.length === 1 && Math.abs(Number(items[0].total) - amount) < 0.01;
     } catch (e) { return true; } // تعذّر التحقق: لا نوقف المتبرع
   }
   function cartError(e) {
@@ -374,12 +376,12 @@
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); btn.innerHTML = '<span class="mdk-spin" aria-hidden="true"></span> جارٍ تحويلك لصفحة الدفع…'; }
     try {
       const add = () => salla.api.cart.addItem({ id: Number(id), quantity: 1, donating_amount: amount, skip_page_options: true });
-      if (CONFIG.clearCartBeforeDonate) await clearCart();
+      if (CONFIG.clearCartBeforeDonate) await removeProject(id);
       await add();
-      // تحقق: مشروع واحد وبالمبلغ المختار تمامًا (وإلا نعيد المحاولة مرة)
-      if (CONFIG.clearCartBeforeDonate && !(await cartIsExactly(id, amount))) {
-        await clearCart(); await add();
-        if (!(await cartIsExactly(id, amount))) throw new Error('cart-mismatch');
+      // تحقق: المشروع بالمبلغ المختار تمامًا (وإلا نعيد المحاولة مرة)
+      if (CONFIG.clearCartBeforeDonate && !(await projectIsExactly(id, amount))) {
+        await removeProject(id); await add();
+        if (!(await projectIsExactly(id, amount))) throw new Error('cart-mismatch');
       }
       if (CONFIG.directCheckout) await salla.api.cart.submit(); else location.href = '/cart';
     } catch (e) {
@@ -667,7 +669,7 @@
       </div>`);
     after.after(sec);
     bindQd($('[data-qd]', sec));
-    return ramadanBand(sec) || sec;
+    return sec;
   }
 
   function projectsSection() {
@@ -845,25 +847,35 @@
     if (now < end) return { phase: 'during', day: Math.floor((now - start) / 864e5) + 1 };
     return null;
   }
-  function ramadanBand(after) {
-    const st = ramadanState(); if (!st) return null;
-    const html = st.phase === 'before'
-      ? `<div class="mdk-ramadan__msg"><b>رمضان على الأبواب</b><span>جهّز صدقتك من الآن، وكن سببًا في إفطار صائم.</span></div>
-         <div class="mdk-count">${[['d', 'يوم'], ['h', 'ساعة'], ['m', 'دقيقة']].map(([k, t]) => `<div><b data-u="${k}">0</b><small>${t}</small></div>`).join('')}</div>
+  // شريط عبارات متحرك بعد الفيديو
+  function tickerSection(after) {
+    const T = CONFIG.ticker; if (!T || !T.length) return after;
+    let row = T; while (row.length < 10) row = row.concat(T);
+    const item = (t, hidden) => `<span${hidden ? ' aria-hidden="true"' : ''}>${t}</span>`;
+    const sec = el(`<div class="mdk-ticker" role="marquee" aria-label="عبارات الجمعية"><div class="mdk-ticker__track">${row.map((t) => item(t)).join('')}${row.map((t) => item(t, true)).join('')}</div></div>`);
+    after.after(sec); return sec;
+  }
+  // العد التنازلي لرمضان / بطاقة رمضان
+  function ramadanSection(after) {
+    const st = ramadanState(); if (!st) return after;
+    const moon = '<svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><path d="M38 6a26 26 0 1 0 20 42A22 22 0 1 1 38 6z" fill="#E3B04B"/><path d="m50 14 1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.8-.5z" fill="#E3B04B"/></svg>';
+    const inner = st.phase === 'before'
+      ? `<div class="mdk-ramadan__msg">${moon}<div><b>رمضان على الأبواب</b><span>جهّز صدقتك من الآن، وكن سببًا في إفطار صائم وحماية جيل.</span></div></div>
+         <div class="mdk-count" aria-label="الوقت المتبقي على رمضان">${[['d', 'يوم'], ['h', 'ساعة'], ['m', 'دقيقة'], ['s', 'ثانية']].map(([k, t]) => `<div><b data-u="${k}">0</b><small>${t}</small></div>`).join('')}</div>
          <button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate="${CONFIG.ramadanProductId}">فطّر صائمًا</button>`
-      : `<div class="mdk-ramadan__msg"><b>رمضان كريم · اليوم ${st.day}</b><span>${st.day >= 21 ? 'العشر الأواخر: تحرَّ ليلة القدر بصدقتك.' : 'ضاعف أجرك في شهر الخير، وفطّر صائمًا.'}</span></div>
+      : `<div class="mdk-ramadan__msg">${moon}<div><b>رمضان كريم · اليوم ${st.day} من رمضان</b><span>${st.day >= 21 ? 'العشر الأواخر: تحرَّ ليلة القدر بصدقتك، فالعمل فيها خيرٌ من ألف شهر.' : 'ضاعف أجرك في شهر الخير، وفطّر صائمًا.'}</span></div></div>
          <button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate="${CONFIG.ramadanProductId}">تبرّع الآن</button>`;
-    const band = el(`<div class="container"><div class="mdk-ramadan mdk-reveal">${html}</div></div>`);
-    $('.container', after).appendChild($('.mdk-ramadan', band));
+    const sec = el(`<section id="mdk-ramadan" class="mdk-section mdk-section--first"><div class="container"><div class="mdk-ramadan">${inner}</div></div></section>`);
+    after.after(sec);
     if (st.phase === 'before') {
       const tick = () => {
         const s = Math.max(0, Math.floor((st.start - new Date()) / 1000));
-        const v = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60) };
-        Object.keys(v).forEach((k) => { const n = $(`[data-u="${k}"]`, after); if (n) n.textContent = v[k]; });
+        const v = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
+        Object.keys(v).forEach((k) => { const n = $(`[data-u="${k}"]`, sec); if (n) n.textContent = v[k]; });
       };
-      tick(); setInterval(tick, 30000);
+      tick(); setInterval(tick, 1000);
     }
-    return null;
+    return sec;
   }
 
   /* ======================= 7) الفوتر ======================= */
@@ -1027,8 +1039,10 @@
   function buildHome() {
     const main = $('#main-content'); if (!main || $('#mdk-leaders')) return;
     readCards(); hideThemeDemo();
-    // الترتيب: الفيديو ← القيادة ← لماذا تتبرع ← تبرّع سريع ← المشاريع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← من أنشطتنا ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
+    // الترتيب: الفيديو ← الشريط المتحرك ← العد التنازلي لرمضان ← القيادة ← لماذا تتبرع ← تبرّع سريع ← المشاريع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← من أنشطتنا ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
     let a = $('.mdk-video') || earlyVideo();
+    a = tickerSection(a);
+    a = ramadanSection(a);
     a = leadersSection(a);
     a = whySection(a);
     a = quickDonate(a);
