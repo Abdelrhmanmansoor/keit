@@ -385,6 +385,8 @@
         if (!(await projectIsExactly(id, amount))) throw new Error('cart-mismatch');
       }
       if (CONFIG.directCheckout) await salla.api.cart.submit(); else location.href = '/cart';
+      // إن لم يحدث انتقال للدفع خلال ثوانٍ (بطء شبكة مثلًا) نعيد الزر لحالته حتى لا يبقى معلّقًا
+      setTimeout(() => { busy = false; if (btn) { btn.disabled = false; btn.classList.remove('is-loading'); btn.innerHTML = label; } }, 8000);
     } catch (e) {
       busy = false;
       if (btn) { btn.disabled = false; btn.classList.remove('is-loading'); btn.innerHTML = label; }
