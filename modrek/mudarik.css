@@ -245,7 +245,7 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-why__item h3{margin:0 0 6px;font-size:16.5px;font-weight:700;color:var(--mdk-ink)}
 .mdk-why__item p{margin:0;font-size:14px;line-height:1.85;color:var(--mdk-muted)}
 @media(max-width:1023px){.mdk-why{grid-template-columns:1fr}}
-@media(max-width:599px){.mdk-why__list{grid-template-columns:1fr;gap:10px}.mdk-why__lead{padding:20px}.mdk-why__lead .mdk-btn{align-self:stretch}.mdk-why__item{padding:18px}}
+@media(max-width:599px){.mdk-why__list{grid-template-columns:1fr;gap:10px}.mdk-why__lead{padding:20px}.mdk-why__lead .mdk-btn{align-self:stretch;white-space:normal;height:auto;min-height:50px}.mdk-why__item{flex-direction:row;align-items:flex-start;gap:14px;padding:16px}.mdk-why__icon{flex:none;width:42px;height:42px}.mdk-why__num{top:14px;font-size:22px}.mdk-why__item h3{padding-inline-end:30px}}
 
 /* ---------- من أنشطة الجمعية (إنستغرام) ---------- */
 .mdk-insta{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}

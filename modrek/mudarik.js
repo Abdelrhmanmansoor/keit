@@ -333,13 +333,27 @@
   }
   function impactText(a) { let t = ''; CONFIG.impact.forEach((x) => { if (a >= x[0]) t = x[1]; }); return t; }
 
+  // السلة: نقرأها بمعرّفها الحالي (details() بدون معرّف قد ترفض رغم وجود سلة)
+  async function cartItems() {
+    const api = salla.api.cart;
+    const cid = await api.getCurrentCartId();
+    if (!cid) return [];
+    const d = await api.details(cid);
+    return (d && d.data && d.data.cart && d.data.cart.items) || [];
+  }
   // تفريغ السلة قبل التبرع المباشر (يمنع دمج مبلغين لنفس المشروع)
   async function clearCart() {
     try {
-      const d = await salla.api.cart.details();
-      const items = (d && d.data && d.data.cart && d.data.cart.items) || [];
+      const items = await cartItems();
       await Promise.all(items.map((it) => salla.api.cart.deleteItem(it.id)));
     } catch (e) { /* لا توجد سلة بعد */ }
+  }
+  // التأكد أن السلة تحتوي التبرع المطلوب فقط وبالمبلغ الصحيح قبل الانتقال للدفع
+  async function cartIsExactly(id, amount) {
+    try {
+      const items = await cartItems();
+      return items.length === 1 && String(items[0].product_id) === String(id) && Math.abs(Number(items[0].total) - amount) < 0.01;
+    } catch (e) { return true; } // تعذّر التحقق: لا نوقف المتبرع
   }
   function cartError(e) {
     const r = e && e.response && e.response.data; const ce = r && r.error && r.error.cart_error;
@@ -359,8 +373,14 @@
     const label = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.classList.add('is-loading'); btn.innerHTML = '<span class="mdk-spin" aria-hidden="true"></span> جارٍ تحويلك لصفحة الدفع…'; }
     try {
+      const add = () => salla.api.cart.addItem({ id: Number(id), quantity: 1, donating_amount: amount, skip_page_options: true });
       if (CONFIG.clearCartBeforeDonate) await clearCart();
-      await salla.api.cart.addItem({ id: Number(id), quantity: 1, donating_amount: amount, skip_page_options: true });
+      await add();
+      // تحقق: مشروع واحد وبالمبلغ المختار تمامًا (وإلا نعيد المحاولة مرة)
+      if (CONFIG.clearCartBeforeDonate && !(await cartIsExactly(id, amount))) {
+        await clearCart(); await add();
+        if (!(await cartIsExactly(id, amount))) throw new Error('cart-mismatch');
+      }
       if (CONFIG.directCheckout) await salla.api.cart.submit(); else location.href = '/cart';
     } catch (e) {
       busy = false;
