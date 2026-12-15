@@ -13,7 +13,7 @@
   const CONFIG = {
     // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
     cssVersion: '11.2',
-    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@68bf4425cfb08a946f3a116874408af706d953c6/modrek/mudarik.css',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@51396004ec0cb76408a37ee436727b7fdd63a188/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
@@ -238,7 +238,8 @@
     copy(url, 'تم نسخ الرابط ✓');
   }
   function injectLD(obj) {
-    const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(obj); document.head.appendChild(s);
+    const key = obj['@type']; if ($(`script[data-mdk-ld="${key}"]`)) return;
+    const s = document.createElement('script'); s.type = 'application/ld+json'; s.dataset.mdkLd = key; s.textContent = JSON.stringify(obj); document.head.appendChild(s);
   }
 
   const I = (p, s) => `<svg width="${s || 24}" height="${s || 24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -527,11 +528,10 @@
   /* ======================= 4) الهيدر وشريط الجوال وواتساب ======================= */
   const NAV = [['مشاريعنا', '#mdk-projects'], ['عن الجمعية', '#mdk-about'], ['خدماتنا', '#mdk-services'], ['حاسبة الزكاة', '#mdk-zakat'], ['مجلس الإدارة', '#mdk-board'], ['تواصل معنا', '#mdk-banks']];
   function header() {
-    const head = $('header.store-header'); if (!head || head.dataset.mdk) return;
-    head.dataset.mdk = 1;
+    const head = $('header.store-header'); if (!head) return;
     // روابط الأقسام داخل قائمة الثيم (تظهر في الكمبيوتر وفي قائمة الجوال الجانبية)
     const ul = $('ul.main-menu', head);
-    if (ul) {
+    if (ul && !$('.mdk-menu-item', ul)) {
       const tpl = $('li.root-level', ul), tplA = tpl && $('a', tpl);
       NAV.forEach(([t, h]) => {
         const li = document.createElement('li'); li.className = (tpl ? tpl.className : 'root-level') + ' mdk-menu-item';
@@ -541,10 +541,13 @@
     }
     // زر «تبرّع الآن» في الهيدر
     const side = $('.main-nav .left-side', head);
-    if (side) side.appendChild(el(`<button type="button" class="mdk-header-cta" data-mdk-donate>تبرّع الآن</button>`));
+    if (side && !$('.mdk-header-cta', side)) side.appendChild(el(`<button type="button" class="mdk-header-cta" data-mdk-donate>تبرّع الآن</button>`));
     // تبديل الهيدر: شفاف أعلى الصفحة ← أبيض بعد النزول
-    const onScroll = () => body.classList.toggle('mdk-scrolled', window.scrollY > 40);
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    if (!window.__mdkScroll) {
+      window.__mdkScroll = true;
+      const onScroll = () => body.classList.toggle('mdk-scrolled', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
   }
   function mobileBar() {
     if ($('.mdk-mbar')) return;
@@ -674,8 +677,8 @@
 
   function projectsSection() {
     const block = $('.s-block--fixed-products'); if (!block) return null;
-    if (!block.dataset.mdk) {
-      block.dataset.mdk = 1; block.id = 'mdk-projects';
+    block.id = 'mdk-projects';
+    if (!$('.mdk-head', block)) {
       $$('.s-block__title', block).forEach((t) => t.classList.add('mdk-hidden'));
       const list = $('salla-products-list', block) || block.firstElementChild;
       list.before(el(H('مشاريعنا الخيرية', 'اختر المشروع الذي <em>يلامس قلبك</em>', 'كل مشروع بابٌ من أبواب الخير، وتبرعك يصل مباشرة لمستحقيه عبر الجمعية.')));
@@ -871,16 +874,17 @@
       const tick = () => {
         const s = Math.max(0, Math.floor((st.start - new Date()) / 1000));
         const v = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
-        Object.keys(v).forEach((k) => { const n = $(`[data-u="${k}"]`, sec); if (n) n.textContent = v[k]; });
+        // تحديث النص دون إضافة/حذف عناصر (حتى لا يُطلق مراقب الصفحة كل ثانية)
+        Object.keys(v).forEach((k) => { const n = $(`[data-u="${k}"]`, sec); if (n && n.firstChild) n.firstChild.nodeValue = v[k]; });
       };
-      tick(); setInterval(tick, 1000);
+      tick(); clearInterval(window.__mdkTick); window.__mdkTick = setInterval(tick, 1000);
     }
     return sec;
   }
 
   /* ======================= 7) الفوتر ======================= */
   function footer() {
-    const f = $('footer.store-footer'); if (!f || f.dataset.mdk) return; f.dataset.mdk = 1;
+    const f = $('footer.store-footer'); if (!f || $('.mdk-fcta', f)) return;
     const inner = $('.store-footer__inner', f);
     // دعوة ختامية فوق الفوتر
     if (inner) {
@@ -1060,19 +1064,24 @@
     return videoHero(start);
   }
 
-  function init() {
+  // يبني/يُعيد بناء كل العناصر إن لم تكن موجودة — آمن للتكرار.
+  // سلة قد تعيد رسم أجزاء من الصفحة (محرر التصميم، التنقل السريع، تحميل الكتل)
+  // فنعيد إضافة ما اختفى تلقائيًا بدل أن تختفي العناصر.
+  function ensureAll() {
     ensureCSS();
     header(); mobileBar(); whatsapp(); footer();
-    fetchDonations();
-    if (isHome) earlyVideo();
-    if (isHome) waitFor(`${CARD} .product-entry__title`, buildHome, 8000);
-    if (isHome) setTimeout(buildHome, 8000); // احتياط إن تأخرت البطاقات
-    if (isProduct) productPage();
+    if (body.classList.contains('index')) { earlyVideo(); buildHome(); projectsSection(); hideThemeDemo(); }
     if (body.classList.contains('cart')) cartPage();
-    // بطاقات تُحمَّل لاحقًا (المنتجات ذات الصلة / التصنيفات)
+    decorateCards(); fixAlts(); reveal();
+  }
+
+  function init() {
+    fetchDonations();
+    ensureAll();
+    if (isProduct) productPage();
     let t;
-    new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { decorateCards(); fixAlts(); reveal(); }, 200); })
-      .observe($('#main-content') || body, { childList: true, subtree: true });
+    new MutationObserver(() => { clearTimeout(t); t = setTimeout(ensureAll, 250); })
+      .observe(body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
