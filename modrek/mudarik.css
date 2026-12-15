@@ -31,7 +31,8 @@ body.index .s-block--best-offers,
 body.index .s-block--statistics,
 body.index .s-block--about-charity,
 body.index .s-block--logos,
-body.index .s-block--wide-banner{display:none!important}
+body.index .s-block--wide-banner,
+body.index .s-block--fixed-products .s-block__title{display:none!important}   /* «أحدث المنتجات» */
 html,body{overflow-x:clip;max-width:100%}
 html{scroll-padding-top:90px}
 .mdk-hidden{display:none!important}
