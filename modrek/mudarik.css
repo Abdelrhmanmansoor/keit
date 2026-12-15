@@ -995,3 +995,6 @@ body.mdk-has-video .mdk-video__content{padding-top:calc(var(--mdk-hh,120px) + 24
 .mdk-fcta{background:#fff!important;border:1px solid var(--mdk-line);border-bottom:0}
 .mdk-fcta .mdk-aurora,.mdk-fcta__word{display:none!important}
 .mdk-fcta h2 em{background:none!important;-webkit-background-clip:border-box!important;color:var(--mdk-green)!important}
+#main-content>section.mdk-video{padding:0!important}
+body.mdk-has-video:not(.mdk-scrolled) header.store-header :is(.bg-nav_bg,.main-menu,.main-menu li,.side-panel,.inner){background:transparent!important}
+@media(min-width:1024px){body.mdk-has-video:not(.mdk-scrolled) header.store-header .main-menu :is(a,span,i){color:#fff!important}}
