@@ -515,3 +515,22 @@ body.cart .s-cart-summary-card .s-button-primary:hover{background:var(--mdk-gree
 .mdk-video__title span{color:#BFE69A}
 /* المشاريع أوضح: إطار القسم وعنوانه */
 #mdk-projects .mdk-head .mdk-h2{font-size:clamp(26px,3.2vw,40px)}
+
+/* ---------- 24) بطاقة سلة القياسية (salla-product-card) ---------- */
+salla-product-card.mdk-card{width:auto!important}
+.mdk-card .s-product-card-image{position:relative;aspect-ratio:1/1;height:auto!important;padding:0!important;border-radius:18px!important;overflow:hidden;background:#F4F7F5}
+.mdk-card .s-product-card-image a{display:block;width:100%;height:100%}
+.mdk-card .s-product-card-image img{position:static!important;width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .7s var(--mdk-ease)}
+.mdk-card:hover .s-product-card-image img{transform:scale(1.05)}
+.mdk-card .s-product-card-wishlist-btn,
+.mdk-card salla-progress-bar,
+.mdk-card .s-product-card-donation-input,
+.mdk-card .s-product-card-content-sub,
+.mdk-card .s-product-card-content-footer{display:none!important}
+.mdk-card .s-product-card-content{display:flex;flex-direction:column;gap:12px;flex:1;padding:14px 6px 4px!important}
+.mdk-card .s-product-card-content-title,.mdk-card .s-product-card-content-title a{margin:0;font-size:16.5px!important;font-weight:700;line-height:1.55;color:var(--mdk-ink)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
+@media(max-width:599px){
+  .mdk-card .s-product-card-image{border-radius:14px!important}
+  .mdk-card .s-product-card-content{padding:10px 3px 2px!important;gap:8px}
+  .mdk-card .s-product-card-content-title,.mdk-card .s-product-card-content-title a{font-size:13.5px!important}
+}
