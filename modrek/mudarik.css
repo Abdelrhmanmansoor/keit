@@ -1,16 +1,20 @@
-/* مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — التصميم المخصّص (الإصدار 11.3 · ثيم عطاء) */
+/* مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — التصميم المخصّص (الإصدار 12 · ثيم عطاء) */
 /* الاستخدام: تصميم المتجر ← خيارات الثيم ← CSS مخصص — انسخ الملف كاملًا (Ctrl+A ثم Ctrl+C) */
 
 /* ---------- 1) المتغيرات ---------- */
 :root{
-  --mdk-css:11.3;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
-  --mdk-ink:#0B2E1D;            /* النصوص الرئيسية */
-  --mdk-green:#138A4A;          /* اللون الأساسي */
-  --mdk-green-dark:#0E6B39;
-  --mdk-mint:#EEF6F0;           /* خلفيات خفيفة جدًا */
-  --mdk-muted:#5E6E66;          /* النصوص الثانوية */
-  --mdk-line:#E3EAE5;           /* الحدود */
-  --mdk-coral:#D9643A;          /* شارة «اكتملت» */
+  --mdk-css:12;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
+  /* ألوان شعار مُدرك */
+  --mdk-green:#177740;          /* الأخضر الأساسي (من الشعار) */
+  --mdk-green-dark:#0F5A2F;
+  --mdk-lime:#77B342;           /* الأخضر الفاتح (من الشعار) */
+  --mdk-gold:#F2C626;           /* الذهبي (من الشعار) */
+  --mdk-coral:#DD6F51;          /* البرتقالي (من الشعار) — شارة «اكتملت» */
+  --mdk-ink:#14251B;            /* النصوص الرئيسية */
+  --mdk-mint:#F0F7EA;           /* خلفيات خفيفة بلون الأخضر الفاتح */
+  --mdk-gold-soft:#FFF8DC;
+  --mdk-muted:#5F6B64;          /* النصوص الثانوية */
+  --mdk-line:#E4ECDD;           /* الحدود */
   --mdk-r:16px;                 /* انحناء البطاقات */
   --mdk-r-lg:22px;
   --mdk-shadow:0 10px 30px -18px rgba(11,46,29,.35);
@@ -43,9 +47,10 @@ html.mdk-lock body{position:fixed;inset-inline:0;width:100%}
 
 /* عنوان القسم: في المنتصف بخطين جانبيين + وصف */
 .mdk-head{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:760px;margin:0 auto 40px}
-.mdk-eyebrow{font-size:13.5px;font-weight:600;color:var(--mdk-green)}
+.mdk-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#4E8A26}
+.mdk-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mdk-gold)}
 .mdk-h2{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;margin:10px 0 0;font-size:clamp(24px,3vw,36px);line-height:1.35;font-weight:700;color:var(--mdk-ink)}
-.mdk-h2::before,.mdk-h2::after{content:"";flex:1 1 40px;max-width:90px;min-width:20px;height:1.5px;background:rgba(19,138,74,.35)}
+.mdk-h2::before,.mdk-h2::after{content:"";flex:1 1 40px;max-width:90px;min-width:20px;height:2px;border-radius:2px;background:var(--mdk-lime);opacity:.55}
 .mdk-h2 em{font-style:normal;color:var(--mdk-green)}
 .mdk-lead{margin:14px auto 0;max-width:620px;font-size:clamp(14.5px,1.2vw,16.5px);line-height:1.9;color:var(--mdk-muted)}
 @media(max-width:767px){.mdk-head{margin-bottom:28px}.mdk-h2{gap:12px}.mdk-h2::before,.mdk-h2::after{max-width:40px;min-width:16px}}
@@ -54,7 +59,7 @@ html.mdk-lock body{position:fixed;inset-inline:0;width:100%}
 .mdk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
 .mdk-btn--green{background:var(--mdk-green);color:#fff!important}
 .mdk-btn--green:hover{background:var(--mdk-green-dark)}
-.mdk-btn--outline{background:#fff;color:var(--mdk-green)!important;border-color:rgba(19,138,74,.35)}
+.mdk-btn--outline{background:#fff;color:var(--mdk-green)!important;border-color:rgba(23,119,64,.35)}
 .mdk-btn--outline:hover{border-color:var(--mdk-green)}
 .mdk-btn--glass{background:rgba(255,255,255,.14);color:#fff!important;border-color:rgba(255,255,255,.45)}
 .mdk-btn--glass:hover{background:#fff;color:var(--mdk-green)!important}
@@ -118,9 +123,9 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-video__content{position:relative;z-index:2;height:100%;padding-inline:16px!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:var(--mdk-hh,120px)!important;padding-bottom:48px!important}
 .mdk-video__content>*{max-width:600px}
 .mdk-video__badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:13px;font-weight:600}
-.mdk-video__badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#8DC63F}
+.mdk-video__badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mdk-lime)}
 .mdk-video__title{margin:18px 0 12px;font-size:clamp(30px,4.2vw,56px);line-height:1.2;font-weight:700;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-.mdk-video__title span{display:block;color:#B9E58A}
+.mdk-video__title span{display:block;color:#C5E89F}
 .mdk-video__sub{margin:0 0 26px;font-size:clamp(15px,1.3vw,18px);line-height:1.9;color:rgba(255,255,255,.9)}
 .mdk-video__ctas{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:1023px){
@@ -132,17 +137,6 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
   .mdk-video{height:min(80svh,700px);min-height:480px}
   .mdk-video__ctas{width:100%}.mdk-video__ctas .mdk-btn{flex:1;padding:0 14px}
 }
-
-/* ---------- 5) القيادة الرشيدة ---------- */
-.mdk-leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.mdk-leader{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 14px 22px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r-lg);overflow:hidden}
-.mdk-leader__media{width:100%;display:flex;justify-content:center;padding-top:12px;margin-bottom:14px;border-bottom:2px solid rgba(19,138,74,.15)}
-.mdk-leader__photo{display:block;width:100%;max-width:228px;aspect-ratio:360/316;height:auto;object-fit:contain;object-position:center bottom}
-.mdk-leader__title{font-size:13.5px;font-weight:600;color:var(--mdk-muted)}
-.mdk-leader__name{margin-top:4px;font-size:16px;line-height:1.6;font-weight:700;color:var(--mdk-green)}
-.mdk-leader__role{margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--mdk-mint);font-size:12px;font-weight:600;color:var(--mdk-ink)}
-@media(max-width:1023px){.mdk-leaders{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:400px){.mdk-leader{padding:0 8px 16px}.mdk-leader__name{font-size:14px}.mdk-leader__role{font-size:11px;padding:3px 8px}}
 
 /* ---------- 6) التبرع السريع ---------- */
 .mdk-hero{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center;padding:36px 40px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r-lg)}
@@ -160,8 +154,8 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-qd__project{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:7px 12px;border:1px solid var(--mdk-line);border-radius:14px;background:#fff;color:var(--mdk-ink);font:inherit;text-align:start;cursor:pointer;transition:border-color .2s,background .2s}
 .mdk-qd__project img{flex:none;width:42px;height:42px;border-radius:10px;object-fit:cover;background:var(--mdk-mint)}
 .mdk-qd__project span{flex:1;font-size:14px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mdk-qd__project::after{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #C9D6CE;background:#fff;transition:all .2s}
-.mdk-qd__project[aria-checked="true"]{border-color:var(--mdk-green);background:#F4FAF6}
+.mdk-qd__project::after{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #CBD8C4;background:#fff;transition:all .2s}
+.mdk-qd__project[aria-checked="true"]{border-color:var(--mdk-green);background:#F3F9EE}
 .mdk-qd__project[aria-checked="true"]::after{border-color:var(--mdk-green);background:var(--mdk-green);box-shadow:inset 0 0 0 4px #fff}
 .mdk-qd__project:disabled{opacity:.5;cursor:not-allowed}
 .mdk-qd__project:disabled span::after{content:" · اكتملت";color:var(--mdk-coral);font-size:12px}
@@ -179,24 +173,24 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-qd__secure{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--mdk-muted)}
 
 /* شريط تقدّم الحملة */
-.mdk-progress__bar{height:8px;border-radius:99px;background:#E8EFEA;overflow:hidden}
-.mdk-progress__bar i{display:block;height:100%;border-radius:99px;background:var(--mdk-green)}
+.mdk-progress__bar{height:8px;border-radius:99px;background:#E9F1E2;overflow:hidden}
+.mdk-progress__bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mdk-lime),var(--mdk-green))}
 .mdk-progress__meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--mdk-muted)}
 .mdk-progress__meta b{color:var(--mdk-ink)}
 .mdk-progress.is-ended .mdk-progress__bar i{background:#9DB3A6}
 
 /* الشريط المتحرك بعد الفيديو */
-.mdk-ticker{overflow:hidden;margin-top:18px;padding:14px 0;background:var(--mdk-mint);border-block:1px solid rgba(19,138,74,.12);touch-action:pan-y}
+.mdk-ticker{overflow:hidden;margin-top:18px;padding:14px 0;background:var(--mdk-mint);border-block:1px solid rgba(23,119,64,.12);touch-action:pan-y}
 .mdk-ticker__track{display:flex;width:max-content;animation:mdkLoop 40s linear infinite}
 .mdk-ticker:hover .mdk-ticker__track{animation-play-state:paused}
 .mdk-ticker span{display:inline-flex;align-items:center;gap:22px;padding-inline-end:22px;font-size:16px;font-weight:700;color:var(--mdk-green);white-space:nowrap}
-.mdk-ticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:#E3B04B}
+.mdk-ticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mdk-gold)}
 @media(max-width:767px){.mdk-ticker{margin-top:12px;padding:11px 0}.mdk-ticker span{font-size:14px;gap:16px;padding-inline-end:16px}}
 @media(prefers-reduced-motion:reduce){.mdk-ticker__track{animation:none}}
 
 /* العد التنازلي لرمضان */
 .mdk-section--first{padding-top:40px}
-.mdk-ramadan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px;background:#fff;border:1px solid var(--mdk-line);border-inline-start:4px solid #E3B04B;border-radius:var(--mdk-r-lg);box-shadow:0 16px 40px -28px rgba(11,46,29,.3)}
+.mdk-ramadan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px;background:#fff;border:1px solid var(--mdk-line);border-inline-start:4px solid var(--mdk-gold);border-radius:var(--mdk-r-lg);box-shadow:0 16px 40px -28px rgba(11,46,29,.3)}
 .mdk-ramadan__msg{display:flex;align-items:center;gap:16px}
 .mdk-ramadan__msg svg{flex:none}
 .mdk-ramadan__msg b{display:block;font-size:19px;color:var(--mdk-ink)}
@@ -207,7 +201,7 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-count small{font-size:11.5px;color:var(--mdk-muted)}
 @media(max-width:767px){
   .mdk-section--first{padding-top:28px}
-  .mdk-ramadan{flex-direction:column;align-items:stretch;text-align:center;padding:18px;border-inline-start-width:1px;border-top:4px solid #E3B04B}
+  .mdk-ramadan{flex-direction:column;align-items:stretch;text-align:center;padding:18px;border-inline-start-width:1px;border-top:4px solid var(--mdk-gold)}
   .mdk-ramadan__msg{flex-direction:column;gap:8px}
   .mdk-count{justify-content:center}.mdk-count div{flex:1;min-width:0}
   .mdk-count b{font-size:21px}
@@ -256,8 +250,8 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-why__lead .mdk-btn{align-self:flex-start}
 .mdk-why__list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .mdk-why__item{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r-lg);transition:border-color .3s,transform .3s var(--mdk-ease)}
-.mdk-why__item:hover{border-color:rgba(19,138,74,.35);transform:translateY(-3px)}
-.mdk-why__num{position:absolute;top:18px;inset-inline-end:20px;font-size:28px;font-weight:700;line-height:1;color:rgba(19,138,74,.15)}
+.mdk-why__item:hover{border-color:rgba(23,119,64,.35);transform:translateY(-3px)}
+.mdk-why__num{position:absolute;top:18px;inset-inline-end:20px;font-size:28px;font-weight:700;line-height:1;color:rgba(23,119,64,.15)}
 .mdk-why__icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--mdk-mint);color:var(--mdk-green)}
 .mdk-why__item h3{margin:0 0 6px;font-size:16.5px;font-weight:700;color:var(--mdk-ink)}
 .mdk-why__item p{margin:0;font-size:14px;line-height:1.85;color:var(--mdk-muted)}
@@ -324,7 +318,7 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 /* ---------- 11) الأهداف ---------- */
 .mdk-goals{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0;padding:0;list-style:none;counter-reset:g}
 .mdk-goals li{counter-increment:g;display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--mdk-line);font-size:15px;line-height:1.8;color:var(--mdk-ink)}
-.mdk-goals li::before{content:counter(g,decimal-leading-zero);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(19,138,74,.4);font-size:13px;font-weight:700;color:var(--mdk-green)}
+.mdk-goals li::before{content:counter(g,decimal-leading-zero);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(23,119,64,.4);font-size:13px;font-weight:700;color:var(--mdk-green)}
 @media(max-width:767px){.mdk-goals{grid-template-columns:1fr}.mdk-goals li{font-size:14px}}
 
 /* ---------- 12) كلمة رئيس المجلس ---------- */
@@ -377,7 +371,7 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 .mdk-bank__logo img{max-width:120px;max-height:50px;object-fit:contain}
 .mdk-bank__logo img[src*="Albilad"]{width:132px;height:44px;max-width:none;max-height:none;object-fit:cover}
 .mdk-bank__iban{font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:clamp(14px,1.6vw,18px);font-weight:600;letter-spacing:1.2px;color:var(--mdk-green);text-align:left}
-.mdk-bank__copy{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid rgba(19,138,74,.3);border-radius:999px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--mdk-green);cursor:pointer}
+.mdk-bank__copy{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid rgba(23,119,64,.3);border-radius:999px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--mdk-green);cursor:pointer}
 .mdk-bank__copy:hover{background:var(--mdk-mint)}
 .mdk-contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .mdk-contact>*{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r);font-size:14px;font-weight:600;color:var(--mdk-ink);text-decoration:none;min-width:0}
@@ -395,7 +389,7 @@ header.store-header .main-nav.fixed-header .main-nav__inner{background:#fff!impo
 /* ---------- 16) الأسئلة الشائعة ---------- */
 .mdk-faq{display:grid;gap:10px;max-width:860px;margin:0 auto}
 .mdk-faq details{padding:0 20px;background:#fff;border:1px solid var(--mdk-line);border-radius:var(--mdk-r)}
-.mdk-faq details[open]{border-color:rgba(19,138,74,.35)}
+.mdk-faq details[open]{border-color:rgba(23,119,64,.35)}
 .mdk-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;list-style:none;cursor:pointer;font-size:15.5px;font-weight:600;color:var(--mdk-ink)}
 .mdk-faq summary::-webkit-details-marker{display:none}
 .mdk-faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mdk-mint);font-size:18px;color:var(--mdk-green);transition:transform .3s}
@@ -504,3 +498,20 @@ body.cart .s-cart-summary-card .s-button-primary:hover{background:var(--mdk-gree
   body.cart.mdk-has-mbar footer.store-footer{padding-bottom:110px}
   body.cart .s-cart-summary-card--mobile{box-shadow:0 -8px 24px -14px rgba(11,46,29,.3)}
 }
+
+/* ---------- 23) لمسات ألوان الشعار ---------- */
+.mdk-card-badge{color:var(--mdk-green);border:1px solid rgba(119,179,66,.35)}
+.mdk-card-badge::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:6px;border-radius:50%;background:var(--mdk-gold);vertical-align:middle}
+.mdk-card-badge.is-ended::before{background:#fff}
+.mdk-card-badge.is-ended{border-color:transparent}
+.mdk-qd__amount[aria-pressed="true"],.mdk-qd__project[aria-checked="true"]::after{background:var(--mdk-green)}
+.mdk-service__icon,.mdk-vmv__icon,.mdk-feature__icon,.mdk-why__icon{background:var(--mdk-mint);color:var(--mdk-green)}
+.mdk-why__num{color:rgba(119,179,66,.35)}
+.mdk-why__lead{border-inline-start-color:var(--mdk-lime)}
+.mdk-bank{border-top-color:var(--mdk-lime)}
+.mdk-goals li::before{border-color:var(--mdk-lime);color:var(--mdk-green)}
+.mdk-ticker{background:var(--mdk-mint);border-block-color:rgba(119,179,66,.25)}
+.mdk-video__badge::before{background:var(--mdk-gold)}
+.mdk-video__title span{color:#BFE69A}
+/* المشاريع أوضح: إطار القسم وعنوانه */
+#mdk-projects .mdk-head .mdk-h2{font-size:clamp(26px,3.2vw,40px)}
