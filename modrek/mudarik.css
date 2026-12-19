@@ -3,7 +3,7 @@
 
 /* ---------- 1) المتغيرات ---------- */
 :root{
-  --mdk-css:12.3;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
+  --mdk-css:12.4;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
   /* ألوان شعار مُدرك */
   --mdk-green:#177740;          /* الأخضر الأساسي (من الشعار) */
   --mdk-green-dark:#0F5A2F;
@@ -554,3 +554,5 @@ salla-product-card.mdk-card{width:auto!important}
 .mdk-qd__project img{width:80px;height:32px;border-radius:8px}
 body.cart .cart-item img{width:150px!important;height:60px!important;border-radius:12px!important}
 @media(max-width:480px){body.cart .cart-item img{width:110px!important;height:44px!important}}
+/* الشارة على يسار الصورة حتى لا تغطي شعار الجمعية المطبوع على صور المشاريع */
+.mdk-card-badge{inset-inline-start:auto!important;inset-inline-end:10px!important}
