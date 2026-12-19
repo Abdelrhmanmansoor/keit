@@ -9,8 +9,8 @@
   /* ======================= 1) الإعدادات ======================= */
   const CONFIG = {
     // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
-    cssVersion: '12.1',
-    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@a5cfdf150d616910bb955d030d3ba6aa3c4fac1f/modrek/mudarik.css',
+    cssVersion: '12.2',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@462b20a5e1f3ab418cdc74b719c8043c4f061de0/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
