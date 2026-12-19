@@ -1,4 +1,4 @@
-// مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — طبقة التجربة المخصّصة (الإصدار 11.3 · ثيم عطاء)
+// مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — طبقة التجربة المخصّصة (الإصدار 12 · ثيم عطاء)
 // الاستخدام: تصميم المتجر ← خيارات الثيم ← JS مخصص — انسخ الملف كاملًا (Ctrl+A ثم Ctrl+C) والصقه بدون وسم <script>
 // كل النصوص والصور والأرقام قابلة للتعديل من CONFIG بالأسفل
 ;(function () {
@@ -9,8 +9,8 @@
   /* ======================= 1) الإعدادات ======================= */
   const CONFIG = {
     // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
-    cssVersion: '11.3',
-    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@448b8d115ca3bd36a51bf7522fdaddfe37f35c66/modrek/mudarik.css',
+    cssVersion: '12',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@8ed8eb7b16fc95ebcc049a3810616cfab95de892/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
@@ -53,7 +53,6 @@
       base: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@77907e2b9b76779b5173fca30bf7e487996ec0c4/modrek/images/',
       urls: {},
       files: {
-        king: 'leader-king.webp', crownPrince: 'leader-crown-prince.webp', emir: 'leader-jazan-emir.webp', deputy: 'leader-jazan-deputy-emir.webp',
         chairman: 'chairman.webp',
         board01: 'board-01-sattam-jedah.webp', board02: 'board-02-mohammed-mujarbi.webp', board03: 'board-03-mohammed-maghfouri.webp',
         board04: 'board-04-mohammed-alsharif.webp', board05: 'board-05-mohammed-hakami.webp', board06: 'board-06-hamzah-maqri.webp',
@@ -77,12 +76,6 @@
       sub: 'جمعية مُدرك تُعنى بالتوعية الشاملة بأضرار المخدرات وسبل الوقاية منها، وتأهيل المتعافين ودمجهم في المجتمع، بإشراف رسمي من المركز الوطني لتنمية القطاع غير الربحي ووزارة الداخلية.'
     },
 
-    leaders: [
-      { k: 'king', title: 'خادم الحرمين الشريفين', name: 'الملك سلمان بن عبدالعزيز آل سعود', role: '' },
-      { k: 'crownPrince', title: 'صاحب السمو الملكي', name: 'الأمير محمد بن سلمان بن عبدالعزيز آل سعود', role: 'ولي العهد رئيس مجلس الوزراء' },
-      { k: 'emir', title: 'صاحب السمو الملكي', name: 'الأمير محمد بن عبدالعزيز بن محمد بن عبدالعزيز', role: 'أمير منطقة جازان', sm: true },
-      { k: 'deputy', title: 'صاحب السمو الملكي', name: 'الأمير ناصر بن محمد بن عبدالله بن جلوي', role: 'نائب أمير منطقة جازان', sm: true }
-    ],
 
     about: 'هي جمعية تُعنى بالتوعية الشاملة بأضرار المخدرات وسبل الوقاية منها، وتسعى إلى رفع مستوى الوعي لدى سكان منطقة جازان من خلال برامج توعوية وبرامج علاجية، وإجراء البحوث والدراسات والاستبيانات لتقصّي الأسباب التي تستطيع من خلالها المساهمة في معالجة ظاهرة المخدرات، وتقديم النصح والإرشاد للمجتمع بطرق إبداعية.',
     supervision: [
@@ -627,19 +620,6 @@
     return sec;
   }
 
-  function leadersSection(after) {
-    const cardsHTML = CONFIG.leaders.map((l) => {
-      const src = imgUrl(l.k);
-      return `<article class="mdk-leader">
-        <div class="mdk-leader__media">${src ? `<img class="mdk-leader__photo" src="${src}" alt="${esc(l.title + ' ' + l.name)}" decoding="async" data-mdk-img="">` : ''}</div>
-        <span class="mdk-leader__title">${l.title}</span><strong class="mdk-leader__name">${l.name}</strong>${l.role ? `<span class="mdk-leader__role">${l.role}</span>` : ''}
-      </article>`;
-    }).join('');
-    const sec = section('mdk-leaders', `${H('بدعم وتوجيه', 'القيادة <em>الرشيدة</em>', 'تفخر جمعية مُدرك بدعم القيادة الرشيدة وأمير منطقة جازان ونائبه، مما مكّنها من تنفيذ مشاريعها وخدمة المجتمع.')}
-      <div class="mdk-leaders mdk-reveal">${cardsHTML}</div>`);
-    after.after(sec); return sec;
-  }
-
   function whySection(after) {
     const W = CONFIG.why;
     const sec = section('mdk-why', `${H('لماذا تتبرع؟', 'عطاؤك اليوم <em>يحمي جيلًا كاملًا</em>', 'أثر تبرعك لا يتوقف عند لحظة الدفع، بل يمتد إلى حياة إنسان وأسرة ومجتمع.')}
@@ -899,7 +879,7 @@
     }
     // روابط سريعة
     const links = ($('salla-menu.footer-list', f) || {}).parentElement;
-    if (links) links.appendChild(el(`<nav class="mdk-flinks" aria-label="روابط سريعة">${[['القيادة الرشيدة', '#mdk-leaders']].concat(NAV).map(([t, h]) => `<a href="${pre}${h}">${t}</a>`).join('')}</nav>`));
+    if (links) links.appendChild(el(`<nav class="mdk-flinks" aria-label="روابط سريعة">${NAV.map(([t, h]) => `<a href="${pre}${h}">${t}</a>`).join('')}</nav>`));
     // بيانات التواصل
     const contacts = $('salla-contacts', f);
     if (contacts) contacts.after(el(`<div class="mdk-fcontact">
@@ -1043,18 +1023,18 @@
 
   /* ======================= 10) التشغيل ======================= */
   function buildHome() {
-    const main = $('#main-content'); if (!main || $('#mdk-leaders')) return;
+    const main = $('#main-content'); if (!main || $('#mdk-donate')) return;
     readCards(); hideThemeDemo();
-    // الترتيب: الفيديو ← الشريط المتحرك ← العد التنازلي لرمضان ← القيادة ← لماذا تتبرع ← تبرّع سريع ← المشاريع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← من أنشطتنا ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
+    // الترتيب: الفيديو ← الشريط المتحرك ← العد التنازلي لرمضان ← المشاريع ← تبرّع سريع ← لماذا تتبرع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← من أنشطتنا ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
     let a = $('.mdk-video') || earlyVideo();
     a = tickerSection(a);
     a = ramadanSection(a);
-    a = leadersSection(a);
-    a = whySection(a);
-    a = quickDonate(a);
+    // المشاريع أولًا (كتلة المنتجات الثابتة من الثيم تأتي هنا طبيعيًا؛ لا نحرّكها حتى لا يُعاد تحميلها)
     const projects = projectsSection();
-    if (projects) a = projects; // كتلة المنتجات الثابتة من الثيم (لا نحرّكها حتى لا يُعاد تحميلها)
+    if (projects) a = projects;
     decorateCards();
+    a = quickDonate(a);
+    a = whySection(a);
     [aboutSection, servicesSection, zakatSection, goalsSection, chairmanSection, boardSection, instagramSection, featuresSection, banksSection, paymentsSection, faqSection].forEach((fn) => { a = fn(a); });
     orgSchema(); fixAlts(); reveal();
   }
