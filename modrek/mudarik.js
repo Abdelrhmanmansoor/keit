@@ -10,7 +10,7 @@
   const CONFIG = {
     // نسخة احتياطية من ملف التصميم: تُحمَّل تلقائيًا إن لم يُحدَّث CSS المخصص مع هذا الملف
     cssVersion: '12',
-    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@8ed8eb7b16fc95ebcc049a3810616cfab95de892/modrek/mudarik.css',
+    cssFallback: 'https://cdn.jsdelivr.net/gh/Abdelrhmanmansoor/keit@873d377faa63f586546db648cc957de20678c108/modrek/mudarik.css',
     directCheckout: true,          // أزرار "تبرّع الآن" تضيف التبرع وتنقل للدفع مباشرة
     whatsapp: '966555718506',      // واتساب المتجر
     phone: '0555049932',           // هاتف الجمعية (من الملف التعريفي)
@@ -273,16 +273,20 @@
   const ended = new Set();
   const projById = (id) => CONFIG.projects.find((p) => String(p.id) === String(id));
 
-  // بطاقات منتجات ثيم عطاء
-  const CARD = 'custom-salla-product-card';
-  const cardInfo = (c) => ({
-    el: c,
-    id: (c.id || '').replace(/^product-/, ''),
-    title: $('.product-entry__title', c),
-    imgBox: $('.product-entry__image', c),
-    content: $('.content-wrap', c),
-    donation: !!$('[product-type="donating"]', c)
-  });
+  // بطاقات المنتجات: يدعم شكلي البطاقة في ثيم عطاء
+  // (custom-salla-product-card) وبطاقة سلة القياسية (salla-product-card)
+  const CARD = 'custom-salla-product-card, salla-product-card';
+  const cardInfo = (c) => {
+    const std = c.tagName === 'SALLA-PRODUCT-CARD';
+    return {
+      el: c,
+      id: (c.id || '').replace(/^product-/, ''),
+      title: std ? $('.s-product-card-content-title a', c) : $('.product-entry__title', c),
+      imgBox: $(std ? '.s-product-card-image' : '.product-entry__image', c),
+      content: $(std ? '.s-product-card-content' : '.content-wrap', c),
+      donation: std ? c.classList.contains('s-product-card-donation') : !!$('[product-type="donating"]', c)
+    };
+  };
   const cards = () => $$(CARD).map(cardInfo).filter((k) => k.id && k.title);
   const projUrl = (id) => {
     const c = cards().find((k) => k.id === String(id)); if (c) return c.title.href;
@@ -454,7 +458,7 @@
           const next = b.parentElement.querySelector('.mdk-qd__project:not([disabled])'); if (next) next.setAttribute('aria-checked', 'true');
         }
       });
-      $$(`${CARD}[id="product-${id}"]`).forEach((c) => {
+      $$(`custom-salla-product-card[id="product-${id}"], salla-product-card[id="product-${id}"]`).forEach((c) => {
         const cta = $('.mdk-card-cta', c); if (!cta || c.dataset.mdkEnded) return;
         c.dataset.mdkEnded = 1;
         const badge = $('.mdk-card-badge', c); if (badge) { badge.textContent = 'اكتملت الحملة'; badge.classList.add('is-ended'); }
