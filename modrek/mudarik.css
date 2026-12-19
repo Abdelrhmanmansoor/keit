@@ -3,7 +3,7 @@
 
 /* ---------- 1) المتغيرات ---------- */
 :root{
-  --mdk-css:12;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
+  --mdk-css:12.4;                 /* رقم إصدار التصميم (يتحقق منه ملف JS) */
   /* ألوان شعار مُدرك */
   --mdk-green:#177740;          /* الأخضر الأساسي (من الشعار) */
   --mdk-green-dark:#0F5A2F;
@@ -534,3 +534,25 @@ salla-product-card.mdk-card{width:auto!important}
   .mdk-card .s-product-card-content{padding:10px 3px 2px!important;gap:8px}
   .mdk-card .s-product-card-content-title,.mdk-card .s-product-card-content-title a{font-size:13.5px!important}
 }
+
+/* ---------- 25) صور المشاريع العريضة (1000×400) تظهر كاملة ---------- */
+#mdk-projects .s-products-list-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important}
+.mdk-card .s-product-card-image,.mdk-card .product-entry__image{flex:none!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important}
+.mdk-card .s-product-card-image a,.mdk-card .product-entry__image a{display:block;height:auto!important}
+.mdk-card .s-product-card-image img,.mdk-card .product-entry__image img{display:block;width:100%!important;height:auto!important;aspect-ratio:5/2;object-fit:cover!important;object-position:center}
+.mdk-card .s-product-card-content-title,.mdk-card .s-product-card-content-title a,.mdk-card .product-entry__title{font-size:18px!important}
+.mdk-card-cta{height:50px}
+@media(max-width:767px){
+  #mdk-projects .s-products-list-wrapper{grid-template-columns:1fr!important;gap:14px!important}
+  .mdk-card .s-product-card-content-title,.mdk-card .s-product-card-content-title a,.mdk-card .product-entry__title{font-size:16px!important}
+  .mdk-card .s-product-card-content,.mdk-card .content-wrap{padding:12px 6px 4px!important}
+  .mdk-card-cta{height:46px;font-size:15px}
+  .mdk-card-cta i{display:inline-flex}
+  .mdk-progress__meta{flex-direction:row;font-size:12px}
+}
+/* صور المشاريع المصغّرة في نافذة التبرع وصفحة السلة بنفس النسبة */
+.mdk-qd__project img{width:80px;height:32px;border-radius:8px}
+body.cart .cart-item img{width:150px!important;height:60px!important;border-radius:12px!important}
+@media(max-width:480px){body.cart .cart-item img{width:110px!important;height:44px!important}}
+/* الشارة على يسار الصورة حتى لا تغطي شعار الجمعية المطبوع على صور المشاريع */
+.mdk-card-badge{inset-inline-start:auto!important;inset-inline-end:10px!important}
