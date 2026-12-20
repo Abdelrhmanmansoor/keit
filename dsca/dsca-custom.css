@@ -53,18 +53,18 @@ body.dsca-scrolled #mainnav :where(a,i,button,span){color:var(--dsca-paper)}
   box-shadow:0 30px 60px -30px rgba(30,24,20,.35)!important;background:var(--dsca-paper)!important}
 
 /* ---------- hero video ---------- */
-#fullscreen-banner-0{border-radius:0 0 44px 44px;overflow:hidden}
-#fullscreen-banner-0 .bg__image::after{content:"";position:absolute;inset:0;pointer-events:none;
+[id^="fullscreen-banner-"]{border-radius:0 0 44px 44px;overflow:hidden}
+[id^="fullscreen-banner-"] .bg__image::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(30,24,20,.32) 0%,rgba(30,24,20,.08) 38%,rgba(30,24,20,.62) 100%)}
-#fullscreen-banner-0 .floating_text{max-width:760px;margin-inline:auto}
-#fullscreen-banner-0 .floating_text .title{font-family:var(--dsca-serif)!important;color:#fff!important;
+[id^="fullscreen-banner-"] .floating_text{max-width:760px;margin-inline:auto}
+[id^="fullscreen-banner-"] .floating_text .title{font-family:var(--dsca-serif)!important;color:#fff!important;
   font-size:clamp(38px,7vw,92px)!important;line-height:1.05;font-weight:500;text-shadow:0 2px 30px rgba(0,0,0,.25)}
-#fullscreen-banner-0 .floating_text .subtitle{color:rgba(255,255,255,.88)!important;font-weight:300;
+[id^="fullscreen-banner-"] .floating_text .subtitle{color:rgba(255,255,255,.88)!important;font-weight:300;
   font-size:clamp(15px,1.5vw,20px);letter-spacing:.02em}
-#fullscreen-banner-0 .fs_banners_btn{border-radius:99px!important;padding:0 34px!important;height:54px;display:inline-flex;align-items:center;
+[id^="fullscreen-banner-"] .fs_banners_btn{border-radius:99px!important;padding:0 34px!important;height:54px;display:inline-flex;align-items:center;
   background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:500;transition:.4s var(--dsca-ease)}
-#fullscreen-banner-0 .fs_banners_btn:hover{background:#fff!important;color:var(--dsca-cocoa)!important;transform:translateY(-3px)}
+[id^="fullscreen-banner-"] .fs_banners_btn:hover{background:#fff!important;color:var(--dsca-cocoa)!important;transform:translateY(-3px)}
 
 /* countdown pill (added by JS) */
 .dsca-count{display:inline-flex;gap:10px;direction:ltr;margin-top:22px}
@@ -147,7 +147,7 @@ custom-salla-product-card:hover .product-block__thumb img{transform:scale(1.07)}
 .dsca-rv.dsca-in{opacity:1;transform:none}
 
 @media(max-width:820px){
-  #fullscreen-banner-0{border-radius:0 0 30px 30px}
+  [id^="fullscreen-banner-"]{border-radius:0 0 30px 30px}
   .header-merged .store-header{top:8px;left:8px;right:8px}
   .dsca-count b{font-size:20px}.dsca-count div{min-width:52px}
   .store-footer::after{font-size:30vw}
@@ -402,8 +402,8 @@ custom-salla-product-card.product-block{padding:8px!important}
 .product-block .btn--add-to-cart salla-add-product-button::before,.product-block .btn--add-to-cart::before{display:none!important}
 
 /* hero: countdown on its own centred row, no overlap with the CTA */
-#fullscreen-banner-0 .floating_text .dsca-count{display:flex!important;justify-content:center;width:max-content;max-width:100%;margin:22px auto 0!important}
-#fullscreen-banner-0 .dsca-glass{display:none!important}
+[id^="fullscreen-banner-"] .floating_text .dsca-count{display:flex!important;justify-content:center;width:max-content;max-width:100%;margin:22px auto 0!important}
+[id^="fullscreen-banner-"] .dsca-glass{display:none!important}
 @media(max-width:640px){.dsca-count div{min-width:52px}.dsca-count b{font-size:20px}}
 
 /* section titles: same serif, same colour everywhere */
@@ -416,7 +416,7 @@ custom-salla-product-card.product-block{padding:8px!important}
    v6 — ideas from the refs: framed hero card, outline pill labels,
    big "about" statement (Horizon / Grow+ / Stylecraft)
    ===================================================================== */
-#fullscreen-banner-0{margin:10px clamp(8px,1.2vw,16px) 0!important;border-radius:clamp(24px,3vw,40px)!important;overflow:hidden}
+[id^="fullscreen-banner-"]{margin:10px clamp(8px,1.2vw,16px) 0!important;border-radius:clamp(24px,3vw,40px)!important;overflow:hidden}
 .h3-eyebrow{display:inline-flex!important;align-items:center;height:30px;padding:0 14px;border-radius:99px;border:1px solid rgba(59,47,40,.22);
   font-size:12px!important;letter-spacing:.06em!important;text-transform:none!important;opacity:1!important;color:var(--dsca-cocoa)!important;background:transparent}
 .h3-about .h3-wrap{display:grid;grid-template-columns:1fr 2fr;gap:clamp(18px,4vw,60px);align-items:start}

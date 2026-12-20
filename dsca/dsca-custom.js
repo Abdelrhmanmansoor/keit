@@ -27,7 +27,7 @@
 
   /* 3) عداد عروض نهاية 2026 داخل الهيرو */
   function mountCountdown() {
-    var host = $('#fullscreen-banner-0 .floating_text');
+    var host = $('[id^="fullscreen-banner-"] .floating_text');
     if (!host || $('.dsca-count', host)) return;
     if (Date.now() > OFFER_END) return;
     var box = document.createElement('div'); box.className = 'dsca-count'; host.appendChild(box);
@@ -42,7 +42,7 @@
 
   /* 4) زر إيقاف/تشغيل فيديو الهيرو + احترام تقليل الحركة */
   function mountVideoControl() {
-    var v = $('#fullscreen-banner-0 video'); if (!v || $('.dsca-vbtn')) return;
+    var v = $('[id^="fullscreen-banner-"] video'); if (!v || $('.dsca-vbtn')) return;
     var wrap = v.closest('.swiper-slide') || v.parentElement;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); }
     var b = document.createElement('button'); b.className = 'dsca-vbtn'; b.type = 'button';
@@ -81,7 +81,7 @@
   function reveal() {
     if (!io) return;
     $$('main .s-block, #dsca-products').forEach(function (s) {
-      if (s.classList.contains('dsca-rv') || s.id === 'fullscreen-banner-0') return;
+      if (s.classList.contains('dsca-rv') || /^fullscreen-banner-/.test(s.id)) return;
       s.classList.add('dsca-rv'); io.observe(s);
     });
   }
@@ -109,7 +109,7 @@
 
   /* بطاقتان زجاجيتان داخل الهيرو: عرض + منتج مختار */
   function glassCards() {
-    var slide = $('#fullscreen-banner-0 .swiper-slide'); if (!slide || $('.dsca-glass', slide)) return;
+    var slide = $('[id^="fullscreen-banner-"] .swiper-slide'); if (!slide || $('.dsca-glass', slide)) return;
     var card = $('custom-salla-product-card .product-block__thumb img'); var root = card && card.closest('custom-salla-product-card');
     var a = document.createElement('div'); a.className = 'dsca-glass a';
     a.innerHTML = '<small>عروض نهاية 2026</small><b>حتى 40%</b><small>على أزياء الشتاء</small>';
@@ -275,10 +275,11 @@
   function link(href, txt, ghost) { return '<a class="h3-link' + (ghost ? ' ghost' : '') + '" href="' + href + '">' + txt + '<i>↖</i></a>'; }
 
   function build() {
-    var main = document.querySelector('main'); if (!main || !document.querySelector('#fullscreen-banner-0')) return false; // home only
+    var main = document.querySelector('main'); if (!main || !document.querySelector('[id^="fullscreen-banner-"]')) return false; // home only
     if (document.querySelector('.h3-usp')) return true;
     if (!document.getElementById('dsca-h3-css')) { var st = document.createElement('style'); st.id = 'dsca-h3-css'; st.textContent = CSS; document.head.appendChild(st); }
-    var marquee = main.querySelector('.s-block--animated-ads') || document.querySelector('#fullscreen-banner-0');
+    var heroEl = document.querySelector('[id^="fullscreen-banner-"]'); var heroTop = heroEl; while (heroTop && heroTop.parentElement && heroTop.parentElement !== main) heroTop = heroTop.parentElement;
+    var marquee = main.querySelector('.s-block--animated-ads') || heroTop;
 
     // 1. trust strip — only features the store really shows (mada / Apple Pay, Tamara & Tabby, cashback, WhatsApp)
     var usp = el('<div class="h3-wrap h3-in"><div class="h3-usp">' +
@@ -326,7 +327,7 @@
     var pics = []; document.querySelectorAll('custom-salla-product-card .product-block__thumb img').forEach(function (i) {
       var s = i.currentSrc || i.src; if (s && pics.indexOf(s) < 0 && !/form-builder|placeholder/.test(s)) pics.push(s);
     });
-    var firstOffer = main.querySelector('[id^="best-offers"]');
+    var firstOffer = main.querySelector('[id^="best-offers"], .s-block--best-offers, .s-block--enhanced-slider, .aali-tabs-host, salla-products-slider');
     if (pics.length >= 3 && firstOffer) {
       var chips = (s2 ? [].slice.call(s2.querySelectorAll('a[href*="/c"]')) : []).filter(function (a, i, arr) { return arr.findIndex(function (b) { return b.getAttribute('href') === a.getAttribute('href'); }) === i; })
         .map(function (a) { return '<a href="' + a.getAttribute('href') + '">' + a.textContent.trim() + '</a>'; }).join('');
@@ -339,7 +340,7 @@
     }
 
     // 4. offer band with countdown, after the 2nd product slider
-    var offers = main.querySelectorAll('[id^="best-offers"]');
+    var offers = main.querySelectorAll('[id^="best-offers"], .s-block--best-offers, .s-block--enhanced-slider, .aali-tabs-host');
     var ref = offers[1] || offers[0];
     if (ref && Date.now() < END) {
       var band = sec('h3-offerwrap', '<div class="h3-offer"><div style="position:relative;z-index:1"><span class="h3-eyebrow">عروض نهاية 2026</span>' +
