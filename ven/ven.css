@@ -145,7 +145,8 @@ footer .ven-trim{--h:56px}
 /* ========== 8) بطاقة المنتج ========== */
 custom-salla-product-card.s-product-card-entry,salla-product-card.s-product-card-entry{display:flex!important;flex-direction:column;height:100%;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
 .s-product-card-entry::before,.s-product-card-entry::after,.angel-shine-obj::before,.angel-shine-obj::after{display:none!important}
-.s-product-card-entry .s-product-card-image{position:relative;aspect-ratio:3/4;height:auto!important;flex:none!important;border-radius:14px!important;overflow:hidden;background:var(--ven-soft)}
+.s-product-card-entry .s-product-card-image{position:relative;aspect-ratio:3/4;height:auto!important;flex:none!important;border-radius:14px!important;overflow:hidden!important;isolation:isolate;background:var(--ven-soft)}
+.s-product-card-entry .s-product-card-image>a{border-radius:inherit;overflow:hidden}
 .s-product-card-entry .s-product-card-image>a{display:block;width:100%;height:100%}
 .s-product-card-entry .s-product-card-image img{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;transition:transform 1s var(--ven-ease)}
 .s-product-card-entry:hover .s-product-card-image img{transform:scale(1.045)}
@@ -171,7 +172,7 @@ custom-salla-product-card.s-product-card-entry,salla-product-card.s-product-card
 .s-product-card-entry .s-product-card-price{margin:0!important;font-size:19px!important;font-weight:500!important;color:var(--ven-accent)!important}
 .s-product-card-entry .s-product-card-sale-price .s-product-card-price{color:var(--ven-sale)!important}
 .s-product-card-entry .s-product-card-price-before{margin:0!important;font-size:12.5px!important;color:var(--ven-muted)!important;text-decoration:line-through}
-.s-product-card-entry .s-product-card-content-footer{margin-top:12px!important;padding:0!important;border-radius:8px!important;background:none!important}
+.s-product-card-entry .s-product-card-content-footer{margin-top:auto!important;padding:12px 0 0!important;border-radius:8px!important;background:none!important}
 .s-product-card-entry .s-product-card-content-footer button{height:40px!important;border-radius:8px!important;background:#fff!important;border:1px solid var(--ven-ink)!important;color:var(--ven-ink)!important;font-size:14px!important;font-weight:500!important;transition:background .25s,color .25s}
 .s-product-card-entry .s-product-card-content-footer button:hover{background:var(--ven-ink)!important;color:#fff!important}
 .s-product-card-entry .s-product-card-content-footer button i,.s-product-card-entry .s-product-card-content-footer button svg{color:inherit!important;fill:currentColor!important}
@@ -244,6 +245,14 @@ footer.store-footer .footer-bottom{border-top:1px solid #262626;padding:20px 0!i
 footer.store-footer .copyrights,footer.store-footer .copyrights *{color:#BDBDBD!important;opacity:1}
 footer.store-footer .s-payments-list-item{background:#fff;border-radius:4px}
 .ven-fpromo{display:none}
+
+footer.store-footer .s-contacts-item{display:grid!important;place-items:center;width:38px;height:38px;padding:0!important;border:0!important;border-radius:50%!important;background:#fff!important;transition:background .25s}
+footer.store-footer .s-contacts-item,footer.store-footer .s-contacts-item *{color:#000!important;fill:#000!important}
+footer.store-footer .s-contacts-item:hover{background:var(--ven-accent)!important}
+footer.store-footer .s-contacts-title{font-size:17px!important;font-weight:500!important;margin-bottom:14px!important}
+footer.store-footer .footer-profile{min-width:240px}
+@media(min-width:1280px){footer.store-footer .footer-middle{display:grid!important;grid-template-columns:minmax(240px,1.3fr) repeat(3,minmax(0,1fr)) 440px;gap:36px!important}.ven-fpromo{flex:none;margin:0}}
+@media(max-width:1279px){.ven-fpromo{display:none!important}}
 @media(min-width:1024px){
   .ven-fpromo{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:0 0 500px;margin-inline-start:auto}
   .ven-fpromo a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:300px;padding:22px;border-radius:16px;overflow:hidden;text-decoration:none;text-align:center;background:#1a1a1a}
