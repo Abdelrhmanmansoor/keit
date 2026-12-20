@@ -290,18 +290,9 @@
       '</div></div>');
     after(marquee, usp);
 
-    // 1b. about statement — text taken from the store's own footer tagline
+    // 1b. about statement — the store's own tagline (as written in its footer)
     (function(){
-      var tag = '', en = '';
-      document.querySelectorAll('.store-footer :is(p,span,strong,b,h3,h4)').forEach(function(n){
-        var t = (n.textContent || '').trim();
-        if (!tag && /هوية سعودية/.test(t) && t.length < 90) tag = t;
-        if (!en && /SAUDI MADE/i.test(t) && t.length < 90) en = t;
-      });
-      if (!tag) return;
-      var parts = tag.split('.').map(function(x){return x.trim();}).filter(Boolean);
-      var html = parts.length > 1 ? parts[0] + '. <span>' + parts.slice(1).join('. ') + '.</span>' : tag;
-      var ab = sec('h3-about', '<div><span class="h3-eyebrow">عن دسكا</span></div><div><blockquote>' + html + '</blockquote>' + (en ? '<small>' + en + '</small>' : '') + '</div>');
+      var ab = sec('h3-about', '<div><span class="h3-eyebrow">عن دسكا</span></div><div><blockquote>هوية سعودية. <span>أسلوب يتجاوز المألوف.</span></blockquote></div>');
       after(usp, ab);
     })();
 
