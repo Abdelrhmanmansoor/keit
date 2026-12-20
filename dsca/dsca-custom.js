@@ -289,6 +289,21 @@
       '</div></div>');
     after(marquee, usp);
 
+    // 1b. about statement — text taken from the store's own footer tagline
+    (function(){
+      var tag = '', en = '';
+      document.querySelectorAll('.store-footer :is(p,span,strong,b,h3,h4)').forEach(function(n){
+        var t = (n.textContent || '').trim();
+        if (!tag && /هوية سعودية/.test(t) && t.length < 90) tag = t;
+        if (!en && /SAUDI MADE/i.test(t) && t.length < 90) en = t;
+      });
+      if (!tag) return;
+      var parts = tag.split('.').map(function(x){return x.trim();}).filter(Boolean);
+      var html = parts.length > 1 ? parts[0] + '. <span>' + parts.slice(1).join('. ') + '.</span>' : tag;
+      var ab = sec('h3-about', '<div><span class="h3-eyebrow">عن دسكا</span></div><div><blockquote>' + html + '</blockquote>' + (en ? '<small>' + en + '</small>' : '') + '</div>');
+      after(usp, ab);
+    })();
+
     // 2. category bento from the "shop by look" block
     var s2 = main.querySelector('.home-sec-2');
     if (s2) {

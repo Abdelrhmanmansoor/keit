@@ -411,3 +411,16 @@ custom-salla-product-card.product-block{padding:8px!important}
 .s-slider-block__display-all,.s-block .display-all{color:var(--dsca-bronze,#9A7A57)!important;font-weight:500}
 .features--title-outer>*:first-child{font-family:var(--dsca-serif)!important;font-size:clamp(26px,3.4vw,44px)!important;font-weight:500!important;line-height:1.2}
 .features--title-outer>*:not(:first-child){opacity:.65;font-weight:300}
+
+/* =====================================================================
+   v6 — ideas from the refs: framed hero card, outline pill labels,
+   big "about" statement (Horizon / Grow+ / Stylecraft)
+   ===================================================================== */
+#fullscreen-banner-0{margin:10px clamp(8px,1.2vw,16px) 0!important;border-radius:clamp(24px,3vw,40px)!important;overflow:hidden}
+.h3-eyebrow{display:inline-flex!important;align-items:center;height:30px;padding:0 14px;border-radius:99px;border:1px solid rgba(59,47,40,.22);
+  font-size:12px!important;letter-spacing:.06em!important;text-transform:none!important;opacity:1!important;color:var(--dsca-cocoa)!important;background:transparent}
+.h3-about .h3-wrap{display:grid;grid-template-columns:1fr 2fr;gap:clamp(18px,4vw,60px);align-items:start}
+.h3-about blockquote{margin:0;font-family:var(--dsca-serif);font-weight:500;font-size:clamp(24px,3.2vw,42px);line-height:1.35;color:var(--dsca-ink)}
+.h3-about blockquote span{color:var(--dsca-cocoa);opacity:.45}
+.h3-about small{display:block;margin-top:18px;font-size:12px;letter-spacing:.18em;color:var(--dsca-bronze);direction:ltr;text-align:end}
+@media(max-width:767px){.h3-about .h3-wrap{grid-template-columns:1fr}}
