@@ -2,9 +2,12 @@
 /* الاستخدام: تصميم المتجر ← خيارات الثيم ← CSS مخصص — احذف القديم والصق هذا الملف كاملًا */
 /* الخط «ثمانية» يُحمَّل من ملف JS (مضمّن وفق رخصته) */
 
+/* ڤِن 3: فحص شامل — تناسق الشبكات، القائمة الجانبية، السلة، المقاسات */
 /* ========== 1) الهوية ========== */
+/* ألوان الثيم نفسه (لازم !important لأن الثيم يعرّفها بعد ملف التخصيص) */
+:root:root{--color-primary:#0A8F8B!important;--color-primary-dark:#077370!important;--color-primary-light:#13B3AD!important;--color-primary-reverse:#E3F4F3!important;--theme-primary-color:#0A8F8B!important;--font-main:'Thmanyah Sans','PingARLT'!important;--font-secondary:'Thmanyah Sans','PingARLT'!important;--bg-color:#FFFFFF!important}
 :root{
-  --ven-css:2;
+  --ven-css:3;
   --ven-accent:#0A8F8B;
   --ven-accent-d:#077370;
   --ven-sale:#E4492E;
@@ -135,7 +138,9 @@ footer .ven-trim{--h:56px}
 
 /* ========== 7) شبكة المنتجات بدل السلايدر ========== */
 .ven-grid .s-slider-block__title,.ven-grid .s-slider-nav-arrow,.ven-grid .swiper-pagination{display:none!important}
-.ven-grid .swiper{overflow:visible!important}
+.ven-grid .swiper{overflow:visible!important;padding:0!important;margin:0!important}
+.ven-grid salla-products-slider{margin:0!important}
+.ven-grid .swiper-slide{padding:0!important}
 .ven-grid .swiper-wrapper{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;transform:none!important;width:auto!important;height:auto!important}
 .ven-grid .swiper-slide{width:auto!important;margin:0!important;height:auto!important}
 .ven-grid .swiper-slide:nth-child(n+9),.ven-grid .swiper-slide-duplicate{display:none!important}
@@ -155,7 +160,9 @@ custom-salla-product-card.s-product-card-entry,salla-product-card.s-product-card
 .s-product-card-entry .s-product-card-actions button{width:36px!important;height:36px!important;border-radius:50%!important;background:#fff!important;border:0!important;color:var(--ven-ink)!important;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
 .s-product-card-entry .s-product-card-actions button:hover{background:var(--ven-ink)!important;color:#fff!important}
 .s-product-card-entry .btn--wishlist.added button,.s-product-card-entry .btn--wishlist.favorited button{color:var(--ven-sale)!important}
-@media(hover:none){.s-product-card-entry .s-product-card-actions .angel-quick-view-btn{display:none}}
+.s-product-card-entry .s-product-card-actions .angel-quick-view-btn{opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.s-product-card-entry:hover .s-product-card-actions .angel-quick-view-btn{opacity:1;transform:none}
+@media(hover:none),(max-width:767px){.s-product-card-entry .s-product-card-actions .angel-quick-view-btn{display:none!important}}
 .ven-badges{position:absolute;z-index:2;top:12px;right:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
 [dir=ltr] .ven-badges{right:auto;left:12px}
 .ven-badges span{padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.2;color:#fff;background:var(--ven-sale)}
@@ -314,3 +321,82 @@ body.product-single .ven-wa{bottom:120px}
   body.product-single .ven-dock,body.cart .ven-dock{display:none}
   body.product-single.ven-has-dock,body.cart.ven-has-dock{padding-bottom:0}
 }
+
+/* ========== 16) شبكة صفحات الأقسام والبحث ========== */
+.s-products-list-wrapper,.s-products-list-vertical-cards{gap:40px 20px!important}
+@media(max-width:767px){.s-products-list-wrapper,.s-products-list-vertical-cards{gap:28px 12px!important}}
+
+/* ========== 17) عنوان الصفحات الداخلية (في المنتصف) ========== */
+.app-inner>.nav-header.bg-gray-100,.app-inner>div.nav-header{background:#fff!important;padding:40px 16px 8px!important}
+.app-inner>.nav-header .nav-title,.app-inner>.nav-header .nav-title>div,.app-inner>.nav-header .nav-title>div>div{justify-content:center!important;align-items:center!important;text-align:center}
+.app-inner>.nav-header h1{margin:0 0 8px!important;font-size:clamp(26px,3vw,38px)!important;font-weight:500!important;color:var(--ven-ink)!important}
+.app-inner>.nav-header h1 .items-count{display:block;margin-top:4px;font-size:14px;font-weight:400;opacity:1;color:var(--ven-muted)}
+.app-inner>.nav-header .breadcrumbs{display:flex;justify-content:center}
+.app-inner>.nav-header .breadcrumbs,.app-inner>.nav-header .breadcrumbs *{font-size:13px!important;color:var(--ven-muted)!important}
+
+/* ========== 18) المقاسات والخيارات ========== */
+.s-product-options-grid-mode{gap:8px!important}
+.s-product-options-grid-mode label{margin:0!important}
+.s-product-options-grid-mode-span{display:flex!important;align-items:center;justify-content:center;min-width:52px;height:42px;padding:0 12px!important;border:1px solid #D9D9D9!important;border-radius:8px!important;background:#fff!important;color:var(--ven-ink)!important;font-size:15px;font-weight:500;transition:border-color .2s,background .2s}
+.s-product-options-grid-mode label:hover .s-product-options-grid-mode-span{border-color:var(--ven-ink)!important}
+.s-product-options-grid-mode input:checked+.s-product-options-grid-mode-span{background:var(--ven-ink)!important;border-color:var(--ven-ink)!important;color:#fff!important}
+.s-product-options-grid-mode input:disabled+.s-product-options-grid-mode-span{opacity:.4;text-decoration:line-through}
+.s-product-options-option-label b{font-size:15px;font-weight:500}
+.s-product-options-option-label small{color:var(--ven-muted)}
+.btn-tab{border-radius:8px!important;border:1px solid var(--ven-line)!important;background:#fff!important;color:var(--ven-ink)!important;font-weight:500}
+.btn-tab:hover{border-color:var(--ven-ink)!important}
+.s-fast-checkout-button,.s-fast-checkout-button.outline{border-radius:8px!important;border-color:var(--ven-ink)!important;color:var(--ven-ink)!important}
+
+/* ========== 19) السلة ========== */
+body.cart .app-inner>.container{max-width:1180px}
+body.cart section.cart-item{padding:18px!important;margin-bottom:14px!important;background:#fff!important;border:1px solid var(--ven-line)!important;border-radius:16px!important;box-shadow:none!important}
+body.cart section.cart-item img{width:96px!important;height:128px!important;border:0!important;border-radius:12px!important;object-fit:cover!important;background:var(--ven-soft)}
+body.cart section.cart-item h2 a{font-size:16px!important;font-weight:500!important;line-height:1.5;color:var(--ven-ink)!important}
+body.cart section.cart-item .offer-wrapper{display:flex;align-items:center;gap:8px;margin-top:4px}
+body.cart section.cart-item .item-price,body.cart section.cart-item #has_discount{font-size:16px!important;font-weight:500;color:var(--ven-sale)!important}
+body.cart section.cart-item .item-original-price,body.cart section.cart-item #original_price{font-size:13px!important;color:var(--ven-muted)!important}
+body.cart section.cart-item .center-between.border-t{border-color:var(--ven-line)!important;margin-top:6px}
+body.cart section.cart-item .item-total{font-size:17px!important;font-weight:500!important;color:var(--ven-ink)!important}
+body.cart section.cart-item .text-primary{color:var(--ven-ink)!important}
+body.cart section.cart-item .btn--delete button,body.cart section.cart-item .btn--delete{background:none!important;border:0!important;color:var(--ven-sale)!important;font-size:13px!important}
+body.cart section.cart-item .btn--wishlist button,body.cart section.cart-item .btn--wishlist{background:none!important;border:0!important;color:var(--ven-muted)!important;font-size:13px!important}
+salla-quantity-input .s-quantity-input-container{height:42px!important;border:0!important;border-radius:8px!important;background:var(--ven-soft)!important;overflow:hidden}
+salla-quantity-input .s-quantity-input-input{background:transparent!important;border:0!important;font-weight:500}
+salla-quantity-input .s-quantity-input-button{background:transparent!important;color:var(--ven-ink)!important}
+salla-quantity-input .s-quantity-input-button:hover{background:#E8E8E8!important}
+.s-cart-summary-card--mobile{border-radius:20px 20px 0 0!important;box-shadow:0 -14px 40px -20px rgba(0,0,0,.35)!important;border-top:1px solid var(--ven-line)}
+.s-cart-summary-card .s-button-primary,.s-cart-summary-card button.s-button-solid{height:52px!important;border-radius:8px!important;font-size:16px!important;font-weight:500!important}
+.s-cart-summary-card--desktop,body.cart .s-cart-summary-card{border-radius:16px!important}
+body.cart .ven-wa{display:none!important}
+
+/* ========== 20) القائمة الجانبية (جوال) ========== */
+.mm-ocd{--mm-ocd-width:88%;--mm-ocd-max-width:380px}
+.mm-ocd__backdrop{background:rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#mobile-menu{background:#fff!important;--mm-spn-item-height:56px;--mm-spn-item-indent:20px;--mm-spn-line-height:24px;--mm-color-border:var(--ven-line)}
+#mobile-menu li.mobile-menu-slider.ven-hidden{display:none!important}
+#mobile-menu .close-mobile-menu{top:14px!important;width:40px;height:40px;border-radius:8px;background:var(--ven-soft)!important;color:var(--ven-ink)!important;font-size:16px;display:grid;place-items:center}
+#mobile-menu ul{font-family:var(--ven-font)!important}
+#mobile-menu ul::before{font-size:15px!important;font-weight:500!important;color:var(--ven-ink)!important;opacity:1!important}
+#mobile-menu li{font-size:16px!important;font-weight:500!important;color:var(--ven-ink)!important}
+#mobile-menu li::after{border-color:var(--ven-line)!important;margin-inline:20px!important}
+#mobile-menu .sidemenu-link{display:flex!important;align-items:center;gap:14px;padding:10px 20px!important;color:var(--ven-ink)!important}
+#mobile-menu .sidemenu-link .menu_title{font-size:16px!important;font-weight:500!important;color:inherit!important}
+#mobile-menu .sidemenu-link.is-sale{color:var(--ven-sale)!important}
+.ven-mm-thumb{flex:none;width:42px;height:42px;border-radius:10px;object-fit:cover;object-position:50% 20%;background:var(--ven-soft)}
+#mobile-menu li.links>span,#mobile-menu li.social>span{display:flex;align-items:center;gap:12px;padding:16px 20px!important;font-size:15px;font-weight:500;color:var(--ven-ink)}
+#mobile-menu li.links>span i,#mobile-menu li.social>span i{display:grid;place-items:center;width:42px;height:42px;margin:0!important;border-radius:10px;background:var(--ven-soft);font-size:17px}
+#mobile-menu .links-menu .footer-title,#mobile-menu .links-menu .menu-list>p{display:none!important}
+#mobile-menu .links-menu .footer-list a{display:flex!important;align-items:center;min-height:52px;margin:0!important;padding:0 20px!important;border-bottom:1px solid var(--ven-line);font-size:15px!important;font-weight:400;line-height:1.4!important;color:var(--ven-ink)!important}
+#mobile-menu .social-menu .s-contacts-list{display:flex;flex-direction:column;gap:0;padding:0!important}
+#mobile-menu .social-menu .s-contacts-item{display:flex!important;align-items:center;gap:12px;min-height:56px;padding:0 20px!important;border-bottom:1px solid var(--ven-line);background:none!important;border-radius:0!important;color:var(--ven-ink)!important;font-size:15px;direction:ltr;justify-content:flex-end}
+#mobile-menu .social-menu .s-contacts-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ven-soft)}
+.ven-mm-top{padding:6px 20px 10px!important}
+.ven-mm-top::after,.ven-mm-foot::after{display:none!important}
+.ven-mm-search{display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;padding:0 16px;border:0;border-radius:8px;background:var(--ven-soft);color:var(--ven-muted);font-size:15px;font-weight:400}
+.ven-mm-search svg{color:var(--ven-ink)}
+.ven-mm-foot{padding:22px 20px 28px!important;font-weight:400!important}
+.ven-mm-foot__btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ven-mm-foot__btns a,.ven-mm-foot__btns button{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:1px solid var(--ven-line);border-radius:8px;background:#fff;font-size:14.5px;font-weight:500;color:var(--ven-ink)!important;text-decoration:none}
+.ven-mm-foot__btns .is-wa{grid-column:span 2;border-color:#BFE9CF;background:#F0FBF4;color:#127A3E!important}
+.ven-mm-foot__social{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.ven-mm-foot__social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ven-ink);color:#fff!important}
