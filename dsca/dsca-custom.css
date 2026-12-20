@@ -487,3 +487,4 @@ html{overflow-x:clip}
   .product-block .btn--add-to-cart .s-button-element::after{display:none!important}
   .product-block .btn--add-to-cart .s-button-element{justify-content:center!important;padding:0 10px!important}
 }
+.dsca-stk{display:none!important}

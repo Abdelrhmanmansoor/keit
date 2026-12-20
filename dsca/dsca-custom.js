@@ -155,7 +155,7 @@
     });
   }
 
-  function run() { community(); stickers(); } /* hero glass cards removed: keep the hero clean */
+  function run() { community(); } /* hero glass cards removed: keep the hero clean */
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); setTimeout(run, 3500); });
   if (document.readyState === 'complete') { run(); setTimeout(run, 1500); setTimeout(run, 3500); }
 })();
