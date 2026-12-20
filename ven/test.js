@@ -237,6 +237,8 @@
     return c ? num(txt(c)) : 0;
   }
   function dock() {
+    var hc = $('header .s-cart-summary-count');
+    if (hc) { var z = cartCount() === 0; if (hc.classList.contains('ven-zero') !== z) hc.classList.toggle('ven-zero', z); }
     if (!CONFIG.dock || !d.body) return;
     var k = d.getElementById('ven-dock');
     if (!k) {
