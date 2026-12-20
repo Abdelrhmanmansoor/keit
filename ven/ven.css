@@ -273,7 +273,7 @@ body.product-single .main-content h1{font-size:clamp(24px,2.4vw,32px)!important;
 body.product-single .main-content .total-price{font-size:30px!important;font-weight:500!important;color:var(--ven-accent)!important}
 body.product-single .main-content .price_is_on_sale .total-price{color:var(--ven-sale)!important}
 body.product-single .main-content .before-price{font-size:15px!important;color:var(--ven-muted)!important}
-.ven-pbadge{display:inline-block;margin-inline-start:10px;padding:5px 10px;border-radius:8px;background:var(--ven-sale);color:#fff;font-size:12px;font-weight:700;vertical-align:6px}
+.ven-pbadge{display:inline-block;align-self:flex-start;width:max-content;margin-inline-start:10px;padding:5px 10px;border-radius:8px;background:var(--ven-sale);color:#fff;font-size:12px;font-weight:700;vertical-align:6px}
 body.product-single .tab-trigger{border-radius:8px!important;background:#fff!important;color:var(--ven-ink)!important;border:1px solid var(--ven-line)!important;padding:8px 16px!important;font-weight:500}
 body.product-single .tab-trigger.is-active{background:var(--ven-ink)!important;border-color:var(--ven-ink)!important;color:#fff!important}
 body.product-single .tabs-wrapper,body.product-single .details{border-radius:12px!important;border:1px solid var(--ven-line)!important;background:#fff!important}
