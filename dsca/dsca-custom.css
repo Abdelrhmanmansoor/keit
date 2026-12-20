@@ -488,3 +488,11 @@ html{overflow-x:clip}
   .product-block .btn--add-to-cart .s-button-element{justify-content:center!important;padding:0 10px!important}
 }
 .dsca-stk{display:none!important}
+
+/* product tabs (new Aali "aali-products-tabs"): quiet pill row */
+.aali-products-tabs .tabs{display:flex!important;gap:8px;overflow-x:auto;justify-content:center;flex-wrap:nowrap;padding:4px 2px 18px;scrollbar-width:none;border:0!important}
+.aali-products-tabs .tabs::-webkit-scrollbar{display:none}
+.aali-products-tabs .tab-trigger{border-radius:99px!important;height:42px!important;padding:0 20px!important;border:1px solid rgba(59,47,40,.16)!important;
+  background:var(--dsca-card,#fff)!important;color:var(--dsca-ink)!important;white-space:nowrap;font-weight:500!important;box-shadow:none!important}
+.aali-products-tabs .tab-trigger.is-active{background:var(--dsca-ink)!important;color:var(--dsca-paper)!important;border-color:var(--dsca-ink)!important}
+@media(max-width:767px){.aali-products-tabs .tabs{justify-content:flex-start;margin-inline:-16px;padding-inline:16px}.aali-products-tabs .tab-trigger{height:38px!important;padding:0 16px!important;font-size:13px}}
