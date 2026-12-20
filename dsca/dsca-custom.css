@@ -501,3 +501,8 @@ html{overflow-x:clip}
 .store-header{background:transparent!important;box-shadow:none!important}
 html:not(.dark) body,html:not(.dark) .app-inner{background:var(--dsca-ivory,#F6F1E9)!important}
 body.product-single .container--breadcrumbs,body .container--breadcrumbs{padding-top:18px!important}
+
+/* new Aali product gallery: 4:5 photo from the top, no empty band */
+.pp-gallery .swiper-wrapper{height:auto!important;align-items:flex-start}
+.pp-gallery .homeslider__slide{aspect-ratio:4/5!important;height:auto!important;max-height:80vh;border-radius:30px;overflow:hidden;background:#fff!important}
+.pp-gallery .pp-gallery__img{object-fit:cover!important;width:100%!important;height:100%!important}
