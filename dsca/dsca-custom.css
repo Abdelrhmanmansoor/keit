@@ -496,3 +496,8 @@ html{overflow-x:clip}
   background:var(--dsca-card,#fff)!important;color:var(--dsca-ink)!important;white-space:nowrap;font-weight:500!important;box-shadow:none!important}
 .aali-products-tabs .tab-trigger.is-active{background:var(--dsca-ink)!important;color:var(--dsca-paper)!important;border-color:var(--dsca-ink)!important}
 @media(max-width:767px){.aali-products-tabs .tabs{justify-content:flex-start;margin-inline:-16px;padding-inline:16px}.aali-products-tabs .tab-trigger{height:38px!important;padding:0 16px!important;font-size:13px}}
+
+/* inner pages: header band follows the page colour (theme paints it brown) */
+.store-header{background:transparent!important;box-shadow:none!important}
+html:not(.dark) body,html:not(.dark) .app-inner{background:var(--dsca-ivory,#F6F1E9)!important}
+body.product-single .container--breadcrumbs,body .container--breadcrumbs{padding-top:18px!important}
