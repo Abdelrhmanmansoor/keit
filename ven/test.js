@@ -145,6 +145,50 @@
     inner.appendChild(n);
   }
 
+  // ---------- قصّ الفراغ حول الشعار تلقائيًا (أي شعار ترفعيه) ----------
+  var trimBusy = {};
+  function trimLogo() {
+    $$('header .navbar-brand img, footer .logo-footer img, footer .footer-profile img').forEach(function (img) {
+      var a = img.parentNode, src = img.currentSrc || img.src;
+      if (!src || !a || a.getAttribute('data-ven-trim') === src) return;
+      var key = 'venTrim:' + src, box = null;
+      try { box = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+      function apply(b) {
+        if (!b || b.w < 10) return;
+        a.classList.add('ven-trim');
+        a.style.setProperty('--ar', (b.w / b.h).toFixed(4));
+        a.style.setProperty('--sh', (b.N / b.h).toFixed(4));
+        a.style.setProperty('--sx', (b.x / b.h).toFixed(4));
+        a.style.setProperty('--sy', (b.y / b.h).toFixed(4));
+        a.setAttribute('data-ven-trim', src);
+      }
+      if (box) return apply(box);
+      if (trimBusy[src] || !window.fetch || !window.createImageBitmap) return;
+      trimBusy[src] = 1;
+      fetch(src, { mode: 'cors' }).then(function (r) { return r.blob(); }).then(createImageBitmap).then(function (bm) {
+        var W = bm.width, H = bm.height, sc = Math.min(1, 300 / Math.max(W, H));
+        var w = Math.round(W * sc), h = Math.round(H * sc), c = d.createElement('canvas');
+        c.width = w; c.height = h;
+        var x = c.getContext('2d'); x.drawImage(bm, 0, 0, w, h);
+        var px = x.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) {
+          var k = (yy * w + xx) * 4;
+          if (px[k + 3] > 24 && !(px[k] > 238 && px[k + 1] > 238 && px[k + 2] > 238)) {
+            if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
+          }
+        }
+        if (x1 < 0) return;
+        var pad = Math.round(Math.max(w, h) * 0.02);
+        x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+        if ((x1 - x0) / w > 0.9 && (y1 - y0) / h > 0.9) return; // لا يوجد فراغ يستحق القص
+        var b = { x: x0 / sc, y: y0 / sc, w: (x1 - x0 + 1) / sc, h: (y1 - y0 + 1) / sc, N: H };
+        try { localStorage.setItem(key, JSON.stringify(b)); } catch (e) {}
+        apply(b);
+        schedule();
+      }).catch(function () {});
+    });
+  }
+
   // ---------- شرائح الأقسام (جوال) ----------
   function chips() {
     if (!body('index') || d.getElementById('ven-chips')) return;
@@ -295,7 +339,7 @@
   // ---------- التشغيل ----------
   function safe(f) { try { f(); } catch (e) { if (window.console) console.warn('[VEN]', f.name, e); } }
   function ensureAll() {
-    [ensureCSS, announce, header, chips, usp, heads, cards, product, dock, waBtn, reveal].forEach(safe);
+    [ensureCSS, announce, header, trimLogo, chips, usp, heads, cards, product, dock, waBtn, reveal].forEach(safe);
   }
   var t = 0;
   function schedule() { clearTimeout(t); t = setTimeout(ensureAll, 200); }

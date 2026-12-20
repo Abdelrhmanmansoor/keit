@@ -61,8 +61,12 @@ header.store-header .header-inner{background:rgba(255,255,255,.88)!important;-we
 header.store-header .main-nav-container{box-shadow:none!important}
 header.store-header .header-container{min-height:72px;display:flex;align-items:center}
 header.store-header .header-container>div{width:100%}
-header.store-header .navbar-brand img{height:64px!important;max-height:none!important;width:auto!important;max-width:none!important;margin:-8px 0;transition:transform .3s}
-header.store-header .navbar-brand:hover img{transform:scale(1.04)}
+header.store-header .navbar-brand img{transition:opacity .3s}
+/* قصّ فراغ الشعار (JS يحسب الأبعاد) */
+.ven-trim{--h:46px;display:block!important;position:relative!important;overflow:hidden!important;height:var(--h)!important;width:calc(var(--h)*var(--ar))!important;padding:0!important}
+.ven-trim img{position:absolute!important;max-width:none!important;max-height:none!important;height:calc(var(--h)*var(--sh))!important;width:auto!important;left:calc(var(--h)*var(--sx)*-1)!important;top:calc(var(--h)*var(--sy)*-1)!important;margin:0!important;transform:none!important}
+footer .ven-trim{--h:60px}
+@media(max-width:640px){header .ven-trim{--h:40px}}
 header.store-header .s-cart-summary-count.ven-zero{display:none!important}
 /* أزرار الأيقونات: دوائر موحّدة */
 header.store-header .search-btn,
