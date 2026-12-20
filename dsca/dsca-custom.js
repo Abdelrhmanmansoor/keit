@@ -157,7 +157,7 @@
 
   function run() { community(); stickers(); } /* hero glass cards removed: keep the hero clean */
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); setTimeout(run, 3500); });
-  if (document.readyState === 'complete') run();
+  if (document.readyState === 'complete') { run(); setTimeout(run, 1500); setTimeout(run, 3500); }
 })();
 
 /* =====================================================================
@@ -185,7 +185,7 @@
     } catch (e) { /* never break the store */ }
   }
   window.addEventListener('load', function () { pdp(); setTimeout(pdp, 1500); setTimeout(pdp, 3500); });
-  if (document.readyState === 'complete') pdp();
+  if (document.readyState === 'complete') { pdp(); setTimeout(pdp, 1500); setTimeout(pdp, 3500); }
 })();
 /* =====================================================================
    DSCA HOME v3 — extra home sections (built from the store's own data)
