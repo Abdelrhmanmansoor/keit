@@ -550,3 +550,7 @@ body.header-merged.index:not(.dsca-scrolled) #mainnav :is(.s-cart-summary-count,
   .product-block .btn--add-to-cart .s-button-element::after{display:grid!important;width:30px!important;height:30px!important}
   .product-block .price-wrapper .text-lg,.product-block .price-wrapper h4{font-size:15px!important}
 }
+/* wishlist link was caught by the count-badge rule (brown/white box) */
+#mainnav a.header-wishlist-count,body.header-merged.index:not(.dsca-scrolled) #mainnav a.header-wishlist-count{background:transparent!important;min-width:0;height:auto}
+#mainnav .main-logo{max-height:40px!important}
+@media(max-width:767px){#mainnav .main-logo{max-height:32px!important}}
