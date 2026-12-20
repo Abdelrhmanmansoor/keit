@@ -503,7 +503,8 @@
       var used = {};
       links.forEach(function (a) {
         var id = catId(a.getAttribute('href')), list = catData[id] || [];
-        var p = list.filter(function (x) { return !used[x.i]; })[0] || list[0];
+        var p = list.filter(function (x) { return !used[x.i]; })[0];
+        if (!p) Object.keys(catData).forEach(function (k) { (catData[k] || []).forEach(function (x) { if (!p && !used[x.i]) p = x; }); });
         if (!p || $('.ven-mm-thumb', a)) return;
         used[p.i] = 1;
         var im = el('img', 'ven-mm-thumb'); im.src = p.i; im.alt = ''; im.loading = 'lazy';

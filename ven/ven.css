@@ -400,3 +400,10 @@ body.cart .ven-wa{display:none!important}
 .ven-mm-foot__btns .is-wa{grid-column:span 2;border-color:#BFE9CF;background:#F0FBF4;color:#127A3E!important}
 .ven-mm-foot__social{display:flex;justify-content:center;gap:10px;margin-top:18px}
 .ven-mm-foot__social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ven-ink);color:#fff!important}
+#mobile-menu .ven-mm-top::before,#mobile-menu .ven-mm-foot::before,#mobile-menu .ven-mm-top::after,#mobile-menu .ven-mm-foot::after{display:none!important}
+#mobile-menu .ven-mm-foot a,#mobile-menu .ven-mm-foot button{padding:0 12px!important}
+#mobile-menu .ven-mm-foot__social a{flex:none!important;width:40px!important;height:40px!important;padding:0!important}
+#mobile-menu li:not(.ven-mm-top):not(.ven-mm-foot):not(.mobile-menu-slider){border-bottom:1px solid var(--ven-line)}
+#mobile-menu li::after{display:none!important}
+#mobile-menu ul,#mobile-menu{scrollbar-width:thin;scrollbar-color:#D6D6D6 transparent}
+#mobile-menu ul::-webkit-scrollbar{width:4px}#mobile-menu ul::-webkit-scrollbar-thumb{background:#D6D6D6;border-radius:4px}
