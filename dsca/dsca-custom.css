@@ -424,3 +424,66 @@ custom-salla-product-card.product-block{padding:8px!important}
 .h3-about blockquote span{color:var(--dsca-cocoa);opacity:.45}
 .h3-about small{display:block;margin-top:18px;font-size:12px;letter-spacing:.18em;color:var(--dsca-bronze);direction:ltr;text-align:end}
 @media(max-width:767px){.h3-about .h3-wrap{grid-template-columns:1fr}}
+/* =====================================================================
+   v7 — QA pass from live screenshots (header fit, mobile cards,
+   features, testimonials). Last block: wins over everything above.
+   ===================================================================== */
+/* header: floats inside the hero frame with a real gap under the bar */
+#mainnav{margin:10px auto 0!important;width:calc(100% - 2 * (clamp(8px,1.2vw,16px) + 14px))!important;max-width:1240px;border-radius:99px!important}
+#mainnav.fixed-header,#mainnav.fixed-pinned.animated{left:0!important;right:0!important}
+#mainnav .inner{height:66px!important;min-height:0!important;padding-block:0!important;display:flex;align-items:center}
+#mainnav .main-logo{max-height:38px!important;width:auto}
+@media(max-width:767px){
+  #mainnav{width:calc(100% - 24px)!important;margin-top:8px!important}
+  #mainnav .inner{height:56px!important;padding-inline:14px!important}
+  #mainnav .main-logo{max-height:30px!important}
+}
+
+/* product card on phones: compact price, button never leaves the card */
+.product-block__info,.product-block .product-block-outer{min-width:0;box-sizing:border-box}
+.product-block .price-wrapper{height:auto!important;min-height:0!important;align-self:flex-start;flex-wrap:wrap;row-gap:2px}
+@media(max-width:640px){
+  custom-salla-product-card.product-block{padding:6px!important;border-radius:22px!important}
+  .product-block__thumb{border-radius:16px!important}
+  .product-block .product-title .title{font-size:13px;line-height:1.5}
+  .product-block .price-wrapper{padding:5px 12px!important;gap:6px!important}
+  .product-block .price-wrapper .text-lg,.product-block .price-wrapper h4{font-size:15px!important}
+  .product-block .price-wrapper .before-price{font-size:11.5px!important}
+  .product-block .btn--add-to-cart,.product-block .btn--add-to-cart *{max-width:100%;box-sizing:border-box}
+  .product-block .btn--add-to-cart .s-button-element{height:40px!important;padding:0 4px 0 12px!important;font-size:12.5px!important;gap:6px}
+  [dir=rtl] .product-block .btn--add-to-cart .s-button-element{padding:0 12px 0 4px!important}
+  .product-block .btn--add-to-cart .s-button-element::after{width:30px!important;height:30px!important;font-size:14px!important}
+  .product-block .btn--add-to-cart .s-button-text{font-size:12.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* features: one clean row per item on phones (no orphan card) */
+@media(max-width:767px){
+  .s-block--features .grid.grid-cols-2{grid-template-columns:1fr!important;gap:10px!important}
+  .s-block--features__item{display:grid!important;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;text-align:start!important;padding:16px 18px!important;border-radius:22px!important}
+  .s-block--features__item .feature-icon{grid-row:span 2;width:52px!important;height:52px!important;margin:0!important;display:grid;place-items:center}
+  .s-block--features__item h4,.s-block--features__item p{margin:0!important;text-align:start!important}
+  .s-block--features__item p{font-size:13px}
+}
+
+/* testimonials: no empty avatar box, quote-led cards, bronze stars */
+#s-block-14 .special-testimonial_avatar:empty{display:none!important}
+#s-block-14 .special-testimonial{background:var(--dsca-card,#fff)!important;border:1px solid var(--lx-line)!important;border-radius:24px!important;box-shadow:none!important}
+#s-block-14 .special-testimonial__inner{justify-content:flex-start!important;padding:18px 20px!important}
+#s-block-14 .special-testimonial__text{width:100%!important;text-align:start!important;padding:0!important}
+#s-block-14 .special-testimonial__text_up{flex-direction:row!important;justify-content:space-between!important;align-items:center!important;margin-bottom:8px}
+#s-block-14 .special-testimonial__info p{font-size:13px!important;color:var(--dsca-cocoa)!important;opacity:.75}
+#s-block-14 salla-rating-stars *{color:#B08D57!important}
+#s-block-14 salla-rating-stars svg,#s-block-14 salla-rating-stars path{fill:#B08D57!important}
+#s-block-14 .special-testimonial__text p:not(.font-bold),#s-block-14 .special-testimonial__text_down{font-family:var(--dsca-serif);font-size:16px!important;line-height:1.7;color:var(--dsca-ink)!important;text-align:start!important}
+#s-block-14 .block__title h2{font-family:var(--dsca-serif)!important;font-weight:500!important;font-size:clamp(26px,3.4vw,44px)!important;color:var(--dsca-ink)!important}
+
+/* trust strip on phones: icon back, tighter type */
+@media(max-width:860px){.h3-usp b{display:grid!important;width:32px!important;height:32px!important;border-radius:10px!important;font-size:14px}.h3-usp div{align-items:flex-start}}
+/* v7b — page never scrolls sideways; no fade-in delays; phone CTA fits */
+html{overflow-x:clip}
+.s-block--animated-ads{overflow:hidden!important}
+.dsca-rv,.h3-in{opacity:1!important;transform:none!important;transition:none!important}
+@media(max-width:400px){
+  .product-block .btn--add-to-cart .s-button-element::after{display:none!important}
+  .product-block .btn--add-to-cart .s-button-element{justify-content:center!important;padding:0 10px!important}
+}

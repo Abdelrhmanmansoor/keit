@@ -282,7 +282,7 @@
 
     // 1. trust strip — only features the store really shows (mada / Apple Pay, Tamara & Tabby, cashback, WhatsApp)
     var usp = el('<div class="h3-wrap h3-in"><div class="h3-usp">' +
-      '<div><b>◈</b><p><strong>دفع آمن</strong><span>مدى · Apple Pay · البطاقات</span></p></div>' +
+      '<div><b>◈</b><p><strong>دفع آمن</strong><span>مدى وApple Pay والبطاقات</span></p></div>' +
       '<div><b>◔</b><p><strong>قسّمها على دفعات</strong><span>تمارا وتابي</span></p></div>' +
       '<div><b>↺</b><p><strong>كاش باك</strong><span>على مشترياتك المؤهلة</span></p></div>' +
       '<div><b>✆</b><p><strong>نسمعك على واتساب</strong><span>للمقاسات والطلبات الخاصة</span></p></div>' +
@@ -317,7 +317,7 @@
         var html = tiles.slice(0, 5).map(function (x) {
           return '<a class="h3-tile" href="' + x.h + '" style="background-image:url(\'' + x.img + '\')"><span class="lbl"><b>' + x.t + '</b><i>↖</i></span></a>';
         }).join('');
-        var bento = sec('h3-cats', '<div class="h3-head"><div><span class="h3-eyebrow">Winter 2026</span><h2 class="h3-title">تسوّق حسب الإطلالة</h2></div>' + link(WINTER, 'كل الشتاء') + '</div><div class="h3-bento">' + html + '</div>');
+        var bento = sec('h3-cats', '<div class="h3-head"><div><span class="h3-eyebrow">شتاء 2026</span><h2 class="h3-title">تسوّق حسب الإطلالة</h2></div>' + link(WINTER, 'كل الشتاء') + '</div><div class="h3-bento">' + html + '</div>');
         s2.parentNode.insertBefore(bento, s2); s2.style.setProperty('display', 'none', 'important');
       }
     }
@@ -331,7 +331,7 @@
       var chips = (s2 ? [].slice.call(s2.querySelectorAll('a[href*="/c"]')) : []).filter(function (a, i, arr) { return arr.findIndex(function (b) { return b.getAttribute('href') === a.getAttribute('href'); }) === i; })
         .map(function (a) { return '<a href="' + a.getAttribute('href') + '">' + a.textContent.trim() + '</a>'; }).join('');
       var ed = sec('h3-editorial', '<div class="h3-edit"><div class="h3-collage">' + pics.slice(0, 3).map(function (p) { return '<div style="background-image:url(\'' + p + '\')"></div>'; }).join('') +
-        '</div><div><span class="h3-eyebrow">The Winter Edit</span><h2 class="h3-title">دفء يومي،<br>بتفاصيل هادئة</h2>' +
+        '</div><div><span class="h3-eyebrow">مختارات الشتاء</span><h2 class="h3-title">دفء يومي،<br>بتفاصيل هادئة</h2>' +
         '<p>هوديات وسديريات وأطقم رياضية مختارة لموسم الشتاء — قصّات مريحة وخامات دافئة وألوان تتنسّق مع بعضها، لك وللي تحب.</p>' +
         '<div class="acts">' + link(WINTER, 'تسوّق المجموعة') + link('/ar/-/c822568439', 'إطلالات الكابلز', true) + '</div>' +
         '<div class="h3-chips">' + chips + '</div></div></div>');
@@ -355,11 +355,11 @@
 
     // 5. steps + 6. FAQ, before the features block (or at the end of main)
     var anchor = main.querySelector('.s-block--features') || main.lastElementChild;
-    var steps = sec('h3-how', '<div class="h3-head"><div><span class="h3-eyebrow">How it works</span><h2 class="h3-title">طلبك في ثلاث خطوات</h2></div></div><div class="h3-steps">' +
+    var steps = sec('h3-how', '<div class="h3-head"><div><span class="h3-eyebrow">طريقة الطلب</span><h2 class="h3-title">طلبك في ثلاث خطوات</h2></div></div><div class="h3-steps">' +
       '<div><strong>اختر إطلالتك</strong><span>تصفّح الشتاء حسب الفئة: هوديات، سديريات، أطقم رياضية أو كابلز.</span></div>' +
       '<div><strong>حدّد اللون والمقاس</strong><span>كل منتج فيه ألوانه ودليل المقاسات، ولو احترت راسلنا على واتساب.</span></div>' +
       '<div><strong>ادفع كما يناسبك</strong><span>مدى أو Apple Pay أو البطاقة، أو قسّم المبلغ مع تمارا وتابي.</span></div></div>');
-    var faq = sec('h3-faqwrap', '<div class="h3-faq"><div><span class="h3-eyebrow">FAQ</span><h2 class="h3-title">أسئلة تهمّك</h2><div style="margin-top:22px">' + link(WINTER, 'ابدأ التسوّق') + '</div></div><div>' +
+    var faq = sec('h3-faqwrap', '<div class="h3-faq"><div><span class="h3-eyebrow">أسئلة شائعة</span><h2 class="h3-title">أسئلة تهمّك</h2><div style="margin-top:22px">' + link(WINTER, 'ابدأ التسوّق') + '</div></div><div>' +
       '<details open><summary>كيف أعرف المقاس المناسب؟</summary><p>في صفحة كل منتج دليل للمقاسات. لو كنت بين مقاسين أو تبغى رأي، تواصل معنا على واتساب ونساعدك تختار.</p></details>' +
       '<details><summary>هل أقدر أقسّط المبلغ؟</summary><p>نعم، يتوفر الدفع بالتقسيط عبر تمارا وتابي، وتظهر تفاصيل الأقساط في صفحة المنتج وعند الدفع.</p></details>' +
       '<details><summary>متى تنتهي عروض الشتاء؟</summary><p>عروض نهاية 2026 مستمرة حتى 31 ديسمبر 2026.</p></details>' +
