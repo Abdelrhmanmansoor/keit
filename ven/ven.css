@@ -256,4 +256,5 @@ footer.store-footer .to-top a{border-radius:999px;padding:8px 16px!important;mar
 
 /* ---------- 12) واتساب ---------- */
 .ven-wa{position:fixed;z-index:79;bottom:24px;inset-inline-start:24px;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff!important;box-shadow:0 12px 26px -10px rgba(37,211,102,.6)}
-@media(max-width:1023px){.ven-wa{bottom:calc(88px + env(safe-area-inset-bottom));inset-inline-start:16px;width:48px;height:48px}body.product-single .ven-wa,body.cart .ven-wa{bottom:calc(150px + env(safe-area-inset-bottom))}}
+body.product-single .ven-wa{bottom:130px}
+@media(max-width:1023px){.ven-wa{bottom:calc(88px + env(safe-area-inset-bottom));inset-inline-start:16px;width:48px;height:48px}body.product-single .ven-wa,body.cart .ven-wa{bottom:calc(175px + env(safe-area-inset-bottom))}body.product-single salla-add-product-button button.s-button-primary{height:46px!important;font-size:15px!important}}
