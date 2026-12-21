@@ -1,4 +1,4 @@
-// مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — طبقة التجربة المخصّصة (الإصدار 12 · ثيم عطاء)
+// مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — طبقة التجربة المخصّصة (الإصدار 12.5 · ثيم عطاء)
 // الاستخدام: تصميم المتجر ← خيارات الثيم ← JS مخصص — انسخ الملف كاملًا (Ctrl+A ثم Ctrl+C) والصقه بدون وسم <script>
 // كل النصوص والصور والأرقام قابلة للتعديل من CONFIG بالأسفل
 ;(function () {
@@ -525,7 +525,7 @@
   }, true);
 
   /* ======================= 4) الهيدر وشريط الجوال وواتساب ======================= */
-  const NAV = [['مشاريعنا', '#mdk-projects'], ['عن الجمعية', '#mdk-about'], ['خدماتنا', '#mdk-services'], ['حاسبة الزكاة', '#mdk-zakat'], ['مجلس الإدارة', '#mdk-board'], ['تواصل معنا', '#mdk-banks']];
+  const NAV = [['مشاريعنا', '#mdk-projects'], ['خدماتنا', '#mdk-services'], ['حاسبة الزكاة', '#mdk-zakat'], ['أهدافنا', '#mdk-goals'], ['تواصل معنا', '#mdk-banks']];
   function header() {
     const head = $('header.store-header'); if (!head) return;
     // روابط الأقسام داخل قائمة الثيم (تظهر في الكمبيوتر وفي قائمة الجوال الجانبية)
@@ -602,7 +602,7 @@
         <span class="mdk-video__badge">${V.badge}</span>
         <h1 class="mdk-video__title">${V.title}</h1>
         <p class="mdk-video__sub">${V.sub}</p>
-        <div class="mdk-video__ctas"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن</button><a href="#mdk-about" class="mdk-btn mdk-btn--glass">تعرّف علينا</a></div>
+        <div class="mdk-video__ctas"><button type="button" class="mdk-btn mdk-btn--green" data-mdk-donate>تبرّع الآن</button><a href="#mdk-services" class="mdk-btn mdk-btn--glass">تعرّف علينا</a></div>
       </div>
     </section>`);
     after.after(sec);
@@ -1029,7 +1029,7 @@
   function buildHome() {
     const main = $('#main-content'); if (!main || $('#mdk-donate')) return;
     readCards(); hideThemeDemo();
-    // الترتيب: الفيديو ← الشريط المتحرك ← العد التنازلي لرمضان ← المشاريع ← تبرّع سريع ← لماذا تتبرع ← نبذة ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← المجلس ← من أنشطتنا ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
+    // الترتيب: الفيديو ← الشريط المتحرك ← العد التنازلي لرمضان ← المشاريع ← تبرّع سريع ← لماذا تتبرع ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
     let a = $('.mdk-video') || earlyVideo();
     a = tickerSection(a);
     a = ramadanSection(a);
@@ -1039,7 +1039,7 @@
     decorateCards();
     a = quickDonate(a);
     a = whySection(a);
-    [aboutSection, servicesSection, zakatSection, goalsSection, chairmanSection, boardSection, instagramSection, featuresSection, banksSection, paymentsSection, faqSection].forEach((fn) => { a = fn(a); });
+    [servicesSection, zakatSection, goalsSection, chairmanSection, featuresSection, banksSection, paymentsSection, faqSection].forEach((fn) => { a = fn(a); });
     orgSchema(); fixAlts(); reveal();
   }
 
