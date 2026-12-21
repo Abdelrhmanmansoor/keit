@@ -264,6 +264,13 @@
     '.h3-faq details p{margin:12px 0 0;line-height:1.9;color:var(--h3-cocoa);opacity:.85}',
     '@media(max-width:860px){.h3-faq{grid-template-columns:1fr}}',
     /* reveal */
+    '.h3-chapter{position:relative;margin:clamp(48px,8vw,110px) 0 0;height:clamp(200px,26vw,340px);display:grid;place-items:center;overflow:hidden;text-align:center;background:radial-gradient(60% 120% at 85% -10%,rgba(255,255,255,.6),transparent 60%),radial-gradient(50% 90% at 10% 110%,rgba(154,122,87,.35),transparent 70%),linear-gradient(135deg,#E3D5C1 0%,#D2BEA2 55%,#C4AB89 100%)}',
+    '.h3-chapter::before{content:"DSCA";position:absolute;inset-inline-end:-2%;bottom:-.3em;font-family:var(--h3-serif);font-size:clamp(140px,22vw,340px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(59,47,40,.14);direction:ltr;pointer-events:none}',
+    '.h3-chapter__in{position:relative;transform:translateY(-22px)}',
+    '.h3-chapter span{display:inline-block;font-size:13px;letter-spacing:.06em;color:#6a4b36;margin-bottom:10px}',
+    '.h3-chapter h2{margin:0;font-family:var(--h3-serif);font-weight:500;font-size:clamp(46px,8.5vw,120px);line-height:1;color:#1E1814}',
+    '.h3-sheet{position:relative;z-index:2;margin-top:-56px!important;background:var(--h3-ivory);border-radius:44px 44px 0 0;padding-top:30px}',
+    '@media(max-width:767px){.h3-chapter{height:210px}.h3-chapter__in{transform:translateY(-16px)}.h3-sheet{margin-top:-36px!important;border-radius:28px 28px 0 0;padding-top:20px}}',
     '.h3-in{opacity:0;transform:translateY(26px);transition:opacity .9s var(--h3-ease),transform .9s var(--h3-ease)}.h3-in.on{opacity:1;transform:none}',
     '@media(prefers-reduced-motion:reduce){.h3-in{opacity:1;transform:none;transition:none}.h3-tile::before{transition:none}}'
   ].join('\n');
@@ -344,6 +351,15 @@
       };
       tick(); setInterval(tick, 1000);
     }
+
+    // 4b. chapter banner (idea from malatha.sa): big title band, products slide up over it on a rounded sheet
+    (function(){
+      var target = main.querySelector('.aali-tabs-host') || main.querySelector('[id^="best-offers"], .s-block--best-offers');
+      if (!target || main.querySelector('.h3-chapter')) return;
+      var ch = el('<section class="h3-chapter" aria-hidden="false"><div class="h3-chapter__in"><span>شتاء 2026</span><h2>تشكيلة الشتاء</h2></div></section>');
+      target.parentNode.insertBefore(ch, target);
+      target.classList.add('h3-sheet');
+    })();
 
     // 5. steps + 6. FAQ, before the features block (or at the end of main)
     var anchor = main.querySelector('.s-block--features') || main.lastElementChild;
