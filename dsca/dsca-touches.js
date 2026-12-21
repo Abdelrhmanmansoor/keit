@@ -39,6 +39,20 @@
     '.s-filters-widget-content{max-height:236px;overflow:auto;scrollbar-width:thin;scrollbar-color:#d8ccbb transparent;padding-inline-end:4px}',
     '.s-filters-widget-content input[type=checkbox]{accent-color:#302720}',
     '.s-filters-widget-content input[type=text],.s-filters-widget-content input[type=search]{border-radius:999px!important;border:1px solid rgba(48,39,32,.14)!important;background:#fff!important}',
+    /* brand accent from the original logo (#A97554), used in small doses only */
+    ':root{--dsca-brand:#A97554;--dsca-brand-soft:rgba(169,117,84,.12)}',
+    '.product-block .btn--add-to-cart .s-button-element::after{background:var(--dsca-brand)!important;color:#fff!important}',
+    '.product-block .btn--add-to-cart .s-button-element:hover{border-color:var(--dsca-brand)!important}',
+    '.aali-products-tabs .tab-trigger.is-active{background:var(--dsca-brand)!important;border-color:var(--dsca-brand)!important;color:#fff!important}',
+    '#mainnav .s-cart-summary-count{background:var(--dsca-brand)!important;color:#fff!important}',
+    '.dsca-chapter__copy small,.dsca-cat-hero small,.h3-eyebrow,.dsca-cat-hero .en{color:var(--dsca-brand)!important}',
+    '.h3-eyebrow{border-color:rgba(169,117,84,.4)!important}',
+    '.dsca-chapter__copy h2::after,.dsca-cat-hero h1.index-title::after{content:"";display:block;width:44px;height:2px;margin-top:16px;background:var(--dsca-brand);border-radius:2px}',
+    '.s-filters-widget-content input[type=checkbox]{accent-color:var(--dsca-brand)!important}',
+    '.product-block .price-wrapper .sale-ratio-wrapper,.product-block [class*="discount"]{color:var(--dsca-brand)!important}',
+    '#mobile-menu .mobile-menu-item>a:hover :is(h4,span){color:var(--dsca-brand)!important}',
+    '.main-menu>li>a::after{background:var(--dsca-brand)!important}',
+    ':is(a,button):focus-visible{outline-color:var(--dsca-brand)!important}',
     'custom-salla-product-card .product-block__thumb img.s-product-card-image-primary,custom-salla-product-card .product-block__thumb .thumb-wrapper img{object-fit:cover!important;width:100%!important;height:100%!important;margin:0!important}'
   ].join('\n');
 
