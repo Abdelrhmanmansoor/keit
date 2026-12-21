@@ -39,6 +39,8 @@
     '.s-filters-widget-content{max-height:236px;overflow:auto;scrollbar-width:thin;scrollbar-color:#d8ccbb transparent;padding-inline-end:4px}',
     '.s-filters-widget-content input[type=checkbox]{accent-color:#302720}',
     '.s-filters-widget-content input[type=text],.s-filters-widget-content input[type=search]{border-radius:999px!important;border:1px solid rgba(48,39,32,.14)!important;background:#fff!important}',
+    /* hero video: keep faces in frame on wide screens */
+    'html body [id^="fullscreen-banner-"] .swiper-slide video,html body [id^="fullscreen-banner-"] video{object-position:50% 18%!important}',
     /* brand accent from the original logo (#A97554), used in small doses only */
     ':root{--dsca-brand:#A97554;--dsca-brand-soft:rgba(169,117,84,.12)}',
     '.product-block .btn--add-to-cart .s-button-element::after{background:var(--dsca-brand)!important;color:#fff!important}',
