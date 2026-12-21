@@ -1,4 +1,4 @@
-// مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — طبقة التجربة المخصّصة (الإصدار 12.5 · ثيم عطاء)
+// مُدرك للتوعية بأضرار المخدرات بمنطقة جازان — طبقة التجربة المخصّصة (الإصدار 12.6 · ثيم عطاء)
 // الاستخدام: تصميم المتجر ← خيارات الثيم ← JS مخصص — انسخ الملف كاملًا (Ctrl+A ثم Ctrl+C) والصقه بدون وسم <script>
 // كل النصوص والصور والأرقام قابلة للتعديل من CONFIG بالأسفل
 ;(function () {
@@ -1029,7 +1029,7 @@
   function buildHome() {
     const main = $('#main-content'); if (!main || $('#mdk-donate')) return;
     readCards(); hideThemeDemo();
-    // الترتيب: الفيديو ← الشريط المتحرك ← العد التنازلي لرمضان ← المشاريع ← تبرّع سريع ← لماذا تتبرع ← الخدمات ← الزكاة ← الأهداف ← كلمة الرئيس ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
+    // الترتيب: الفيديو ← الشريط المتحرك ← العد التنازلي لرمضان ← المشاريع ← تبرّع سريع ← لماذا تتبرع ← الخدمات ← الزكاة ← الأهداف ← لماذا مُدرك ← الحسابات ← طرق الدفع ← الأسئلة
     let a = $('.mdk-video') || earlyVideo();
     a = tickerSection(a);
     a = ramadanSection(a);
@@ -1039,7 +1039,7 @@
     decorateCards();
     a = quickDonate(a);
     a = whySection(a);
-    [servicesSection, zakatSection, goalsSection, chairmanSection, featuresSection, banksSection, paymentsSection, faqSection].forEach((fn) => { a = fn(a); });
+    [servicesSection, zakatSection, goalsSection, featuresSection, banksSection, paymentsSection, faqSection].forEach((fn) => { a = fn(a); });
     orgSchema(); fixAlts(); reveal();
   }
 
