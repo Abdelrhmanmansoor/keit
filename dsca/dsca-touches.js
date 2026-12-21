@@ -13,7 +13,7 @@
 
   var CSS = [
     '.dsca-chapter{position:relative;isolation:isolate;overflow:hidden;margin:clamp(40px,6vw,90px) 0 0;min-height:clamp(260px,34vw,460px);display:flex;align-items:center;background:#e8ded0}',
-    '.dsca-chapter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 30%;z-index:-2}',
+    '.dsca-chapter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 16%;z-index:-2}',
     '.dsca-chapter::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(250,248,245,.97) 0%,rgba(250,248,245,.86) 34%,rgba(250,248,245,.25) 58%,rgba(250,248,245,0) 70%)}',
     '[dir=rtl] .dsca-chapter::after{background:linear-gradient(to left,rgba(250,248,245,.97) 0%,rgba(250,248,245,.86) 34%,rgba(250,248,245,.25) 58%,rgba(250,248,245,0) 70%)}',
     '[dir=rtl] .dsca-chapter img{transform:scaleX(-1)}',
