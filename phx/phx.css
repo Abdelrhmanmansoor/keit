@@ -208,7 +208,7 @@ html.phx :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 @media(max-width:767px){
 html.phx{--leaf:58px}
 .phx .px-hero{height:calc(100svh - 46px);min-height:560px;max-height:860px}.px-hero picture img{object-position:50% 100%}
-.phx .px-hero .wm{top:11%;font-size:39vw}
+.phx .px-hero .wm{top:11%;font-size:min(39vw,30svh)}
 .px-hero .tx{flex-direction:column;align-items:stretch;gap:14px;bottom:146px}.phx .px-hero .tx>div:first-child{padding:0}.px-hero::after{inset:55% 0 0;background:linear-gradient(0deg,rgba(17,13,12,.92) 14%,transparent)}
 .phx .px-hero h1{font-size:36px;color:#fff}.px-hero .ac{gap:10px;flex-wrap:nowrap}.px-hero .ac>*{flex:1;padding:0 12px!important}.phx .px-hero .px-btn{background:#f3ece4;color:var(--ink)}.phx .px-hero .code{border-color:rgba(255,255,255,.7);background:rgba(17,13,12,.3);color:#fff;gap:8px;justify-content:center}.phx .px-hero .code.ok{color:var(--ink)}
 .phx .px-wing{--u:2.55vw;padding:44px 0 48px}.px-wing .fan{height:calc(var(--u)*38);cursor:grab}
@@ -274,3 +274,4 @@ html.phx.px-pdp body h2.product-entry__sub-title,html.phx.px-pdp body h2.total-p
 .phx footer.store-footer::before,.phx footer.store-footer::after,.phx main::after{display:none!important}
 .phx footer.store-footer>svg{display:none!important}
 html:not(.phx) body{opacity:0;animation:pxshow .01s 1.4s forwards}@keyframes pxshow{to{opacity:1}}
+.phx .px-hero .tx :is(h1,p){text-shadow:0 1px 26px rgba(17,13,12,.75)}
