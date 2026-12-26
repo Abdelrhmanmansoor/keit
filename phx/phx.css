@@ -227,3 +227,29 @@ html.phx{--leaf:58px}
 }
 @media(prefers-reduced-motion:reduce){.phx *{transition-duration:.01s!important;animation:none!important}.px-rv{opacity:1;transform:none}}
 .phx .s-block--stats~.s-block--stats{display:none!important}
+/* صقل صفحة المنتج والقسم */
+.phx:not(.px-home) header.store-header{margin-bottom:0!important}
+.phx.px-cat main .products-index,.phx.px-cat main .products-index .container,.phx.px-cat .main-content{padding-inline:0!important}.phx.px-cat main .products-index{width:auto!important;margin-inline:var(--gut)!important}
+.phx.px-cat .product-card__buttons{opacity:.0;height:0;margin:0!important;overflow:hidden}
+.phx.px-pdp .product-single__title{font-family:"Th D",serif!important;margin-top:4px!important}
+.phx.px-pdp .product-entry__sub-title{font-family:"Th S",sans-serif!important;font-size:18px!important;font-weight:400!important;line-height:1.7!important;color:var(--mut)!important;margin:6px 0 10px!important}
+.phx.px-pdp :is(.total-price,.before-price,.sticky-cart-single__price *){font-family:"Th S",sans-serif!important}.phx.px-pdp .total-price{font-size:26px!important}
+.phx.px-pdp .product-single__tags{gap:4px 12px;margin-block:10px}.phx.px-pdp .product-single__tag{font-size:14.5px!important;color:var(--mut)!important;text-decoration:none!important}
+.phx.px-pdp :is(.product-single__info,form) .bg-storeBG,.phx.px-pdp .s-product-options-wrapper,.phx.px-pdp .s-offer-wrapper{background:none!important;box-shadow:none!important;border-radius:0!important;padding-inline:0!important;border-top:1px solid var(--ln)!important;margin-bottom:0!important}
+.phx.px-pdp .product-price.bg-storeBG{border-bottom:0!important}
+.phx.px-pdp .s-product-options-option{padding-block:8px}.phx.px-pdp .s-product-options-option-label b{font-size:17px!important}
+.phx.px-pdp .s-product-options-grid-mode{gap:8px!important}
+.phx.px-pdp .s-product-options-grid-mode-span{min-width:56px!important;min-height:48px!important;display:flex!important;align-items:center;justify-content:center;font-size:16px!important;font-weight:700;border:1.5px solid rgba(26,20,19,.4)!important;background:none!important;border-radius:18px 3px 18px 3px!important;transition:.35s var(--ez)}
+.phx.px-pdp label:hover .s-product-options-grid-mode-span{border-color:var(--ink)!important}
+.phx.px-pdp input:checked+.s-product-options-grid-mode-span{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important;border-radius:3px 18px 3px 18px!important}
+.phx.px-pdp .btn-tab{background:none!important;border:1px solid var(--ln)!important;border-radius:16px 3px 16px 3px!important;font-size:15px!important}
+.phx.px-pdp .s-offer-card{background:var(--wine) var(--barb) center/150px!important;color:#f7ebe4!important;border-radius:clamp(40px,5vw,72px) 4px 4px 4px!important;width:100%!important;border:0!important}.phx.px-pdp .s-offer-card *{color:#f7ebe4!important}.phx.px-pdp .s-offer-card [class*=icon]{background:rgba(255,255,255,.14)!important}
+.phx.px-pdp .s-quantity-input-input,.phx.px-pdp .s-quantity-input-button,.phx.px-pdp .s-payments-list-item{background:none!important}.phx.px-pdp .s-payments-list-item{border:1px solid var(--ln);border-radius:4px!important}
+.phx.px-pdp .sticky-cart-single{background:var(--ash)!important;border-radius:60px 4px 4px 4px!important;box-shadow:0 20px 60px -20px rgba(26,20,19,.55)!important;overflow:hidden}
+.phx.px-pdp .sticky-cart-single button{font-size:14.5px!important;padding-inline:8px!important;min-height:48px!important}.phx.px-pdp .sticky-cart-single .s-button-text{white-space:nowrap}
+.phx.px-pdp .s-slider-thumbs .swiper-slide,.phx.px-pdp .details-slider .s-slider-thumbs .swiper{border-radius:4px!important}
+.phx .s-comments,.phx .comment-form{background:none!important}
+/* السلة والبحث */
+.phx.px-cart main :is(.bg-white,.bg-storeBG,.cart-item,.cart-summary){background:#f4f1ed!important;border-radius:4px!important;border-color:var(--ln)!important;box-shadow:none!important}
+.phx .s-search-modal .s-modal-body,.phx .s-search-container{border-radius:24px 4px 24px 4px!important}
+@media(max-width:767px){.phx.px-pdp .sticky-cart-single{border-radius:0!important}.phx.px-pdp .details-slider,.phx.px-pdp .details-slider .swiper{border-radius:90px 4px 4px 4px!important}.phx.px-cat main .products-index{margin-inline:16px!important}}

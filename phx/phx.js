@@ -122,6 +122,6 @@ function category(){
 function footer(){var f=$('footer.store-footer');if(!f)return;f.prepend(el('<div class="px-end" style="background-image:url('+B+'phx-night.webp)"><p>من كل رماد، جناح</p><div aria-hidden="true">العنقاء</div></div>'))}
 
 ready(function(){var c=D.body.className;header();
- if(/(^|\s)index(\s|$)/.test(c))home();else if(/product-single/.test(c))H.classList.add('px-pdp');else if(/\/category\//.test(location.pathname)||/product-index/.test(c))category();else if(/(^|\s)cart/.test(c))H.classList.add('px-cart');
+ if(/(^|\s)index(\s|$)/.test(c))home();else if(/product-single/.test(c)){H.classList.add('px-pdp');salla$().then(function(){setTimeout(function(){$$('.s-product-options-option-label small').forEach(function(x){if(/^[\s.]*$/.test(x.textContent))x.remove()})},1500)})}else if(/\/category\//.test(location.pathname)||/product-index/.test(c))category();else if(/(^|\s)cart/.test(c))H.classList.add('px-cart');
  footer();if(/color-mode-dark/.test(c)){D.body.classList.remove('color-mode-dark');D.body.classList.add('color-mode-light')}});
 })();
