@@ -28,7 +28,6 @@ var TRIO=[812191499,1968086546,65607160],GIFT=[1327788048,253321824,1426450722,3
 
 /* الهيدر */
 function header(){
- D.body.append(el('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pxlight" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .965 0 0 0 0 .933 0 0 0 0 .902 -.62 -.62 -.62 0 1.6"/></filter><filter id="pxdark" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .078 0 0 0 0 .075 -.62 -.62 -.62 0 1.6"/></filter></svg>'));
  var h=$('header.store-header');if(!h)return;var bar=$('.promotion-banner-wrapper');
  var f=function(){H.style.setProperty('--hh',h.offsetHeight+'px');H.classList.toggle('px-top',scrollY<60)};f();
  addEventListener('scroll',function(){H.classList.toggle('px-top',scrollY<60)},{passive:true});addEventListener('resize',f);setTimeout(f,1200);
