@@ -226,3 +226,4 @@ html.phx{--leaf:58px}
 .phx.px-cat .s-products-list-wrapper{grid-template-columns:1fr 1fr!important;gap:26px 10px!important}
 }
 @media(prefers-reduced-motion:reduce){.phx *{transition-duration:.01s!important;animation:none!important}.px-rv{opacity:1;transform:none}}
+.phx .s-block--stats~.s-block--stats{display:none!important}
