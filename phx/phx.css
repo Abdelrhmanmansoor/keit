@@ -405,3 +405,4 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 .phx :is(.sicon-star2,.sicon-star,.s-rating-stars-btn-star,.s-rating-stars-selected),.phx :is(.s-product-card-rating,salla-rating-stars) i{color:var(--ink)!important}
 .phx .s-rating-stars-element:not(.s-rating-stars-selected) i{color:#c4c4c4!important}
 .phx :is(.text-red-600,.text-red-500,.text-red-400,.text-green-600,.text-green-500,.text-green-700){color:var(--ink)!important}.phx .product-card__discount :is(.text-red-600,.text-red-500){color:#ffffff!important}
+.phx .wa-selia a{border-radius:inherit!important}
