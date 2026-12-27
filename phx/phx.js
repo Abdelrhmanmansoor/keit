@@ -120,9 +120,9 @@ function home(){
  sync();var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;sync()},30)}).observe(D.body,{childList:true,subtree:true});
 }
 function category(){
- H.classList.add('px-cat');var id=location.pathname.split('/').pop(),i=-1;CATS.forEach(function(c,k){if(c[0]===id)i=k});
+ H.classList.add('px-cat');var id=location.pathname.split('/').pop(),i=-1;try{var bc=salla.config.get('page.breadcrumbs')||[],bu=bc.length?String(bc[bc.length-1].url).split('/').pop():'';if(bu)id=bu}catch(e){}var NV=CATS.concat([['GvOnqj',TR('هوديات وأطقم','Hoodies & Sets')]]);CATS.forEach(function(c,k){if(c[0]===id)i=k});
  var m=$('main .products-index,main .container')||$('main');if(!m)return;var t=$('main h1');
- var e=el('<div class="px-chead"><div class="w"><h1></h1><nav>'+CATS.map(function(c,k){return'<a href="'+cat(c[0])+'"'+(k===i?' aria-current="page"':'')+'>'+c[1]+'</a>'}).join('')+'</nav></div><i></i></div>');
+ var e=el('<div class="px-chead"><div class="w"><h1></h1><nav>'+NV.map(function(c,k){return'<a href="'+cat(c[0])+'"'+(c[0]===id?' aria-current="page"':'')+'>'+c[1]+'</a>'}).join('')+'</nav></div><i></i></div>');
  $('h1',e).textContent=i>-1?CATS[i][1]:(t?t.textContent.trim():D.title.split('|')[0]);if(t)t.classList.add('px-off');
  $('main').prepend(e);var on=$('[aria-current]',e);if(on){var nv=on.parentNode;nv.scrollLeft+=on.getBoundingClientRect().left-nv.getBoundingClientRect().left-(nv.offsetWidth-on.offsetWidth)/2}
  if(i>-1)load([CATS[i][2]]).then(function(){var p=P[CATS[i][2]];if(p){$('i',e).style.backgroundImage='url("'+pic(p,900)+'")';e.classList.add('has')}})}
