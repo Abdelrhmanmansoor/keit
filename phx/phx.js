@@ -99,13 +99,11 @@ function ship(){return el('<section class="px-ship"><h2>'+TR('شحن سريع و
 var IO=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('px-in');IO.unobserve(i.target)}})},{rootMargin:'0px 0px -12% 0px'});
 function see(e){if(e){e.classList.add('px-rv');IO.observe(e)}}
 
-function home(){
- H.classList.add('px-home');
- var N={},mk=function(k,f){if(!N[k]){N[k]=f();if(k==='hero')heroRun(N[k]);else see(N[k])}return N[k]};
+var N={},mk=function(k,f){if(!N[k]){N[k]=f();if(k==='hero')heroRun(N[k]);else see(N[k])}return N[k]};
  var is=function(e,c){return e.className.indexOf(c)>-1};
  var put=function(n,ref){if(n.nextElementSibling!==ref||n.parentNode!==ref.parentNode)ref.parentNode.insertBefore(n,ref)};
  var mark=function(e,c){if(!e.classList.contains(c)){e.classList.add(c);return true}};
- function sync(){
+ function homeSync(){
   var m=$('main');if(!m)return;
   var S=$$('section',m).filter(function(s){return!/(^|\s)px-(hero|wing|gift|trio|night|col|week|ship)(\s|$)/.test(s.className)&&!s.parentElement.closest('section')});
   if(!S.length)return;
@@ -117,18 +115,28 @@ function home(){
   R.forEach(function(r,i){if(mark(r,'px-rail')&&i!==3)see(r);if(!i)mark(r,'px-first');if(i===3)mark(r,'px-dark')});
   S.forEach(function(s){if(is(s,'custom-reviews'))mark(s,'px-rev');if(is(s,'faq'))mark(s,'px-faq');if(is(s,'--stats'))mark(s,'px-stats')});
  }
- sync();var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;sync()},30)}).observe(D.body,{childList:true,subtree:true});
-}
+var CH=null;
 function category(){
- H.classList.add('px-cat');var id=location.pathname.split('/').pop(),i=-1;try{var bc=salla.config.get('page.breadcrumbs')||[],bu=bc.length?String(bc[bc.length-1].url).split('/').pop():'';if(bu)id=bu}catch(e){}var NV=CATS.concat([['GvOnqj',TR('هوديات وأطقم','Hoodies & Sets')]]);CATS.forEach(function(c,k){if(c[0]===id)i=k});
- var m=$('main .products-index,main .container')||$('main');if(!m)return;var t=$('main h1');
- var e=el('<div class="px-chead"><div class="w"><h1></h1><nav>'+NV.map(function(c,k){return'<a href="'+cat(c[0])+'"'+(c[0]===id?' aria-current="page"':'')+'>'+c[1]+'</a>'}).join('')+'</nav></div><i></i></div>');
- $('h1',e).textContent=i>-1?CATS[i][1]:(t?t.textContent.trim():D.title.split('|')[0]);if(t)t.classList.add('px-off');
- $('main').prepend(e);var on=$('[aria-current]',e);if(on){var nv=on.parentNode;nv.scrollLeft+=on.getBoundingClientRect().left-nv.getBoundingClientRect().left-(nv.offsetWidth-on.offsetWidth)/2}
+ var m=$('main');if(!m)return;var id=location.pathname.split('/').pop(),i=-1,nm='';
+ try{var bc=salla.config.get('page.breadcrumbs')||[],l=bc[bc.length-1];if(l){var bu=String(l.url||'').split('/').pop();if(bu)id=bu;nm=l.name||''}}catch(e){}
+ var key=location.pathname+'|'+id+'|'+nm;$$('h1',m).forEach(function(t){if(!t.closest('.px-chead')&&!t.classList.contains('px-off')){if(!nm)nm=t.textContent.trim();t.classList.add('px-off')}});
+ if(CH&&CH.key===key){if(CH.e.parentNode!==m||m.firstElementChild!==CH.e)m.prepend(CH.e);return}
+ if(CH)CH.e.remove();
+ CATS.forEach(function(c,k){if(c[0]===id)i=k});var NV=CATS.concat([['GvOnqj',TR('هوديات وأطقم','Hoodies & Sets')]]);
+ var e=el('<div class="px-chead"><div class="w"><h1></h1><nav>'+NV.map(function(c){return'<a href="'+cat(c[0])+'"'+(c[0]===id?' aria-current="page"':'')+'>'+c[1]+'</a>'}).join('')+'</nav></div><i></i></div>');
+ $('h1',e).textContent=i>-1?CATS[i][1]:(nm.replace(/\s+/g,' ')||D.title.split('|')[0]);
+ CH={key:key,e:e};m.prepend(e);var on=$('[aria-current]',e);if(on){var nv=on.parentNode;nv.scrollLeft+=on.getBoundingClientRect().left-nv.getBoundingClientRect().left-(nv.offsetWidth-on.offsetWidth)/2}
  if(i>-1)load([CATS[i][2]]).then(function(){var p=P[CATS[i][2]];if(p){$('i',e).style.backgroundImage='url("'+pic(p,900)+'")';e.classList.add('has')}})}
-function footer(){var f=$('footer.store-footer');if(!f)return;f.prepend(el('<div class="px-end" style="background-image:url('+B+'phx-night.webp)"><p>'+TR('من كل رماد، جناح','From every ash, a wing')+'</p><div aria-hidden="true">العنقاء</div></div>'))}
+function footer(){var f=$('footer.store-footer');if(!f||$('.px-end',f))return;f.prepend(el('<div class="px-end" style="background-image:url('+B+'phx-night.webp)"><p>'+TR('من كل رماد، جناح','From every ash, a wing')+'</p><div aria-hidden="true">العنقاء</div></div>'))}
 
-ready(function(){var c=D.body.className;header();
- if(/(^|\s)index(\s|$)/.test(c))home();else if(/product-single/.test(c)){H.classList.add('px-pdp');salla$().then(function(){setTimeout(function(){$$('.s-product-options-option-label small').forEach(function(x){if(/^[\s.]*$/.test(x.textContent))x.remove()})},1500)})}else if(/\/category\//.test(location.pathname)||/product-index/.test(c))category();else if(/(^|\s)cart/.test(c))H.classList.add('px-cart');
- footer();if(/color-mode-dark/.test(c)){D.body.classList.remove('color-mode-dark');D.body.classList.add('color-mode-light')}});
+function page(){var s='';try{s=salla.config.get('page.slug')||''}catch(e){}if(s)return s;var c=D.body.className;return/(^|\s)index(\s|$)/.test(c)?'index':/product-single/.test(c)?'product.single':(/\/category\//.test(location.pathname)||/product-index/.test(c))?'product.index':/(^|\s)cart/.test(c)?'cart':''}
+function sync(){
+ var s=page(),is=function(c,v){if(H.classList.contains(c)!==v)H.classList.toggle(c,v)},home=s==='index',ct=/^product\.index/.test(s),pd=s==='product.single';
+ is('px-home',home);is('px-cat',ct);is('px-pdp',pd);is('px-cart',/^cart/.test(s));is('px-top',scrollY<60);
+ if(home)homeSync();else for(var k in N)if(N[k].isConnected)N[k].remove();
+ if(ct)category();else if(CH){CH.e.remove();CH=null}
+ if(pd)$$('.s-product-options-option-label small').forEach(function(x){if(/^[\s.]+$/.test(x.textContent))x.remove()});
+ footer();var c=D.body.classList;if(c.contains('color-mode-dark')){c.remove('color-mode-dark');c.add('color-mode-light')}
+}
+ready(function(){header();sync();var t=0,go=function(){if(!t)t=setTimeout(function(){t=0;sync()},30)};new MutationObserver(go).observe(D.body,{childList:true,subtree:true});new MutationObserver(go).observe(D.head,{childList:true,subtree:true,characterData:true});addEventListener('popstate',go);salla$().then(function(){sync();setTimeout(sync,1200)})});
 })();
