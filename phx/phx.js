@@ -4,7 +4,7 @@
 var D=document,H=D.documentElement;if(H.classList.contains('phx'))return;H.classList.add('phx');
 var B='https://abdelrhmanmansoor.github.io/keit/phx/',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var $=function(s,r){return(r||D).querySelector(s)},$$=function(s,r){return[].slice.call((r||D).querySelectorAll(s))};
-var root=(location.pathname.match(/^.*?\/(ar|en)(?=\/|$)/)||[''])[0]||'',EN=/\/en$/.test(root)||(D.documentElement.lang||'').indexOf('en')===0,L=function(a,e){return EN?e:a};
+var root=(location.pathname.match(/^.*?\/(ar|en)(?=\/|$)/)||[''])[0]||'',EN=/\/en$/.test(root)||(D.documentElement.lang||'').indexOf('en')===0,TR=function(a,e){return EN?e:a};
 var cat=function(id){return root+'/category/'+id};
 var el=function(h){var t=D.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 var img=function(u,w){return/cdn\.salla\.sa\/(?!cdn-cgi)/.test(u)?u.replace('cdn.salla.sa/','cdn.salla.sa/cdn-cgi/image/fit=scale-down,onerror=redirect,format=auto,width='+w+'/'):u};
@@ -19,11 +19,11 @@ function load(ids){ids=ids.filter(function(i){return!P[i]});if(!ids.length)retur
  return salla$().then(function(){return salla.product.api.fetch({source:'selected',source_value:ids})}).then(function(r){(r.data||[]).forEach(function(p){P[p.id]=p})}).catch(function(){})}
 var pic=function(p,w){var o=p.original_image||(p.image&&p.image.url)||'';if(o&&o.url)o=o.url;return img(o,w)};
 var price=function(p){try{var v=salla.money(p.price);if(p.is_on_sale&&p.regular_price>p.price)v+=' <s>'+salla.money(p.regular_price)+'</s>';return v}catch(e){return p.price}};
-var card=function(p,w){return'<a class="px-p'+(p.is_out_of_stock?' out':'')+'" href="'+p.url+'"><i><img loading="lazy" alt="'+esc(p.name)+'" src="'+pic(p,w||520)+'"></i><b>'+esc(p.name)+'</b><span>'+(p.is_out_of_stock?L('نفدت الكمية','Sold out'):price(p))+'</span></a>'};
+var card=function(p,w){return'<a class="px-p'+(p.is_out_of_stock?' out':'')+'" href="'+p.url+'"><i><img loading="lazy" alt="'+esc(p.name)+'" src="'+pic(p,w||520)+'"></i><b>'+esc(p.name)+'</b><span>'+(p.is_out_of_stock?TR('نفدت الكمية','Sold out'):price(p))+'</span></a>'};
 
-var CATS=[['YwGZmg',L('عبايات الشتاء','Winter Abayas'),511491333],['ZGKEgb',L('ترنش كوت','Trench Coats'),185771626],['eKZaxy',L('العبايات الملونة','Coloured Abayas'),698470408],['gBDgnz',L('عبايات البليزر','Blazer Abayas'),812191499],['PynZPD',L('كولكشن العنقاء','Phoenix Collection'),1439401897],['nWGyqr',L('عبايات الدوام','Work Abayas'),1968086546],['AXdNKP',L('الأكثر مبيعًا','Best Sellers'),332668706],['AAmdye',L('سديري وعباية','Vest & Abaya'),717462784]];
-var COL=[[L('أسود','Black'),'#1c1a1a','#f3ece4',[1767162075,542237138,404458202,319019580,1347162686]],[L('كحلي','Navy'),'#1d2740','#f1ece6',[1314966078,30372759,1968086546,995970992,468576712]],[L('عنابي','Burgundy'),'#4d1322','#f8ebe6',[812191499,373336710,253321824,1428091706,851053808]],[L('زيتي','Olive'),'#40432f','#f4efdf',[1426450722,1067829049,1244538117,583172152,592138380]],[L('رمادي','Grey'),'#6d6d6b','#ffffff',[1743283761,2019826775,65607160,332668706,1248640689]],[L('رملي','Sand'),'#cbbba5','#221a16',[1327788048,198320401,1882445912,1693140790,1741831240]],[L('بني','Brown'),'#4a3329','#f7ece2',[1327117034,1763878210,140552537,1499753645,1868514501]]];
-var WEEK=[[L('الأحد','Sunday'),542237138],[L('الاثنين','Monday'),1027636577],[L('الثلاثاء','Tuesday'),592138380],[L('الأربعاء','Wednesday'),404458202],[L('الخميس','Thursday'),1347162686]];
+var CATS=[['YwGZmg',TR('عبايات الشتاء','Winter Abayas'),511491333],['ZGKEgb',TR('ترنش كوت','Trench Coats'),185771626],['eKZaxy',TR('العبايات الملونة','Coloured Abayas'),698470408],['gBDgnz',TR('عبايات البليزر','Blazer Abayas'),812191499],['PynZPD',TR('كولكشن العنقاء','Phoenix Collection'),1439401897],['nWGyqr',TR('عبايات الدوام','Work Abayas'),1968086546],['AXdNKP',TR('الأكثر مبيعًا','Best Sellers'),332668706],['AAmdye',TR('سديري وعباية','Vest & Abaya'),717462784]];
+var COL=[[TR('أسود','Black'),'#1c1a1a','#f3ece4',[1767162075,542237138,404458202,319019580,1347162686]],[TR('كحلي','Navy'),'#1d2740','#f1ece6',[1314966078,30372759,1968086546,995970992,468576712]],[TR('عنابي','Burgundy'),'#4d1322','#f8ebe6',[812191499,373336710,253321824,1428091706,851053808]],[TR('زيتي','Olive'),'#40432f','#f4efdf',[1426450722,1067829049,1244538117,583172152,592138380]],[TR('رمادي','Grey'),'#6d6d6b','#ffffff',[1743283761,2019826775,65607160,332668706,1248640689]],[TR('رملي','Sand'),'#cbbba5','#221a16',[1327788048,198320401,1882445912,1693140790,1741831240]],[TR('بني','Brown'),'#4a3329','#f7ece2',[1327117034,1763878210,140552537,1499753645,1868514501]]];
+var WEEK=[[TR('الأحد','Sunday'),542237138],[TR('الاثنين','Monday'),1027636577],[TR('الثلاثاء','Tuesday'),592138380],[TR('الأربعاء','Wednesday'),404458202],[TR('الخميس','Thursday'),1347162686]];
 var TRIO=[812191499,1968086546,65607160],GIFT=[1327788048,253321824,1426450722,30372759];
 
 /* الهيدر */
@@ -37,8 +37,8 @@ function hero(){
  var e=el('<section class="px-hero" aria-label="تشكيلة الشتاء"><div class="st"><picture class="bg"><source media="(max-width:767px)" srcset="'+B+'phx-tall.webp"><img src="'+B+'phx-wide.webp" alt="" fetchpriority="high"></picture>'+
  '<div class="wm" aria-hidden="true">العنقاء</div>'+
  '<picture class="fg"><source media="(max-width:767px)" srcset="'+B+'phx-tall-cut.webp"><img src="'+B+'phx-wide-cut.webp" alt="عنقاء من قماش العبايات"></picture></div><canvas aria-hidden="true"></canvas>'+
- '<div class="tx"><div>'+L('<h1>شتاء العنقاء</h1><p>مخمل، وجوخ كشميري، وكريب.</p>','<h1>Phoenix Winter</h1><p>Velvet, cashmere wool and crepe.</p>')+'</div><div class="ac"><a class="px-btn" href="'+cat('YwGZmg')+'">'+L('تسوقي الشتاء','Shop winter')+'</a><button type="button" class="code" data-c="NA22"><span>'+L('خصم 10% بكود','10% off with code')+'</span><b>NA22</b></button></div></div></section>');
- $('.code',e).onclick=function(){var b=this,s=$('span',b),o=s.textContent;(navigator.clipboard?navigator.clipboard.writeText('NA22'):Promise.reject()).then(function(){s.textContent=L('انسخ الكود','Copied');b.classList.add('ok');setTimeout(function(){s.textContent=o;b.classList.remove('ok')},1800)}).catch(function(){})};
+ '<div class="tx"><div>'+TR('<h1>شتاء العنقاء</h1><p>مخمل، وجوخ كشميري، وكريب.</p>','<h1>Phoenix Winter</h1><p>Velvet, cashmere wool and crepe.</p>')+'</div><div class="ac"><a class="px-btn" href="'+cat('YwGZmg')+'">'+TR('تسوقي الشتاء','Shop winter')+'</a><button type="button" class="code" data-c="NA22"><span>'+TR('خصم 10% بكود','10% off with code')+'</span><b>NA22</b></button></div></div></section>');
+ $('.code',e).onclick=function(){var b=this,s=$('span',b),o=s.textContent;(navigator.clipboard?navigator.clipboard.writeText('NA22'):Promise.reject()).then(function(){s.textContent=TR('انسخ الكود','Copied');b.classList.add('ok');setTimeout(function(){s.textContent=o;b.classList.remove('ok')},1800)}).catch(function(){})};
  return e}
 function heroRun(e){
  var wm=$('.wm',e),st=$('.st',e);requestAnimationFrame(function(){e.classList.add('in')});if(RM)return;
@@ -53,7 +53,7 @@ function heroRun(e){
 
 /* الجناح */
 function wing(){
- var e=el('<section class="px-wing"><div class="fan">'+CATS.map(function(c,i){return'<a href="'+cat(c[0])+'" data-i="'+i+'" style="--i:'+i+'" aria-label="'+c[1]+'"><i></i></a>'}).join('')+'</div><div class="cap"><h2>'+L('كل ريشة قَصّة','Every feather, a cut')+'</h2><a class="now" href="#"></a></div></section>');
+ var e=el('<section class="px-wing"><div class="fan">'+CATS.map(function(c,i){return'<a href="'+cat(c[0])+'" data-i="'+i+'" style="--i:'+i+'" aria-label="'+c[1]+'"><i></i></a>'}).join('')+'</div><div class="cap"><h2>'+TR('كل ريشة قَصّة','Every feather, a cut')+'</h2><a class="now" href="#"></a></div></section>');
  var L=$$('.fan a',e),now=$('.now',e),n=L.length,a=(n-1)/2,cur=3,mob=function(){return innerWidth<768};
  function set(i){cur=i;L.forEach(function(l,k){l.classList.toggle('on',k===i)});now.textContent=CATS[i][1];now.href=cat(CATS[i][0]);if(mob())a=i;lay()}
  function lay(){var m=mob();L.forEach(function(l,k){var d=k-(m?a:(n-1)/2);l.style.setProperty('--d',-d);l.style.zIndex=m?20-Math.round(Math.abs(d)*2):(k===cur?30:10+k)})}
@@ -70,20 +70,20 @@ function wing(){
 
 /* عرض الرابعة */
 function gift(){
- var e=el('<section class="px-gift" hidden><div class="t"><h2></h2><p>'+L('اختاري أربع عبايات من أي قسم، والرابعة علينا.','Pick any four abayas and the fourth is on us.')+'</p><a class="px-btn" href="'+cat('AXdNKP')+'">'+L('ابدئي الاختيار','Start picking')+'</a></div><div class="q"></div></section>');
+ var e=el('<section class="px-gift" hidden><div class="t"><h2></h2><p>'+TR('اختاري أربع عبايات من أي قسم، والرابعة علينا.','Pick any four abayas and the fourth is on us.')+'</p><a class="px-btn" href="'+cat('AXdNKP')+'">'+TR('ابدئي الاختيار','Start picking')+'</a></div><div class="q"></div></section>');
  salla$().then(function(){return salla.product.api.offers(812191499)}).then(function(r){var d=r.data;d=(Array.isArray(d)?d:[d]).filter(function(o){return o&&o.status==='active'&&o.offer_type==='buy_x_get_y'&&o.buy&&o.buy.quantity===3})[0];if(!d)return;
-  $('h2',e).textContent=d.name;return load(GIFT).then(function(){$('.q',e).innerHTML=GIFT.map(function(i,k){var p=P[i];return p?'<a href="'+p.url+'" class="'+(k===3?'free':'')+'"><i style="background-image:url(&quot;'+pic(p,520)+'&quot;)"></i><b>'+(k===3?L('مجانًا','Free'):L(['الأولى','الثانية','الثالثة'],['First','Second','Third'])[k])+'</b></a>':''}).join('');e.hidden=false;see(e)})}).catch(function(){});
+  $('h2',e).textContent=d.name;return load(GIFT).then(function(){$('.q',e).innerHTML=GIFT.map(function(i,k){var p=P[i];return p?'<a href="'+p.url+'" class="'+(k===3?'free':'')+'"><i style="background-image:url(&quot;'+pic(p,520)+'&quot;)"></i><b>'+(k===3?TR('مجانًا','Free'):TR(['الأولى','الثانية','الثالثة'],['First','Second','Third'])[k])+'</b></a>':''}).join('');e.hidden=false;see(e)})}).catch(function(){});
  return e}
 
 /* البليزر */
 function trio(){
- var e=el('<section class="px-trio"><div class="g"></div><div class="t">'+L('<h2>البليزر</h2><p>قَصّة رسمية، وياقة عريضة، وطول كامل.</p>','<h2>Blazer</h2><p>Formal cut, wide lapel, full length.</p>')+'<a class="px-btn lt" href="'+cat('gBDgnz')+'">'+L('كل البليزر','All blazers')+'</a></div></section>');
+ var e=el('<section class="px-trio"><div class="g"></div><div class="t">'+TR('<h2>البليزر</h2><p>قَصّة رسمية، وياقة عريضة، وطول كامل.</p>','<h2>Blazer</h2><p>Formal cut, wide lapel, full length.</p>')+'<a class="px-btn lt" href="'+cat('gBDgnz')+'">'+TR('كل البليزر','All blazers')+'</a></div></section>');
  once(e,function(){load(TRIO).then(function(){$('.g',e).innerHTML=TRIO.map(function(i,k){var p=P[i];return p?'<a href="'+p.url+'" aria-label="'+esc(p.name)+'"><img alt="" src="'+pic(p,900)+'"></a>':''}).join('')})});return e}
 /* ليل العنقاء */
-function night(){return el('<section class="px-night"><img class="f" src="'+B+'phx-feather.webp" alt="" loading="lazy"><div class="t"><h2>'+L('كولكشن العنقاء','Phoenix Collection')+'</h2>'+L('<p>تطريز وقصّات تحمل اسمنا.</p>','<p>Embroidery and cuts that carry our name.</p>')+'<a class="px-btn lt" href="'+cat('PynZPD')+'">'+L('شوفي الكولكشن','See the collection')+'</a></div></section>')}
+function night(){return el('<section class="px-night"><img class="f" src="'+B+'phx-feather.webp" alt="" loading="lazy"><div class="t"><h2>'+TR('كولكشن العنقاء','Phoenix Collection')+'</h2>'+TR('<p>تطريز وقصّات تحمل اسمنا.</p>','<p>Embroidery and cuts that carry our name.</p>')+'<a class="px-btn lt" href="'+cat('PynZPD')+'">'+TR('شوفي الكولكشن','See the collection')+'</a></div></section>')}
 /* الألوان */
 function colours(){
- var e=el('<section class="px-col"><div class="t"><h2>'+L('اختاري لونك','Choose your colour')+'</h2><div class="l" role="tablist">'+COL.map(function(c,i){return'<button type="button" role="tab" data-i="'+i+'" style="--c:'+c[1]+'">'+c[0]+'</button>'}).join('')+'</div></div><div class="g"></div></section>');
+ var e=el('<section class="px-col"><div class="t"><h2>'+TR('اختاري لونك','Choose your colour')+'</h2><div class="l" role="tablist">'+COL.map(function(c,i){return'<button type="button" role="tab" data-i="'+i+'" style="--c:'+c[1]+'">'+c[0]+'</button>'}).join('')+'</div></div><div class="g"></div></section>');
  var g=$('.g',e),bs=$$('button',e),k=0;
  function show(i){var c=COL[i],me=++k;e.style.setProperty('--bg',c[1]);e.style.setProperty('--fg',c[2]);bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i)});g.classList.add('sw');
   load(c[3]).then(function(){if(me!==k)return;setTimeout(function(){g.innerHTML=c[3].filter(function(x){return P[x]}).map(function(x){return card(P[x])}).join('');g.scrollLeft=0;g.classList.remove('sw')},180)})}
@@ -91,10 +91,10 @@ function colours(){
  e.style.setProperty('--bg',COL[2][1]);e.style.setProperty('--fg',COL[2][2]);once(e,function(){show(2)});return e}
 /* أسبوع الدوام */
 function week(){
- var e=el('<section class="px-week"><div class="t"><h2>'+L('من الأحد إلى الخميس','Sunday to Thursday')+'</h2><a class="px-more" href="'+cat('nWGyqr')+'">'+L('كل عبايات الدوام','All work abayas')+'</a></div><div class="g">'+WEEK.map(function(w,i){return'<a href="'+cat('nWGyqr')+'" class="'+(i?'':'on')+'"><i></i><em>'+w[0]+'</em><b></b></a>'}).join('')+'</div></section>');
+ var e=el('<section class="px-week"><div class="t"><h2>'+TR('من الأحد إلى الخميس','Sunday to Thursday')+'</h2><a class="px-more" href="'+cat('nWGyqr')+'">'+TR('كل عبايات الدوام','All work abayas')+'</a></div><div class="g">'+WEEK.map(function(w,i){return'<a href="'+cat('nWGyqr')+'" class="'+(i?'':'on')+'"><i></i><em>'+w[0]+'</em><b></b></a>'}).join('')+'</div></section>');
  var A=$$('.g a',e);A.forEach(function(a){a.addEventListener('pointerenter',function(v){if(v.pointerType==='mouse')A.forEach(function(b){b.classList.toggle('on',b===a)})})});
  once(e,function(){load(WEEK.map(function(w){return w[1]})).then(function(){A.forEach(function(a,i){var p=P[WEEK[i][1]];if(!p)return;a.href=p.url;$('i',a).style.backgroundImage='url("'+pic(p,800)+'")';$('b',a).innerHTML=esc(p.name)+'<span>'+price(p)+'</span>'})})});return e}
-function ship(){return el('<section class="px-ship"><h2>'+L('شحن سريع وتوصيل آمن','Fast shipping, safe delivery')+'</h2><a class="px-more" href="'+root+'/p/pKRjr">'+L('تفاصيل التوصيل والشحن','Shipping details')+'</a></section>')}
+function ship(){return el('<section class="px-ship"><h2>'+TR('شحن سريع وتوصيل آمن','Fast shipping, safe delivery')+'</h2><a class="px-more" href="'+root+'/p/pKRjr">'+TR('تفاصيل التوصيل والشحن','Shipping details')+'</a></section>')}
 
 var IO=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('px-in');IO.unobserve(i.target)}})},{rootMargin:'0px 0px -12% 0px'});
 function see(e){if(e){e.classList.add('px-rv');IO.observe(e)}}
@@ -126,7 +126,7 @@ function category(){
  $('h1',e).textContent=i>-1?CATS[i][1]:(t?t.textContent.trim():D.title.split('|')[0]);if(t)t.classList.add('px-off');
  $('main').prepend(e);var on=$('[aria-current]',e);if(on){var nv=on.parentNode;nv.scrollLeft+=on.getBoundingClientRect().left-nv.getBoundingClientRect().left-(nv.offsetWidth-on.offsetWidth)/2}
  if(i>-1)load([CATS[i][2]]).then(function(){var p=P[CATS[i][2]];if(p){$('i',e).style.backgroundImage='url("'+pic(p,900)+'")';e.classList.add('has')}})}
-function footer(){var f=$('footer.store-footer');if(!f)return;f.prepend(el('<div class="px-end" style="background-image:url('+B+'phx-night.webp)"><p>'+L('من كل رماد، جناح','From every ash, a wing')+'</p><div aria-hidden="true">العنقاء</div></div>'))}
+function footer(){var f=$('footer.store-footer');if(!f)return;f.prepend(el('<div class="px-end" style="background-image:url('+B+'phx-night.webp)"><p>'+TR('من كل رماد، جناح','From every ash, a wing')+'</p><div aria-hidden="true">العنقاء</div></div>'))}
 
 ready(function(){var c=D.body.className;header();
  if(/(^|\s)index(\s|$)/.test(c))home();else if(/product-single/.test(c)){H.classList.add('px-pdp');salla$().then(function(){setTimeout(function(){$$('.s-product-options-option-label small').forEach(function(x){if(/^[\s.]*$/.test(x.textContent))x.remove()})},1500)})}else if(/\/category\//.test(location.pathname)||/product-index/.test(c))category();else if(/(^|\s)cart/.test(c))H.classList.add('px-cart');

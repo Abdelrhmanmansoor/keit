@@ -65,9 +65,9 @@ html.phx :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 .phx .px-wing .now{font-size:clamp(18px,1.7vw,25px);font-weight:700;color:var(--wine);border-bottom:2px solid var(--ember);padding:2px 4px 6px}
 
 /* كارت المنتج */
-.phx custom-salla-product-card.product-card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;height:auto!important;padding:0!important}
+.phx body .product-card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;height:auto!important;padding:0!important}
 .phx .product-card__image{position:relative;aspect-ratio:3/4;height:auto!important;border-radius:var(--leaf) 4px 4px 4px!important;overflow:hidden;background:var(--ash2) var(--barb) center/140px;transition:border-radius .7s var(--ez)}
-.phx custom-salla-product-card:hover .product-card__image{border-radius:4px var(--leaf) 4px 4px!important}
+.phx body .product-card:hover .product-card__image{border-radius:4px var(--leaf) 4px 4px!important}
 .phx .product-card__image>a,.phx .product-card__image img{width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;object-fit:cover!important;object-position:50% 28%;opacity:1}
 .phx .product-card__content{background:none!important;padding:14px 2px 0!important;min-height:0!important;text-align:start!important;display:block!important}
 .phx :is(.product-card__content,.product-card__content-wrapper){align-content:start!important}.phx .product-card__content-wrapper{display:block!important;text-align:start!important;height:auto!important}
@@ -78,7 +78,7 @@ html.phx :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 .phx .product-card__price :is(p,span,h4){font-size:16px!important;font-weight:700!important;color:inherit!important;margin:0!important;white-space:nowrap}.phx .product-card__price .before-price{opacity:.55;font-weight:400!important}
 .phx .product-card__rating,.phx .product-card__content [class*=rating]{justify-content:flex-start!important;margin:4px 0 0!important}
 .phx .product-card__actions{top:12px!important;bottom:auto!important;left:12px!important;right:auto!important;opacity:0;transition:opacity .3s;display:flex!important;flex-direction:column;gap:8px}
-.phx custom-salla-product-card:hover .product-card__actions{opacity:1}
+.phx body .product-card:hover .product-card__actions{opacity:1}
 .phx .product-card__actions button,.phx .product-card__buttons button{border-radius:50%!important;background:rgba(243,236,228,.94)!important;border:0!important;color:var(--ink)!important;box-shadow:none!important}
 .phx .product-card__buttons{display:flex!important;justify-content:flex-start!important;gap:8px;margin:12px 0 0!important;padding:0!important}
 
