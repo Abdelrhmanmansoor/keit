@@ -412,3 +412,4 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 .phx.px-pdp .sicon-check-circle{color:var(--ink)!important;box-shadow:none!important;background:none!important}
 .phx .s-cashback-banner-container{background:var(--ash2)!important}.phx .s-cashback-banner-icon{background:var(--ink)!important}.phx .s-cashback-banner-container :is(span,p,b,strong,.sicon-sar,.s-cashback-banner-value){color:var(--ink)!important}.phx .s-cashback-banner-icon *{color:#ffffff!important}
 .phx.px-pdp .product-single__info button,.phx.px-pdp .product-single__info button span{font-family:"Th S",sans-serif!important}
+.phx .inventory-content>div{color:var(--ink)!important}
