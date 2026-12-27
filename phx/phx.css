@@ -360,7 +360,7 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 .phx .product-card__discount{position:absolute;z-index:3;top:12px;inset-inline-start:12px;margin:0!important;padding:4px 11px!important;background:var(--wine);border-radius:12px 2px 12px 2px;line-height:1.4}.phx .product-card__discount *{color:#fff!important;font-size:13px!important}
 .phx .single-faq{padding-inline:0!important}
 .phx .px-hero .tx>div:first-child{padding-inline-start:0}
-.phx .px-col .sw i{border-color:rgba(255,255,255,.55)}
+.phx .px-col button::before{border-color:rgba(255,255,255,.55)!important}
 @media(min-width:1100px){.phx .wa-selia{width:44px!important;height:44px!important;inset-inline:4px auto!important;border-radius:20px 4px 20px 20px!important}.phx .wa-selia i{font-size:23px!important}.phx .scroll-to-top{inset-inline:auto 4px!important;transform:scale(.88);transform-origin:0 100%}}
 @media(max-width:1023px){.phx header .navbar-brand img{height:50px!important;width:60px!important}}
 @media(max-width:767px){.phx footer .store-footer__brand,.phx footer .store-footer__menu{grid-area:auto!important}}
