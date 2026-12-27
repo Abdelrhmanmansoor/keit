@@ -393,3 +393,4 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 .phx.px-pdp section.sticky-product-bar apple-pay-button{--apple-pay-button-height:46px;--apple-pay-button-width:100%;display:block;width:100%}
 .phx.px-pdp section.sticky-product-bar .s-add-product-button-sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;font-size:16px;font-weight:700;margin:0 8px!important}.phx.px-pdp section.sticky-product-bar salla-button .s-button-text{display:flex;align-items:center;justify-content:center;width:auto!important;height:auto!important}
 }
+@media(max-width:767px){.phx.px-pdp section.sticky-product-bar .s-fast-checkout-button,.phx.px-pdp section.sticky-product-bar .s-fast-checkout-button *{font-family:"Th S",sans-serif!important;font-size:16px!important;font-weight:700!important}}
