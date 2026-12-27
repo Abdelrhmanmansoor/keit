@@ -1,7 +1,7 @@
 /* العنقاء — من الرماد */
 (function(){
 'use strict';
-var D=document,H=D.documentElement;if(H.classList.contains('phx'))return;H.classList.add('phx');
+var D=document,H=D.documentElement;if(window.__phx)return;window.__phx=1;
 var B='https://abdelrhmanmansoor.github.io/keit/phx/',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var $=function(s,r){return(r||D).querySelector(s)},$$=function(s,r){return[].slice.call((r||D).querySelectorAll(s))};
 var root=(location.pathname.match(/^.*?\/(ar|en)(?=\/|$)/)||[''])[0]||'',EN=/\/en$/.test(root)||(D.documentElement.lang||'').indexOf('en')===0,TR=function(a,e){return EN?e:a};
@@ -145,5 +145,9 @@ function sync(){
  if(pd)$$('.s-product-options-option-label small').forEach(function(x){if(/^[\s.]+$/.test(x.textContent))x.remove()});
  footer();var c=D.body.classList;if(c.contains('color-mode-dark')){c.remove('color-mode-dark');c.add('color-mode-light')}
 }
-ready(function(){header();sync();var t=0,go=function(){if(!t)t=setTimeout(function(){t=0;sync()},60)};new MutationObserver(go).observe(D.body,{childList:true,subtree:true});new MutationObserver(go).observe($('title')||D.head,{childList:true,subtree:true,characterData:true});addEventListener('popstate',go);salla$().then(function(){sync();setTimeout(sync,1200)})});
+/* نستنى الثيم يخلص تحميله الأول، عشان مايعيدش رسم الصفحة من أول وجديد */
+function live(e){return e&&Object.keys(e).some(function(k){return k.indexOf('__reactFiber')===0})}
+function boot(f){var n=0,go=function(){if((live($('main'))&&live($('footer')))||n++>60)setTimeout(f,40);else setTimeout(go,20)};go()}
+ready(function(){boot(start)});
+function start(){H.classList.add('phx');header();sync();var t=0,go=function(){if(!t)t=setTimeout(function(){t=0;sync()},60)};new MutationObserver(go).observe(D.body,{childList:true,subtree:true});new MutationObserver(go).observe($('title')||D.head,{childList:true,subtree:true,characterData:true});addEventListener('popstate',go);salla$().then(function(){sync();setTimeout(sync,1200)})}
 })();
