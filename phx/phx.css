@@ -378,3 +378,18 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 .phx .product-card .s-product-card-rating{padding-inline:10px}.phx .product-card .product-card__discount{padding-inline:11px!important}
 @media(max-width:767px){.phx .px-chead h1{font-size:40px;line-height:1.25}.px-chead nav{margin-top:14px}.phx .product-index__sorting select{width:180px!important}.phx .s-product-card-rating{padding:3px 7px;margin-bottom:8px!important;inset-inline-start:8px}.phx .product-card__discount{inset-inline-end:8px;margin-bottom:8px!important}}
 @media(min-width:1200px){.phx .px-chead nav{gap:6px}.phx .px-chead nav a{padding:10px clamp(11px,1.05vw,20px);font-size:15px}.phx .px-chead{column-gap:20px}}
+.phx .s-quantity-input-button svg{background:none!important}
+@media(max-width:767px){
+.phx .product-card .product-card__content-wrapper{padding:0!important}
+.phx .wa-selia{inset-inline:auto 14px!important;border-radius:4px 24px 24px 24px!important}.phx.px-pdp .wa-selia{bottom:186px!important}
+.phx .px-end{height:92vw}
+.px-hero .tx .px-btn,.px-hero .tx button{white-space:nowrap}
+.phx footer .store-footer__contacts-row>*,.phx footer .store-footer__contacts-row>*>*{justify-content:flex-start!important}
+.phx.px-pdp section.sticky-product-bar{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px!important;padding:10px 16px!important}
+.phx.px-pdp section.sticky-product-bar :is(salla-add-product-button,.s-add-product-button-main){display:contents!important}
+.phx.px-pdp .sticky-product-bar__quantity{grid-column:span 2;width:auto!important;margin:0!important}.phx.px-pdp section.sticky-product-bar salla-button{grid-column:span 4;width:auto!important;margin:0!important}
+.phx.px-pdp section.sticky-product-bar :is(.s-add-product-button-mini-checkout,salla-quick-buy){grid-column:span 3;width:auto!important;margin:0!important}
+.phx.px-pdp section.sticky-product-bar :is(button,.s-quantity-input-container,.s-quantity-input-input,apple-pay-button){height:46px!important;min-height:0!important;margin:0!important}.phx.px-pdp section.sticky-product-bar .s-quantity-input-button{width:36px!important;border:0!important}.phx.px-pdp section.sticky-product-bar .s-quantity-input-container{border:1px solid var(--ln)!important;border-radius:4px 18px 4px 18px;overflow:hidden}
+.phx.px-pdp section.sticky-product-bar apple-pay-button{--apple-pay-button-height:46px;--apple-pay-button-width:100%;display:block;width:100%}
+.phx.px-pdp section.sticky-product-bar .s-add-product-button-sr-only{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;font-size:16px;font-weight:700;margin:0 8px!important}.phx.px-pdp section.sticky-product-bar salla-button .s-button-text{display:flex;align-items:center;justify-content:center;width:auto!important;height:auto!important}
+}
