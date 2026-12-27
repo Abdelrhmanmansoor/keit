@@ -97,7 +97,7 @@ function week(){
  once(e,function(){load(WEEK.map(function(w){return w[1]})).then(function(){A.forEach(function(a,i){var p=P[WEEK[i][1]];if(!p)return;a.href=p.url;$('i',a).style.backgroundImage='url("'+pic(p,800)+'")';$('b',a).innerHTML=esc(p.name)+'<span>'+price(p)+'</span>'})})});return e}
 function ship(){return el('<section class="px-ship"><h2>'+TR('شحن سريع وتوصيل آمن','Fast shipping, safe delivery')+'</h2><a class="px-more" href="'+root+'/p/pKRjr">'+TR('تفاصيل التوصيل والشحن','Shipping details')+'</a></section>')}
 
-var IO=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('px-in');IO.unobserve(i.target)}})},{rootMargin:'0px 0px -12% 0px'});
+var IO=new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting){i.target.classList.add('px-in');IO.unobserve(i.target)}})},{rootMargin:'0px 0px 30% 0px'});
 function see(e){if(e){e.classList.add('px-rv');IO.observe(e)}}
 
 var N={},mk=function(k,f){if(!N[k]){N[k]=f();if(k==='hero')heroRun(N[k]);else see(N[k])}return N[k]};
@@ -117,7 +117,7 @@ var N={},mk=function(k,f){if(!N[k]){N[k]=f();if(k==='hero')heroRun(N[k]);else se
   S.forEach(function(s){if(is(s,'custom-reviews'))mark(s,'px-rev');if(is(s,'faq'))mark(s,'px-faq');if(is(s,'--stats'))mark(s,'px-stats')});
  }
 /* 12 منتج في كل شريحة بدل 32: الباقي في عرض الكل */
-function trim(r){if(r._t)return;r._t=1;var n=0,t=setInterval(function(){var w=$('.swiper-initialized',r),s=w&&w.swiper;if(s){clearInterval(t);s.update()}else if(n++>60)clearInterval(t)},250)}
+function trim(r){var b=$('.btn--outline-primary',r);if(b&&b.parentElement&&!b.parentElement.classList.contains('px-all'))b.parentElement.classList.add('px-all');if(r._t)return;r._t=1;var n=0,t=setInterval(function(){var w=$('.swiper-initialized',r),s=w&&w.swiper;if(s){clearInterval(t);s.update()}else if(n++>60)clearInterval(t)},250)}
 var CH=null;
 function category(){
  var m=$('main');if(!m)return;var id=location.pathname.split('/').pop(),i=-1,nm='';
