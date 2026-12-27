@@ -275,3 +275,4 @@ html.phx.px-pdp body h2.product-entry__sub-title,html.phx.px-pdp body h2.total-p
 .phx footer.store-footer>svg{display:none!important}
 html:not(.phx) body{opacity:0;animation:pxshow .01s 1.4s forwards}@keyframes pxshow{to{opacity:1}}
 .phx .px-hero .tx :is(h1,p){text-shadow:0 1px 26px rgba(17,13,12,.75)}
+.phx :is(.product-card,.product-card__content,.product-card__content-wrapper){justify-content:flex-start!important}.phx .product-card__title{margin-top:0!important}
