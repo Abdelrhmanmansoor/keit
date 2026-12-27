@@ -377,3 +377,4 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 .phx .product-card .product-card__content{padding-inline:0!important}.phx .product-card .product-card__content-wrapper>*{padding-inline:0}
 .phx .product-card .s-product-card-rating{padding-inline:10px}.phx .product-card .product-card__discount{padding-inline:11px!important}
 @media(max-width:767px){.phx .px-chead h1{font-size:40px;line-height:1.25}.px-chead nav{margin-top:14px}.phx .product-index__sorting select{width:180px!important}.phx .s-product-card-rating{padding:3px 7px;margin-bottom:8px!important;inset-inline-start:8px}.phx .product-card__discount{inset-inline-end:8px;margin-bottom:8px!important}}
+@media(min-width:1200px){.phx .px-chead nav{gap:6px}.phx .px-chead nav a{padding:10px clamp(11px,1.05vw,20px);font-size:15px}.phx .px-chead{column-gap:20px}}
