@@ -364,3 +364,8 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 @media(min-width:1100px){.phx .wa-selia{width:44px!important;height:44px!important;inset-inline:4px auto!important;border-radius:20px 4px 20px 20px!important}.phx .wa-selia i{font-size:23px!important}.phx .scroll-to-top{inset-inline:auto 4px!important;transform:scale(.88);transform-origin:0 100%}}
 @media(max-width:1023px){.phx header .navbar-brand img{height:50px!important;width:60px!important}}
 @media(max-width:767px){.phx footer .store-footer__brand,.phx footer .store-footer__menu{grid-area:auto!important}}
+.phx .product-card__buttons .addToCart button i::before{color:inherit!important}
+.phx .s-product-card-rating{position:absolute;z-index:3;margin:-52px 12px 0!important;padding:4px 10px;background:#f3ece4;border-radius:12px 2px 12px 2px;line-height:1}.phx .s-product-card-rating .s-rating-stars-wrapper{display:flex;gap:2px;margin:0!important;padding:0!important}
+.phx.px-pdp .fit-slider-products .swiper{overflow:visible!important}.phx.px-pdp main{overflow-x:clip}
+.phx.px-pdp .sticky-cart-single button,.phx.px-pdp .sticky-cart-single button *{font-family:"Th S",sans-serif!important}.phx .sticky-cart-single .total-price i{display:inline-block!important}
+.phx.px-pdp salla-quick-buy button *{font-family:"Th S",sans-serif}

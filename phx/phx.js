@@ -117,7 +117,11 @@ var N={},mk=function(k,f){if(!N[k]){N[k]=f();if(k==='hero')heroRun(N[k]);else se
   S.forEach(function(s){if(is(s,'custom-reviews'))mark(s,'px-rev');if(is(s,'faq'))mark(s,'px-faq');if(is(s,'--stats'))mark(s,'px-stats')});
  }
 /* 12 منتج في كل شريحة بدل 32: الباقي في عرض الكل */
-function trim(r){var b=$('.btn--outline-primary',r);if(b&&b.parentElement&&!b.parentElement.classList.contains('px-all'))b.parentElement.classList.add('px-all');if(r._t)return;r._t=1;var n=0,t=setInterval(function(){var w=$('.swiper-initialized',r),s=w&&w.swiper;if(s){clearInterval(t);s.update()}else if(n++>60)clearInterval(t)},250)}
+/* حركة هادية: كل شريحة تتحرك وهي ظاهرة بس، وتقف تحت الماوس */
+function calm(r,s){s.params.speed=700;var a=s.autoplay;if(!a||!s.params.autoplay)return;s.params.autoplay.delay=5000;s.params.autoplay.disableOnInteraction=false;var v=0,h=0,go=function(){v&&!h?a.start():a.stop()};a.stop();
+ new IntersectionObserver(function(x){v=x[x.length-1].isIntersecting;go()},{threshold:.35}).observe(s.el);
+ s.el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){h=1;go()}});s.el.addEventListener('pointerleave',function(){h=0;go()})}
+function trim(r){var b=$('.btn--outline-primary',r);if(b&&b.parentElement&&!b.parentElement.classList.contains('px-all'))b.parentElement.classList.add('px-all');if(r._t)return;r._t=1;var n=0,t=setInterval(function(){var w=$('.swiper-initialized',r),s=w&&w.swiper;if(s){clearInterval(t);s.update();calm(r,s)}else if(n++>60)clearInterval(t)},250)}
 var CH=null;
 function category(){
  var m=$('main');if(!m)return;var id=location.pathname.split('/').pop(),i=-1,nm='';
