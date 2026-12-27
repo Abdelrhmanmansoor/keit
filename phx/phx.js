@@ -114,7 +114,7 @@ var N={},mk=function(k,f){if(!N[k]){N[k]=f();if(k==='hero')heroRun(N[k]);else se
   if(ph){mark(ph,'px-off');put(mk('gift',gift),ph)}
   [trio,night,colours,week,ship].forEach(function(f,i){if(F[i]){mark(F[i],'px-off');put(mk('b'+i,f),F[i])}});
   R.forEach(function(r,i){if(mark(r,'px-rail')&&i!==3)see(r);if(!i)mark(r,'px-first');if(i===3)mark(r,'px-dark');trim(r)});
-  S.forEach(function(s){if(is(s,'custom-reviews'))mark(s,'px-rev');if(is(s,'faq'))mark(s,'px-faq');if(is(s,'--stats'))mark(s,'px-stats')});
+  S.forEach(function(s){if(is(s,'custom-reviews')){mark(s,'px-rev');trim(s)}if(is(s,'faq'))mark(s,'px-faq');if(is(s,'--stats'))mark(s,'px-stats')});
  }
 /* 12 منتج في كل شريحة بدل 32: الباقي في عرض الكل */
 /* حركة هادية: كل شريحة تتحرك وهي ظاهرة بس، وتقف تحت الماوس */

@@ -357,7 +357,7 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 .phx footer .store-footer__brand{grid-area:1/1!important}.phx footer .store-footer__menu{grid-area:1/2!important}
 .phx header .header__main-end{margin-inline-end:-10px!important;gap:12px}
 .phx .product-card .product-card__buttons .addToCart button.s-button-element i{color:#fff!important}.phx .px-dark .product-card .product-card__buttons .addToCart button.s-button-element i{color:var(--ink)!important}
-.phx .product-card__discount{position:absolute;z-index:3;top:12px;inset-inline-start:12px;margin:0!important;padding:4px 11px!important;background:var(--wine);border-radius:12px 2px 12px 2px;line-height:1.4}.phx .product-card__discount *{color:#fff!important;font-size:13px!important}
+.phx .product-card__discount{position:absolute;z-index:3;bottom:100%;inset-inline-end:12px;margin:0 0 12px!important;padding:4px 11px!important;background:var(--wine);border-radius:12px 2px 12px 2px;line-height:1.4}.phx .product-card__discount *{color:#fff!important;font-size:13px!important}
 .phx .single-faq{padding-inline:0!important}
 .phx .px-hero .tx>div:first-child{padding-inline-start:0}
 .phx .px-col button::before{border-color:rgba(255,255,255,.55)!important}
@@ -365,7 +365,9 @@ html.phx{--sec:clamp(56px,6vw,96px);--hd:clamp(22px,2.5vw,36px)}
 @media(max-width:1023px){.phx header .navbar-brand img{height:50px!important;width:60px!important}}
 @media(max-width:767px){.phx footer .store-footer__brand,.phx footer .store-footer__menu{grid-area:auto!important}}
 .phx .product-card__buttons .addToCart button i::before{color:inherit!important}
-.phx .s-product-card-rating{position:absolute;z-index:3;margin:-52px 12px 0!important;padding:4px 10px;background:#f3ece4;border-radius:12px 2px 12px 2px;line-height:1}.phx .s-product-card-rating .s-rating-stars-wrapper{display:flex;gap:2px;margin:0!important;padding:0!important}
+.phx .product-card__content{position:relative}
+.phx .s-product-card-rating{position:absolute;z-index:3;bottom:100%;inset-inline-start:12px;margin:0 0 12px!important;padding:4px 10px;background:#f3ece4;border-radius:12px 2px 12px 2px;line-height:1}.phx .s-product-card-rating .s-rating-stars-wrapper{display:flex;gap:2px;margin:0!important;padding:0!important}
 .phx.px-pdp .fit-slider-products .swiper{overflow:visible!important}.phx.px-pdp main{overflow-x:clip}
 .phx.px-pdp .sticky-cart-single button,.phx.px-pdp .sticky-cart-single button *{font-family:"Th S",sans-serif!important}.phx .sticky-cart-single .total-price i{display:inline-block!important}
 .phx.px-pdp salla-quick-buy button *{font-family:"Th S",sans-serif}
+.phx .product-card .product-card__buttons .addToCart button.s-button-element i[class]::before{color:#fff!important}.phx .px-dark .product-card .product-card__buttons .addToCart button.s-button-element i[class]::before{color:var(--ink)!important}
