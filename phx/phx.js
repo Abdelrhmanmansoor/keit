@@ -122,11 +122,11 @@ function calm(r,s){s.params.speed=700;var a=s.autoplay;if(!a||!s.params.autoplay
  new IntersectionObserver(function(x){v=x[x.length-1].isIntersecting;go()},{threshold:.35}).observe(s.el);
  s.el.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){h=1;go()}});s.el.addEventListener('pointerleave',function(){h=0;go()})}
 function trim(r){var b=$('.btn--outline-primary',r);if(b&&b.parentElement&&!b.parentElement.classList.contains('px-all'))b.parentElement.classList.add('px-all');if(r._t)return;r._t=1;var n=0,t=setInterval(function(){var w=$('.swiper-initialized',r),s=w&&w.swiper;if(s){clearInterval(t);s.update();calm(r,s)}else if(n++>60)clearInterval(t)},250)}
-var CH=null;
+var CH=null,NUM={620038074:'YwGZmg',1041683914:'ZGKEgb',2139652354:'eKZaxy',419895770:'gBDgnz',1993483963:'PynZPD',141149956:'nWGyqr',1260976313:'AXdNKP',2101491005:'AAmdye',1937674240:'GvOnqj'};
 function category(){
  var m=$('main');if(!m)return;var id=location.pathname.split('/').pop(),i=-1,nm='';
  try{var bc=salla.config.get('page.breadcrumbs')||[],l=bc[bc.length-1];if(l){var bu=String(l.url||'').split('/').pop();if(bu)id=bu;nm=l.name||''}}catch(e){}
- var key=location.pathname+'|'+id+'|'+nm;$$('h1',m).forEach(function(t){if(!t.closest('.px-chead')&&!t.classList.contains('px-off')){if(!nm)nm=t.textContent.trim();t.classList.add('px-off')}});
+ id=NUM[String(id).replace(/^c(?=\d+$)/,'')]||id;var key=location.pathname+'|'+id+'|'+nm;$$('h1',m).forEach(function(t){if(!t.closest('.px-chead')&&!t.classList.contains('px-off')){if(!nm)nm=t.textContent.trim();t.classList.add('px-off')}});
  if(CH&&CH.key===key){if(CH.e.parentNode!==m||m.firstElementChild!==CH.e)m.prepend(CH.e);return}
  if(CH)CH.e.remove();
  CATS.forEach(function(c,k){if(c[0]===id)i=k});var NV=CATS.concat([['GvOnqj',TR('هوديات وأطقم','Hoodies & Sets')]]);
